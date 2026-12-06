@@ -359,12 +359,32 @@ button{font:inherit;color:inherit}
 .foot{padding:22px max(4vw,16px) 36px;color:var(--mute);font-size:14px;border-top:1px solid var(--line);max-width:900px}
 .foot p{margin:0 0 8px}
 </style>
+<dialog id="reader" aria-label="Bible passage">
+  <div class="rd-h"><b id="rdT"></b><button id="rdX" aria-label="Close">×</button></div>
+  <div class="rd-n"><button id="rdP">‹ Previous</button><span id="rdC"></span><button id="rdN">Next ›</button></div>
+  <div id="rdB" class="rd-b"></div>
+  <p class="rd-f">World English Bible (public domain). <a id="rdG" href="#" target="_blank" rel="noopener">Compare on Bible Gateway</a></p>
+</dialog>
+<style>
+#reader{border:0;border-radius:16px;padding:0;width:min(680px,94vw);max-height:86vh;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0006;display:none;flex-direction:column}
+#reader[open]{display:flex}#reader::backdrop{background:#0008}
+.rd-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 8px;font:700 22px "Cormorant Garamond",Georgia,serif;color:var(--lapis)}
+.rd-h button{border:0;background:var(--panel);border-radius:10px;width:44px;height:44px;font-size:24px;cursor:pointer;color:var(--ink);flex:none}
+.rd-n{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 16px 8px;border-bottom:1px solid var(--line);font-size:14px;color:var(--mute)}
+.rd-n button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px;min-height:38px;cursor:pointer;font-size:14px;color:var(--ink)}
+.rd-n button:disabled{opacity:.4;cursor:default}
+.rd-b{overflow:auto;padding:12px 18px;font:17px/1.6 Georgia,"Cormorant Garamond",serif;flex:1}
+.vs{margin:0 0 6px}.vs sup{font:600 11px Inter,sans-serif;color:var(--mute);margin-right:4px}
+.vs.hl{background:color-mix(in srgb,var(--gold) 22%,transparent);border-radius:6px;padding:2px 6px;margin-inline:-6px}
+.rd-f{margin:0;padding:8px 16px 14px;font-size:12.5px;color:var(--mute);border-top:1px solid var(--line)}.rd-f a{color:var(--terra)}
+</style>
 <footer class="foot">
   <p>Built from the genealogies in Genesis 4–46, Exodus 6, Numbers 26–27, Ruth 4, 1–2 Samuel, 1–2 Kings, 1 Chronicles 1–9, Ezra, Nehemiah, Esther and the prophets' own headings, with one New Testament addition: Matthew 1:13-16 and Luke 3:23-31, the two genealogies of Jesus. It covers the main recorded lines and the people most often looked up, not every one of the roughly 3,000 names in the Old Testament.</p>
   <p>Biblical genealogies often skip generations, and "son of" can mean descendant. Where the text does not say how a family connects to the main tree, the note says so; families with no stated link sit under "Other recorded families".</p>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>/*__READER__*/</script>
 <script>
 {
 const VIEWS_EXTRA={};
@@ -630,12 +650,30 @@ const saveStore=()=>{try{localStorage.setItem('otg-saved',JSON.stringify(SAVED))
 
 /* ---------- verse links ---------- */
 function refHtml(r){
-  let book='';
-  return r.split(';').map(seg=>{seg=seg.trim();const m=seg.match(/^((?:[1-3] )?[A-Za-z]+)\b/);let q=seg;
-    if(m&&!/^\d/.test(seg))book=m[1];else if(book)q=book+' '+seg;
-    const url='https://www.biblegateway.com/passage/?search='+encodeURIComponent(q.replace(/–/g,'-'))+'&version=NIV';
-    return `<a href="${url}" target="_blank" rel="noopener">${esc(seg)}</a>`}).join('; ');
+  let bookTxt='';
+  return OTGBooks.parseAll(r).map(p=>{const seg=p.text;const m=seg.match(/^((?:[1-3] )?[A-Za-z]+(?: of [A-Za-z]+)?)\b/);
+    if(m&&!/^\d/.test(seg))bookTxt=m[1];const q=(m&&!/^\d/.test(seg))?seg:(bookTxt?bookTxt+' '+seg:seg);
+    const url='https://www.biblegateway.com/passage/?search='+encodeURIComponent(q.replace(/–/g,'-'))+'&version='+(p.apoc?'NRSVUE':'NIV');
+    if(!p.book)return `<a href="${url}" target="_blank" rel="noopener">${esc(seg)}</a>`;
+    const data=JSON.stringify({b:p.book[0],c1:p.c1,c2:p.c2,whole:!!p.whole,ranges:p.ranges});
+    return `<a href="${url}" data-p="${esc(data)}" data-label="${esc(q)}">${esc(seg)}</a>`}).join('; ');
 }
+/* ---------- offline Bible reader ---------- */
+const BIB=new Map();const rdDlg=document.getElementById('reader');let RD=null;
+const loadBook=id=>{if(!BIB.has(id))BIB.set(id,fetch(`bible/${id}.json`).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).catch(e=>{BIB.delete(id);throw e}));return BIB.get(id)};
+function openReader(p,label,url){RD={p,c:p.c1,label,url};try{rdDlg.showModal()}catch(e){rdDlg.setAttribute('open','')}drawReader()}
+async function drawReader(){const{p,c}=RD;const bk=OTGBooks.list.find(b=>b[0]===p.b);
+  document.getElementById('rdT').textContent=RD.label;document.getElementById('rdG').href=RD.url;const body=document.getElementById('rdB');
+  document.getElementById('rdC').textContent=`${bk[1]} ${c}`;body.innerHTML='<p class="empty">Loading…</p>';
+  try{const data=await loadBook(p.b);const ch=data[c-1]||[];
+    document.getElementById('rdP').disabled=c<=1;document.getElementById('rdN').disabled=c>=data.length;
+    body.innerHTML=ch.map((v,i)=>v?`<p class="vs${!p.whole&&OTGBooks.inRange(p,c,i+1)?' hl':''}"><sup>${i+1}</sup>${esc(v)}</p>`:'').join('');
+    const f=body.querySelector('.hl');if(f)f.scrollIntoView({block:'center'});else body.scrollTop=0;
+  }catch(e){body.innerHTML='<p class="empty">Could not load this passage. On the web, the Bible text needs to be opened once while online before it works offline.</p>'}}
+document.getElementById('rdX').onclick=()=>rdDlg.close();
+document.getElementById('rdP').onclick=()=>{RD.c--;drawReader()};document.getElementById('rdN').onclick=()=>{RD.c++;drawReader()};
+rdDlg.addEventListener('click',e=>{if(e.target===rdDlg)rdDlg.close()});
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-p]');if(!a)return;e.preventDefault();e.stopImmediatePropagation();openReader(JSON.parse(a.dataset.p),a.dataset.label,a.href)},true);
 
 /* ---------- extra panel sections ---------- */
 const SRCB={nt:'From the New Testament',apoc:'From the Apocrypha: books in Catholic and Orthodox Bibles, but not in Jewish or most Protestant Bibles',jos:'From history (the historian Josephus), not from the Bible'};

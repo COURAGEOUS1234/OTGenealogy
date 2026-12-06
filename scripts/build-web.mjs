@@ -3,6 +3,7 @@
 // swaps CDN assets for local copies and adds the PWA and Android bits.
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, cpSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { buildBible } from './build-bible.mjs';
 
 const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
 const out = 'www';
@@ -30,6 +31,7 @@ swap(
   ].join('\n'),
 );
 swap('<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>', '<script src="d3.min.js"></script>');
+swap('/*__READER__*/', readFileSync('src/reader.js', 'utf8'));
 swap(
   '</body>',
   `<script>
@@ -52,6 +54,7 @@ swap(
 writeFileSync(`${out}/index.html`, html);
 
 copyFileSync('node_modules/d3/dist/d3.min.js', `${out}/d3.min.js`);
+buildBible(`${out}/bible`);
 const fonts = [
   ['Inter', 400, 'inter', 'inter-latin-400-normal.woff2'],
   ['Inter', 500, 'inter', 'inter-latin-500-normal.woff2'],
@@ -93,7 +96,8 @@ const FILES=${JSON.stringify(files)};
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;
-  e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request)))});
+  // App files are pre-cached; Bible books are cached the first time they are opened.
+  e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request).then(res=>{if(res.ok&&/\/bible\//.test(e.request.url)){const cp=res.clone();caches.open(CACHE).then(c=>c.put(e.request,cp))}return res})))});
 `);
 writeFileSync(`${out}/.nojekyll`, '');
 console.log(`Built ${out}/ (v${pkg.version}, cache otg-${hash})`);

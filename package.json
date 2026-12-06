@@ -17,7 +17,8 @@
     "@capacitor/cli": "^6.2.4",
     "@fontsource/cormorant-garamond": "^5.3.0",
     "@fontsource/inter": "^5.3.0",
-    "d3": "^7.9.0"
+    "d3": "^7.9.0",
+    "world-english-bible": "^1.0.1"
   },
   "private": true
 }

@@ -32,6 +32,9 @@ jobs:
           npm ci
           node scripts/build-web.mjs
 
+      - name: Check every Bible reference
+        run: node scripts/check-refs.mjs
+
       - name: Copy it into the Android project
         run: npx cap sync android
 
