@@ -105,6 +105,12 @@ button{font:inherit;color:inherit}
 .zm button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:18px}
 .hint{font-size:13px;color:var(--mute);margin:0;flex:1 1 100%}
 .n .sp{font-size:12.5px;fill:var(--terra)}
+.n .srct{font-size:11px;fill:var(--mute);font-style:italic}
+.n.apoc circle{fill:var(--bg);stroke:var(--terra);stroke-width:2.2;stroke-dasharray:2.5 1.5}
+.n.jos circle{fill:var(--bg);stroke:var(--mute);stroke-width:2.2}
+.badge{display:inline-block;font-size:12.5px;line-height:1.35;padding:4px 10px;border-radius:10px;margin:8px 0 0;background:var(--bg);border:1px solid var(--line)}
+.badge.apoc{border-color:var(--terra);color:var(--terra)}.badge.jos{border-color:var(--mute);color:var(--mute)}.badge.nt{border-color:var(--olive);color:var(--olive)}
+.leg .lap{background:none;box-shadow:inset 0 0 0 2px var(--terra)}.leg .ljo{background:none;box-shadow:inset 0 0 0 2px var(--mute)}
 .n .sp .sl{text-decoration:underline dotted;cursor:pointer}
 .leg .lsp{color:var(--terra);font-weight:600;margin-right:4px}
 .view{height:calc(100vh - 236px);min-height:460px;overflow:auto;padding:20px max(3vw,16px) 28px}
@@ -143,7 +149,7 @@ button{font:inherit;color:inherit}
 .kt tr[data-id]{cursor:pointer}.kt tr[data-id]:hover{background:var(--panel)}
 .kt td:first-child{font-weight:600;color:var(--lapis)}
 .kt .yr{white-space:nowrap}
-.kt .J td:first-child{border-left:3px solid var(--gold)}.kt .I td:first-child{border-left:3px solid var(--olive)}.kt .U td:first-child{border-left:3px solid var(--gold)}.kt .O td:first-child{border-left:3px solid var(--lapis)}
+.kt .J td:first-child{border-left:3px solid var(--gold)}.kt .I td:first-child{border-left:3px solid var(--olive)}.kt .U td:first-child{border-left:3px solid var(--gold)}.kt .O td:first-child{border-left:3px solid var(--lapis)}.kt .L td:first-child{border-left:3px solid var(--terra)}
 @media(max-width:600px){.kt thead{display:none}.kt tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.kt td{display:flow-root;border:0;padding:2px 8px 2px 6.5em}.kt td::before{content:attr(data-l);float:left;width:6em;margin-left:-6em;color:var(--mute);font-size:12.5px;font-weight:400}.kt .yr{white-space:normal}}
 .bio{margin:0 0 12px}.cav{font-size:13px;color:var(--mute);margin:-4px 0 12px}
 .reign{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:4px 12px 10px;margin:8px 0 4px}
@@ -226,7 +232,7 @@ button{font:inherit;color:inherit}
       <button id="zo" aria-label="Zoom out">−</button>
       <button id="zc" aria-label="Centre on selected person">◎</button>
     </div>
-    <div class="leg"><span><i></i>Man</span><span><i class="lf"></i>Woman</span><span><i class="lk2"></i>King or ruler</span><span><i class="lh"></i>High priest</span><span><i class="lg"></i>People or nation</span><span><b class="lsp">∞</b>Married to</span></div>
+    <div class="leg"><span><i></i>Man</span><span><i class="lf"></i>Woman</span><span><i class="lk2"></i>King or ruler</span><span><i class="lh"></i>High priest</span><span><i class="lg"></i>People or nation</span><span><i class="lap"></i>Apocrypha</span><span><i class="ljo"></i>Josephus (history)</span><span><b class="lsp">∞</b>Married to</span></div>
     </div>
   </section>
 
@@ -307,8 +313,8 @@ button{font:inherit;color:inherit}
     <div class="alive">
       <h2>Who was alive?</h2>
       <p class="mute2">Slide through time to see who was living, ruling or prophesying in a given year, using the timeline's dates.</p>
-      <div class="alrow"><output id="alY"></output><input type="range" id="alR" min="-4114" max="-420" value="-2166" aria-label="Year"></div>
-      <div class="alq"><button data-yr="2166">Abraham's birth</button><button data-yr="1446">The Exodus</button><button data-yr="1000">1000 BC</button><button data-yr="740">Isaiah's call</button><button data-yr="586">Fall of Jerusalem</button><button data-yr="445">Nehemiah</button></div>
+      <div class="alrow"><output id="alY"></output><input type="range" id="alR" min="-4114" max="100" value="-2166" aria-label="Year"></div>
+      <div class="alq"><button data-yr="2166">Abraham's birth</button><button data-yr="1446">The Exodus</button><button data-yr="1000">1000 BC</button><button data-yr="740">Isaiah's call</button><button data-yr="586">Fall of Jerusalem</button><button data-yr="445">Nehemiah</button><button data-yr="164">Hanukkah</button><button data-yr="5">Birth of Jesus</button><button data-yr="-30">AD 30</button></div>
       <div id="alL"></div>
       <p class="mute2">Try Abraham's birth: by Genesis' numbers, Noah and Shem were both still alive.</p>
     </div>
@@ -369,7 +375,7 @@ for(const raw of RAW.split('\n')){
   const ind=raw.match(/^ */)[0].length>>1;
   const parts=raw.trim().split('|').map(s=>s.trim());
   const f={},fl=[],note=[];
-  for(const p of parts.slice(1)){const m=p.match(/^(r|m|w|s):(.*)$/);if(m)f[m[1]]=m[2].trim();else if(/^(f|k|hp|g|grp)$/.test(p))fl.push(p);else if(p)note.push(p)}
+  for(const p of parts.slice(1)){const m=p.match(/^(r|m|w|s):(.*)$/);if(m)f[m[1]]=m[2].trim();else if(/^(f|k|hp|g|grp|nt|apoc|jos)$/.test(p))fl.push(p);else if(p)note.push(p)}
   const par=stack[0]===null?null:(stack[ind]||stack[stack.length-1]);let last;
   for(const nm of parts[0].split(/,\s*/)){
     const km=nm.match(/^(.*?)\s*\{(.+)\}$/);const name=km?km[1]:nm;let key=km?km[2]:name;
@@ -421,7 +427,7 @@ function update(){
     a.append('circle').attr('r',6);a.append('text').attr('class','nm').attr('x',11).attr('dy','.34em');a.append('text').attr('class','ct').attr('dy','.34em');
     a.append('text').attr('class','sp').attr('dy','.34em');a.append('title');a.on('click',(ev,d)=>tap(d.data));return a});
   ns.attr('class',d=>'n '+d.data.fl.join(' ')+(d.data===SEL?' sel':''));
-  ns.select('.nm').text(d=>d.data.name);
+  ns.select('.nm').each(function(d){const fl=d.data.fl;this.innerHTML=esc(d.data.name)+(fl.includes('apoc')?'<tspan class="srct"> Apocrypha</tspan>':fl.includes('jos')?'<tspan class="srct"> Josephus</tspan>':'')});
   ns.select('title').text(d=>d.data.name+(d.data.r?' — '+d.data.r:''));
   ns.select('.ct').text(d=>!d.data.open&&d.data.desc?'+'+d.data.desc:'').each(function(){const t=this.parentNode.querySelector('.nm');this.setAttribute('x',17+t.getComputedTextLength())});
   ns.select('.sp').each(function(d){const ss=spsOf(d.data),ct=this.parentNode.querySelector('.ct'),nm=this.parentNode.querySelector('.nm');this.setAttribute('x',(ct.textContent?(+ct.getAttribute('x'))+ct.getComputedTextLength():11+nm.getComputedTextLength())+9);this.innerHTML=ss.length?'<tspan>∞ </tspan>'+ss.slice(0,2).map(x=>`<tspan class="sl" data-id="${x.id}">${esc(x.name)}</tspan>`).join('<tspan>, </tspan>')+(ss.length>2?`<tspan> +${ss.length-2}</tspan>`:''):''});
@@ -458,7 +464,7 @@ for(const k in BIO)if(!byKey[k])console.warn('bio key',k);for(const k in REIGN)i
 const CAV=/not recorded|inferred|uncertain|unclear|likely|possibly|debated|Luke|Matthew|Greek/i;
 function bioHtml(n){const b=BIO[n.key];if(!b)return n.note?`<p class="note">${esc(n.note)}</p>`:'';return `<p class="bio">${esc(b)}</p>`+(n.note&&CAV.test(n.note)?`<p class="cav">${esc(n.note)}</p>`:'')}
 function sameHtml(n){const maybe=n.same[0]==='?',t=byKey[n.same.replace('?','')];return t?`<h3>${maybe?'Possibly the same person as':'Same person as'}</h3><div class="chips">${chip(t)}</div>`:''}
-const yrs=r=>r.a?(r.a===r.b?`c. ${r.a} BC`:`c. ${r.a}–${r.b} BC`):'Undated';
+const yrs=r=>(r.a||r.b)?fmtR(r.a,r.b):'Undated';
 function reignHtml(n){const r=REIGN[n.key];if(!r)return'';return `<div class="reign"><h3>Reign</h3><dl><dt>Kingdom</dt><dd>${esc(r.king)}</dd><dt>Capital</dt><dd>${esc(r.cap)}</dd><dt>Dates</dt><dd>${yrs(r)}</dd><dt>Length</dt><dd>${esc(r.len)}</dd><dt>Verdict</dt><dd>${esc(r.ver)}</dd></dl>${r.ev.length?`<h3>Notable events</h3><ul>${r.ev.map(e=>`<li>${esc(e)}</li>`).join('')}</ul>`:''}</div>`}
 
 /* ---------- side panel ---------- */
@@ -545,8 +551,10 @@ document.getElementById('womList').innerHTML=women.map(n=>`<button class="wc" da
 /* ---------- timeline ---------- */
 const TL=__DATA_timeline__;
 const EV=__DATA_events__.split('\n').map(l=>{const i=l.indexOf('|');return[+l.slice(0,i),l.slice(i+1)]});
-const ERAS=[['Adam to the Flood',4140,2400],['Flood to Abraham',2580,1940],['The patriarchs',2180,1770],['Exodus and judges',1550,1040],['United kingdom',1110,925],['Divided kingdom',935,580],['Exile and return',615,425]];
-const items=TL.split('\n').map(l=>{const[t,k,a,b]=l.trim().split(/\s+/);return{t,n:byKey[k],s:+a,e:+b}}).filter(i=>{if(!i.n)console.warn('timeline key missing');return i.n});
+const ERAS=[['Adam to the Flood',4140,2400],['Flood to Abraham',2580,1940],['The patriarchs',2180,1770],['Exodus and judges',1550,1040],['United kingdom',1110,925],['Divided kingdom',935,580],['Exile and return',615,425],['Between the Testaments',440,30],['Herods and the New Testament',80,-100]];
+const fmtY=y=>y>0?`${y} BC`:`AD ${-y||1}`;
+const fmtR=(a,b)=>a===b?`c. ${fmtY(a)}`:(a>0&&b>0?`c. ${a}–${b} BC`:a<=0&&b<=0?`c. AD ${-a||1}–${-b}`:`c. ${fmtY(a)} – ${fmtY(b)}`);
+const items=TL.split('\n').map(l=>{const w=l.trim().split(/\s+/);const t=w.shift(),b=w.pop(),a=w.pop(),k=w.join(' ');return{t,n:byKey[k],s:+a,e:+b}}).filter(i=>{if(!i.n)console.warn('timeline key missing');return i.n});
 let era=0;
 const erasEl=document.getElementById('eras'),tlEl=document.getElementById('tl'),tls=document.getElementById('tlsvg');
 erasEl.innerHTML=ERAS.map((e,i)=>`<button data-e="${i}" aria-pressed="${i===0}">${esc(e[0])}</button>`).join('');
@@ -562,21 +570,21 @@ function drawTL(){
   const Hh=top+rows.length*rh+34;tls.style.height=Hh+'px';tls.setAttribute('viewBox',`0 0 ${W} ${Hh}`);
   let step=[10,25,50,100,250,500].find(st=>(Rt-LW)*st/span>=62)||1000;
   let o='';
-  for(let t=Math.ceil(to/step)*step;t<=from;t+=step){const X=x(t);o+=`<line class="gl" x1="${X}" x2="${X}" y1="${top-6}" y2="${Hh-28}"/><text class="tk" x="${X}" y="${Hh-10}" text-anchor="middle">${t} BC</text>`}
+  for(let t=Math.ceil(to/step)*step;t<=from;t+=step){const X=x(t);o+=`<line class="gl" x1="${X}" x2="${X}" y1="${top-6}" y2="${Hh-28}"/><text class="tk" x="${X}" y="${Hh-10}" text-anchor="middle">${fmtY(t)}</text>`}
   let lastX=-99,lvl=0;evs.forEach(([y],i)=>{const X=x(y);lvl=X-lastX<19?1-lvl:0;lastX=X;const cy=12+lvl*20;o+=`<line class="ev" x1="${X}" x2="${X}" y1="${cy+9}" y2="${Hh-28}"/><circle class="evc" cx="${X}" cy="${cy}" r="9"/><text class="evn" x="${X}" y="${cy}" dy=".35em" text-anchor="middle">${i+1}</text>`});
-  document.getElementById('tlev').innerHTML=evs.map(([y,l],i)=>`<li><b>${i+1}</b>c. ${y} BC · ${esc(l)}</li>`).join('');
+  document.getElementById('tlev').innerHTML=evs.map(([y,l],i)=>`<li><b>${i+1}</b>c. ${fmtY(y)} · ${esc(l)}</li>`).join('');
   rows.forEach((r,i)=>{const y=top+i*rh,f=r.n.fl.includes('f');
     o+=`<rect class="hit" data-id="${r.n.id}" x="0" y="${y}" width="${W}" height="${rh}"><title>${esc(r.n.name)}</title></rect><text class="rl${f?' fem':''}" x="${LW-8}" y="${y+rh/2}" dy=".34em" text-anchor="end">${esc(r.n.name)}</text>`;
     for(const it of r.its){const x1=x(it.s),x2=Math.max(x(it.e),x1+4),life=it.t==='L';
-      o+=`<rect class="${life?'b-life'+(f?' fem':''):it.t==='R'?'b-reign':it.t==='I'?'b-isr':'b-off'}" x="${x1}" y="${y+(life?9:5)}" width="${x2-x1}" height="${life?8:16}" rx="3" pointer-events="none"><title>${esc(r.n.name)}: c. ${it.s}${it.e!==it.s?'–'+it.e:''} BC</title></rect>`}});
+      o+=`<rect class="${life?'b-life'+(f?' fem':''):it.t==='R'?'b-reign':it.t==='I'?'b-isr':'b-off'}" x="${x1}" y="${y+(life?9:5)}" width="${x2-x1}" height="${life?8:16}" rx="3" pointer-events="none"><title>${esc(r.n.name)}: ${fmtR(it.s,it.e)}</title></rect>`}});
   tls.innerHTML=o;
 }
 const tlRO=new ResizeObserver(()=>{if(view==='timeline')drawTL()});tlRO.observe(tlEl);
 
 
 /* ---------- kings view ---------- */
-const kgrp=r=>/^United|Saul's house/.test(r.king)?'U':r.king==='Judah'?'J':/^Israel \(north/.test(r.king)?'I':'O';
-const KF=[['all','All rulers'],['U','United kingdom'],['J','Judah'],['I','Israel (north)'],['O','Others']];let kf='all';
+const kgrp=r=>/^United|Saul's house/.test(r.king)?'U':r.king==='Judah'?'J':/^Israel \(north/.test(r.king)?'I':/Hasmonean|Rome|Galilee|Herod|north-east of Galilee|Samaria and Idumea|Judea and all/.test(r.king)?'L':'O';
+const KF=[['all','All rulers'],['U','United kingdom'],['J','Judah'],['I','Israel (north)'],['L','Maccabees and Herods'],['O','Others']];let kf='all';
 const kfEl=document.getElementById('kf'),ktEl=document.getElementById('kt');
 kfEl.innerHTML=KF.map(([k,l])=>`<button data-k="${k}" aria-pressed="${k==='all'}">${esc(l)}</button>`).join('');
 kfEl.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;kf=b.dataset.k;kfEl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawKings()});
@@ -611,7 +619,8 @@ function refHtml(r){
 }
 
 /* ---------- extra panel sections ---------- */
-function extraTop(n){const m=MEAN[n.key];return m?`<p class="mean">The name means ${esc(m)}</p>`:''}
+const SRCB={nt:'From the New Testament',apoc:'From the Apocrypha: books in Catholic and Orthodox Bibles, but not in Jewish or most Protestant Bibles',jos:'From history (the historian Josephus), not from the Bible'};
+function extraTop(n){const m=MEAN[n.key];const b=['apoc','jos','nt'].filter(f=>n.fl.includes(f)).map(f=>`<p class="badge ${f}">${esc(SRCB[f])}</p>`).join('');return b+(m?`<p class="mean">The name means ${esc(m)}</p>`:'')}
 function extraBottom(n){
   let h='';
   const st=PP[n.key];
@@ -649,7 +658,7 @@ picker(cbI,document.getElementById('cbr'),n=>{conB=n;syncConnect()});
 function syncConnect(){caI.value=conA?conA.name+(fam(conA)?' ('+fam(conA)+')':''):'';cbI.value=conB?conB.name+(fam(conB)?' ('+fam(conB)+')':''):'';if(conA&&conB)findPath();else cres.innerHTML='<p class="empty">Pick two people to see how they are related.</p>'}
 const realP=n=>n.parent&&n.parent!==V&&!n.parent.fl.includes('grp')?n.parent:null;
 function nbrs(n){const o=[];const f=x=>x.fl.includes('f');
-  const p=realP(n);if(p)o.push([p,f(p)?'mother':'father','up']);
+  const p=realP(n);if(p)o.push([p,p.fl.includes('g')?'family group':f(p)?'mother':'father','up']);
   if(n.mo&&n.mo.n&&n.mo.n!==p)o.push([n.mo.n,'mother','up']);
   for(const c of new Set([...n.children,...n.kids2]))o.push([c,f(c)?'daughter':'son','down']);
   for(const s of spsOf(n))o.push([s,f(s)?'wife':'husband','marry']);
@@ -810,7 +819,7 @@ document.getElementById('pt').innerHTML=PROPH.map(r=>`<tr data-id="${r.n.id}"><t
 
 /* ================= TIMELINE: who was alive, lifespans ================= */
 const alR=document.getElementById('alR'),alY=document.getElementById('alY'),alL=document.getElementById('alL');
-function drawAlive(){const y=-alR.value;alY.textContent=`c. ${y} BC`;
+function drawAlive(){const y=-alR.value;alY.textContent=`c. ${fmtY(y)}`;
   const by=new Map();for(const i of items)if(i.s>=y&&i.e<=y){const r=by.get(i.n)||{n:i.n,t:new Set()};r.t.add(i.t);by.set(i.n,r)}
   const all=[...by.values()];const rulers=all.filter(r=>r.t.has('R')||r.t.has('I')),office=all.filter(r=>r.t.has('J')&&!rulers.includes(r)),rest=all.filter(r=>!rulers.includes(r)&&!office.includes(r));
   alL.innerHTML=all.length?`${rulers.length?`<h3>Ruling</h3><div class="chips">${rulers.map(r=>chip(r.n)).join('')}</div>`:''}${office.length?`<h3>Judging, prophesying or serving as priest</h3><div class="chips">${office.map(r=>chip(r.n)).join('')}</div>`:''}${rest.length?`<h3>Alive</h3><div class="chips">${rest.map(r=>chip(r.n)).join('')}</div>`:''}`:'<p class="empty">No one on the timeline has dates covering this year. Try another.</p>'}

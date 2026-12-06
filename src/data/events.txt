@@ -1,22 +1,84 @@
 4114|Adam created
 2458|The Flood
-2091|Abraham leaves Haran
+2091|Abraham leaves Haran for Canaan
+2080|Ishmael born
+2067|Sodom and Gomorrah destroyed
+2066|Isaac born
+2026|Isaac marries Rebekah
+2006|Jacob and Esau born
+1929|Jacob flees to Haran
 1899|Joseph sold into Egypt
+1886|Joseph made ruler of Egypt
 1876|Jacob's family moves to Egypt
+1859|Jacob dies in Egypt
+1806|Joseph dies
+1526|Moses born
 1446|The Exodus
-1406|Jericho falls
+1445|The Law given at Sinai
+1444|Tabernacle set up
+1406|Moses dies; Israel crosses the Jordan; Jericho falls
 1050|Saul made king
+1025|David anointed by Samuel
 1010|David king at Hebron
-1003|Jerusalem captured
-966|Temple begun
+1003|David captures Jerusalem
+1000|Ark brought to Jerusalem
+993|David and Bathsheba
+979|Absalom's revolt
+975|David's census and the plague
+970|Solomon crowned; offers 1,000 burnt offerings at Gibeon
+966|Temple building begins
+959|Temple dedicated with 22,000 cattle and 120,000 sheep
+946|Solomon's palace finished
+945|Queen of Sheba visits
+940|Solomon builds shrines to foreign gods
 931|Kingdom divides
-722|Samaria falls to Assyria
+925|Pharaoh Shishak plunders Jerusalem
+874|Ahab becomes king; Baal temple in Samaria
+860|Elijah on Mount Carmel
+853|Battle of Qarqar against Assyria; Ahab dies
+848|Edom revolts against Judah
+841|Jehu's coup; Athaliah seizes Judah
+840|Mesha of Moab revolts (Moabite Stone)
+835|Joash crowned in the temple
+790|Amaziah defeats Edom
+750|Uzziah struck with leprosy
+740|Isaiah's vision
+732|Damascus falls to Assyria
+722|Samaria falls; Israel deported
 701|Sennacherib besieges Jerusalem
 622|Book of the Law found
-597|Jehoiachin exiled
-586|Jerusalem destroyed
+609|Josiah killed at Megiddo
+605|Battle of Carchemish; first exiles taken (Daniel)
+597|Jehoiachin exiled with 10,000
+586|Jerusalem and the temple destroyed
+582|Third deportation
+561|Jehoiachin released from prison
+553|Babylon conquers Edom
+539|Cyrus takes Babylon
 538|First return under Cyrus
+536|Temple foundation laid
+520|Rebuilding resumes (Haggai, Zechariah)
 516|Temple rebuilt
+479|Esther made queen
 473|Purim
 458|Ezra arrives
-445|Walls rebuilt
+445|Jerusalem's walls rebuilt in 52 days
+432|Nehemiah's second term
+332|Alexander the Great takes Judea
+323|Alexander dies; his empire is divided
+250|Greek translation of the Scriptures (Septuagint) begun
+198|Seleucids take Judea from Egypt
+167|Antiochus IV desecrates the temple; Maccabean revolt
+164|Temple rededicated (Hanukkah)
+142|Judea independent under Simon
+63|Pompey takes Jerusalem for Rome
+37|Herod captures Jerusalem
+20|Herod begins rebuilding the temple
+5|Jesus born (c. 6–4 BC)
+4|Herod dies
+-6|Judea becomes a Roman province
+-30|Jesus crucified (AD 30 or 33)
+-44|Herod Agrippa I dies
+-66|Jewish revolt against Rome
+-70|Romans destroy Jerusalem and the temple
+-73|Masada falls

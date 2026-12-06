@@ -844,3 +844,113 @@ Gilead {gilead-j} | r:Judg 11:1
   Jephthah | r:Judg 11–12 | Judge of Gilead; made a rash vow
 Job | r:Job | Righteous man of Uz who was tested
   Jemimah, Keziah, Keren-happuch | r:Job 42:13-15 | f | The most beautiful women in the land; given an inheritance
+
+== joseph-nt
+James {james-b}, Joses, Simon {simon-b}, Judas {jude-b} | r:Matt 13:55-56; Mark 6:3 | m:Mary | nt | Jesus' brothers; he also had sisters, unnamed. Catholic and Orthodox traditions read them as cousins or as Joseph's children by an earlier marriage
+
+== Asher
+Phanuel | r:Luke 2:36 | nt | Of the tribe of Asher; link not recorded
+  Anna {anna-p} | r:Luke 2:36-38 | f | nt | Prophetess who greeted the infant Jesus in the temple
+
+== Benjamin
+Paul's family | r:Rom 11:1; Phil 3:5; Acts 23:16 | g | nt | Paul says he was of the tribe of Benjamin; his parents are not named and the link is not recorded
+  Paul | r:Acts 7:58–28:31; Phil 3:5 | nt | Born Saul of Tarsus; apostle to the Gentiles
+  Paul's sister | r:Acts 23:16 | f | nt
+    Paul's nephew | r:Acts 23:16-22 | nt | Warned the Roman commander of a plot to kill Paul
+
+== Naphtali
+Tobiel | r:Tob 1:1 | apoc | Of Naphtali; Tobit 1:1 traces his line back through Asiel, but the link to Naphtali's sons is not recorded
+  Tobit | r:Tob 1–14 | w:Anna {anna-t} | apoc | Exile in Nineveh who buried the dead
+    Tobias | r:Tob 1:9; 5–14 | m:Anna {anna-t} | w:Sarah {sarah-t} | apoc | Travelled to Media with the angel Raphael
+Raguel | r:Tob 6:11; 7–8 | w:Edna | apoc | Kinsman of Tobit in Ecbatana; link not recorded
+  Sarah {sarah-t} | r:Tob 3:7-17; 6–8 | m:Edna | w:Tobias | f | apoc | Seven bridegrooms died on her wedding nights
+
+== Simeon
+Merari {merari-j} | r:Jdt 8:1 | apoc | Of Simeon; Judith 8:1 lists his ancestors, but the link to Simeon's sons is not recorded
+  Judith | r:Jdt 8–16 | w:Manasseh {manasseh-jd} | f | apoc | Widow of Bethulia who killed the general Holofernes
+
+== OTHER
+Herod's family | g | jos | Idumean (Edomite) by descent; the Bible names Herod and his heirs but not his ancestors, who come from the historian Josephus
+  Antipater {antipater-h} | jos | Idumean governor under the Hasmoneans and Rome; Herod's father (Josephus)
+    Herod the Great {herod-1} | r:Matt 2:1-22; Luke 1:5 | w:Doris, Mariamne {mariamne-h}, Mariamne II, Malthace, Cleopatra of Jerusalem | k | nt | King of Judea for Rome; rebuilt the temple
+      Aristobulus {aristobulus-4} | m:Mariamne {mariamne-h} | jos | Herod's son by the Hasmonean princess Mariamne; executed by his father in 7 BC (Josephus)
+        Herod Agrippa I {agrippa-1} | r:Acts 12:1-23 | k | nt | Killed James son of Zebedee and jailed Peter
+          Herod Agrippa II {agrippa-2} | r:Acts 25:13–26:32 | k | nt | Heard Paul's defence: "Do you think you can persuade me to be a Christian?"
+          Bernice | r:Acts 25:13,23; 26:30 | f | nt | Sat with her brother Agrippa II at Paul's hearing
+          Drusilla | r:Acts 24:24 | w:Felix | f | nt | Jewish wife of the governor Felix
+        Herodias | r:Matt 14:3-11; Mark 6:17-28 | w:Herod Philip {philip-h1}, Herod Antipas | f | nt | Married her uncle Philip, then his brother Antipas
+          Salome {salome-h} | r:Matt 14:6-11; Mark 6:22-28 | m:Herodias | w:Philip the tetrarch {philip-t} | f | nt | The dancing daughter; her name comes from Josephus
+      Herod Philip {philip-h1} | r:Matt 14:3; Mark 6:17 | m:Mariamne II | nt | Herodias' first husband; Josephus calls him simply Herod
+      Archelaus | r:Matt 2:22 | m:Malthace | k | nt | Ruled Judea after Herod
+      Herod Antipas | r:Luke 3:1,19-20; 13:31-32; 23:7-12; Mark 6:14-29 | m:Malthace | w:Herodias | k | nt | Tetrarch of Galilee who beheaded John the Baptist
+      Philip the tetrarch {philip-t} | r:Luke 3:1 | m:Cleopatra of Jerusalem | w:Salome {salome-h} | k | nt | Ruled the lands north-east of Galilee
+      Antipater II {antipater-2} | m:Doris | jos | Herod's eldest son, executed days before Herod died (Josephus)
+Simeon {simeon-hm} | r:1 Macc 2:1 | apoc | Priest of the family of Joarib (Jehoiarib), whose priestly division appears in 1 Chr 24:7
+  John {john-hm} | r:1 Macc 2:1 | apoc
+    Mattathias {mattathias-h} | r:1 Macc 2 | apoc | Priest of Modein who started the revolt against Antiochus IV
+      John Gaddi | r:1 Macc 2:2; 9:35-38 | apoc | Killed by raiders from Medeba
+      Simon Thassi | r:1 Macc 2:3; 13–16 | k | apoc | Won independence for Judea; murdered by his son-in-law
+        Judas {judas-hm}, Mattathias {mattathias-2} | r:1 Macc 16:2,16 | apoc | Murdered with their father at Dok
+        John Hyrcanus | r:1 Macc 16:1-24 | k | apoc | High priest and ruler after Simon
+          Aristobulus I | jos | k | Took the title of king (Josephus)
+          Alexander Jannaeus | w:Salome Alexandra | k | jos | Warrior king and high priest (Josephus)
+            Hyrcanus II | m:Salome Alexandra | k | jos | High priest under Rome (Josephus)
+              Alexandra {alexandra-h} | w:Alexander {alexander-h} | f | jos | Mother of Mariamne (Josephus)
+            Aristobulus II | m:Salome Alexandra | k | jos | Fought his brother for the throne until Pompey took Jerusalem (Josephus)
+              Alexander {alexander-h} | w:Alexandra {alexandra-h} | jos | Josephus
+                Mariamne {mariamne-h} | m:Alexandra {alexandra-h} | w:Herod the Great {herod-1} | f | jos | Hasmonean princess married to Herod, who later had her executed (Josephus)
+                Aristobulus III | m:Alexandra {alexandra-h} | hp | jos | Made high priest at 17, then drowned in a pool at Jericho on Herod's orders (Josephus)
+              Antigonus {antigonus-h} | k | jos | The last Hasmonean king, executed by Mark Antony in 37 BC (Josephus)
+      Judas Maccabeus | r:1 Macc 2:4; 3:1–9:22 | apoc | "The Hammer"; retook and rededicated the temple
+      Eleazar Avaran | r:1 Macc 2:5; 6:43-46 | apoc | Crushed under a war elephant he stabbed from below
+      Jonathan Apphus | r:1 Macc 2:5; 9–12 | hp | apoc | Leader and high priest after Judas
+Sirach | r:Sir 50:27 | apoc
+  Jesus son of Sirach | r:Sir 50:27; Sirach prologue | apoc | Wise teacher in Jerusalem who wrote the book of Sirach (Ecclesiasticus)
+    Ben Sira's grandson | r:Sirach prologue | apoc | Translated the book into Greek in Egypt about 132 BC
+Mother of seven sons | r:2 Macc 7 | f | apoc | Unnamed mother who urged her seven sons to die rather than break the Law
+  Her seven sons | r:2 Macc 7 | g | apoc
+Zechariah {zechariah-jb} | r:Luke 1:5-25,57-79 | w:Elizabeth | nt | Priest of the division of Abijah; struck mute until his son was named
+  John the Baptist | r:Luke 1; 3; Matt 3; 14:1-12 | m:Elizabeth | nt | Prophet who baptised Jesus
+Jonah {jonah-pt} | r:Matt 16:17; John 1:42 | nt | Father of Peter and Andrew; called Jonah in Matthew and John in John's Gospel
+  Simon Peter | r:Matt 4:18; 16:13-19; John 21; Acts 1–12 | w:Peter's wife | nt | Fisherman and leading apostle
+  Andrew | r:John 1:35-42; Matt 4:18 | nt | Fisherman who brought his brother to Jesus
+Zebedee | r:Matt 4:21; Mark 1:19-20 | w:Salome {salome-z} | nt | Galilean fisherman with hired men
+  James {james-z}, John {john-ap} | r:Matt 4:21; Mark 3:17 | m:Salome {salome-z} | nt | Apostles Jesus nicknamed "sons of thunder"
+Alphaeus | r:Mark 2:14; 3:18 | nt | Father of the apostle James, and of Levi (Matthew); these may be two different men named Alphaeus
+  James {james-a} | r:Mark 3:18 | nt | Apostle, son of Alphaeus
+  Matthew | r:Matt 9:9; 10:3; Mark 2:14 | nt | Tax collector called Levi in Mark; Gospel traditionally credited to him
+Clopas | r:John 19:25; Luke 24:18 | w:Mary {mary-c} | nt | Possibly the Cleopas who met Jesus on the road to Emmaus
+Annas | r:Luke 3:2; John 18:13-24; Acts 4:6 | hp | nt | Former high priest, still powerful at Jesus' trial
+  Daughter of Annas | r:John 18:13 | w:Caiaphas | f | nt
+Family at Bethany | r:John 11–12; Luke 10:38-42 | g | nt | Parents not named
+  Martha | r:Luke 10:38-42; John 11:1-44 | f | nt
+  Mary {mary-b} | r:Luke 10:38-42; John 11; 12:1-8 | f | nt
+  Lazarus | r:John 11:1-44; 12:1-11 | nt | Raised from the dead after four days
+Lois | r:2 Tim 1:5 | f | nt | Timothy's grandmother, praised for her sincere faith
+  Eunice | r:2 Tim 1:5; Acts 16:1 | w:Timothy's Greek father | f | nt | A Jewish believer married to a Greek
+    Timothy | r:Acts 16:1-3; 1–2 Timothy | m:Eunice | nt | Paul's young co-worker
+Simon of Cyrene | r:Mark 15:21; Luke 23:26 | nt | Made to carry Jesus' cross
+  Alexander {alexander-c}, Rufus | r:Mark 15:21 | nt | Named as if Mark's readers knew them
+Mary {mary-jm} | r:Acts 12:12 | f | nt | Her house in Jerusalem was a meeting place for believers
+  John Mark | r:Acts 12:12,25; 15:37-39; Col 4:10 | m:Mary {mary-jm} | nt | Barnabas's cousin; traditionally the author of Mark's Gospel
+
+== LOOSE
+Elizabeth | r:Luke 1:5-60 | w:Zechariah {zechariah-jb} | f | nt | A descendant of Aaron and Mary's relative; bore John in old age
+Salome {salome-z} | r:Mark 15:40; 16:1 | w:Zebedee | f | nt | Usually identified as the mother of James and John by comparing Mark 15:40 with Matthew 27:56
+Mary {mary-c} | r:John 19:25 | w:Clopas | f | nt | Stood by the cross
+Peter's wife | r:1 Cor 9:5; Mark 1:30 | w:Simon Peter | m:Peter's mother-in-law | f | nt | Travelled with Peter
+Caiaphas | r:Matt 26:3,57; John 11:49-53; 18:13-28 | w:Daughter of Annas | hp | nt | High priest who presided at Jesus' trial
+Felix | r:Acts 23:24–24:27 | w:Drusilla | k | nt | Roman governor who kept Paul in prison two years hoping for a bribe
+Priscilla | r:Acts 18; Rom 16:3 | w:Aquila | f | nt | Tentmaker and teacher who, with Aquila, taught Apollos
+Aquila | r:Acts 18; Rom 16:3 | w:Priscilla | nt | Jewish tentmaker from Pontus
+Ananias {ananias-s} | r:Acts 5:1-6 | w:Sapphira | nt | Lied about a gift and died
+Sapphira | r:Acts 5:1-11 | w:Ananias {ananias-s} | f | nt | Died three hours after her husband
+Joanna | r:Luke 8:3; 24:10 | w:Chuza | f | nt | Wife of Herod's steward; helped fund Jesus' work and found the empty tomb
+Mary Magdalene | r:Luke 8:2; John 20:1-18 | f | nt | First to see the risen Jesus
+Edna | r:Tob 7:2-8 | w:Raguel | f | apoc | Sarah's mother
+Anna {anna-t} | r:Tob 1:9; 2:11-14 | w:Tobit | f | apoc | Supported the blind Tobit by weaving
+Manasseh {manasseh-jd} | r:Jdt 8:2-3 | w:Judith | apoc | Died of sunstroke at the barley harvest
+Susanna | r:Sus 1–64 | w:Joakim | f | apoc | Falsely accused by two elders and cleared by young Daniel
+Joakim | r:Sus 1:1-4 | w:Susanna | apoc | Wealthy Jew of Babylon
+Eleazar {eleazar-sc} | r:2 Macc 6:18-31 | apoc | Aged scribe who chose death rather than pretend to eat pork
+Salome Alexandra | w:Alexander Jannaeus | f | k | jos | Queen of Judea after her husband's death; the last Jewish queen to rule in her own right (Josephus)
