@@ -217,6 +217,9 @@ button{font:inherit;color:inherit}
 .lsr:hover .lsn{color:var(--lapis)}.lsn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lsb{height:12px;background:var(--panel);border-radius:4px;overflow:hidden}.lsb i{display:block;height:100%;background:var(--lapis);opacity:.6;border-radius:4px}
 .lsa{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+.chrono{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 8px;font-size:14px;color:var(--mute)}
+.chrono button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer;font-size:13.5px;color:var(--ink)}
+.chrono button[aria-pressed=true]{background:var(--olive);border-color:var(--olive);color:#fff}
 .tleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:10px}
 .tleg i{display:inline-block;width:18px;height:9px;border-radius:3px;margin-right:6px;vertical-align:0}
 @media(max-width:820px){.view{height:auto;min-height:0}}
@@ -307,6 +310,8 @@ button{font:inherit;color:inherit}
       <h2>Timeline</h2>
       <p>Approximate dates. Ages before Abraham come straight from the Hebrew text of Genesis 5 and 11, anchored to Abraham's birth at about 2166 BC; later dates follow a common early-Exodus chronology (Exodus about 1446 BC) and Thiele's dates for the kings. Scholars disagree widely before David, so read early dates as rough.</p>
     </div>
+    <div class="chrono" role="group" aria-label="Chronology before Abraham"><span>Dates before Abraham:</span><button id="chMT" aria-pressed="true">Hebrew text</button><button id="chLXX" aria-pressed="false">Greek Septuagint</button></div>
+    <p class="mute2" id="chNote" hidden>The Septuagint, the Greek translation used by the early church, gives larger ages at fatherhood, putting creation near 5480 BC and the Flood near 3238 BC. It also adds a Cainan between Arphaxad and Shelah (followed by Luke 3:36). By its numbers Methuselah outlives the Flood by 14 years, a known puzzle; some manuscripts read 187 instead of 167 to fix it.</p>
     <div class="eras" id="eras" role="group" aria-label="Era"></div>
     <div class="tl" id="tl"><svg id="tlsvg" role="img" aria-label="Timeline chart"></svg></div>
     <ol class="tlev" id="tlev"></ol>
@@ -556,6 +561,20 @@ const fmtY=y=>y>0?`${y} BC`:`AD ${-y||1}`;
 const fmtR=(a,b)=>a===b?`c. ${fmtY(a)}`:(a>0&&b>0?`c. ${a}–${b} BC`:a<=0&&b<=0?`c. AD ${-a||1}–${-b}`:`c. ${fmtY(a)} – ${fmtY(b)}`);
 const items=TL.split('\n').map(l=>{const w=l.trim().split(/\s+/);const t=w.shift(),b=w.pop(),a=w.pop(),k=w.join(' ');return{t,n:byKey[k],s:+a,e:+b}}).filter(i=>{if(!i.n)console.warn('timeline key missing');return i.n});
 let era=0;
+/* Chronology switch: Hebrew (Masoretic) vs Greek (Septuagint) dates before Abraham, both anchored at Abraham c. 2166 BC */
+const LXX={Adam:[0,930],Seth:[230,912],Enosh:[435,905],Kenan:[625,910],Mahalalel:[795,895],Jared:[960,962],Enoch:[1122,365],Methuselah:[1287,969],Lamech:[1454,753],Noah:[1642,950],Shem:[2144,600],Arphaxad:[2244,565],Shelah:[2509,460],Eber:[2639,504],Peleg:[2773,339],Reu:[2903,339],Serug:[3035,330],'nahor-1':[3165,208],Terah:[3244,205]};
+const LXX0=2166+3314;
+const MTsave=new Map();for(const it of items)if(it.t==='L'&&LXX[it.n.key])MTsave.set(it,[it.s,it.e]);
+const EVsave=EV.map(e=>e[0]);const ERsave=ERAS.map(e=>[e[1],e[2]]);
+function setChrono(lxx){
+  for(const[it,[s0,e0]]of MTsave){if(lxx){const[b,l]=LXX[it.n.key];it.s=LXX0-b;it.e=LXX0-b-l}else{it.s=s0;it.e=e0}}
+  EV.forEach((e,i)=>{e[0]=EVsave[i];if(lxx&&e[1]==='Adam created')e[0]=LXX0;if(lxx&&e[1]==='The Flood')e[0]=LXX0-2242});
+  ERAS[0][1]=lxx?5500:ERsave[0][0];ERAS[0][2]=lxx?3100:ERsave[0][1];ERAS[1][1]=lxx?3300:ERsave[1][0];ERAS[1][2]=lxx?1940:ERsave[1][1];
+  document.getElementById('chMT').setAttribute('aria-pressed',!lxx);document.getElementById('chLXX').setAttribute('aria-pressed',lxx);document.getElementById('chNote').hidden=!lxx;
+  const al=document.getElementById('alR');if(al){al.min=lxx?-LXX0:-4114;}
+  drawTL();if(typeof drawAlive==='function')drawAlive();
+}
+document.getElementById('chMT').onclick=()=>setChrono(false);document.getElementById('chLXX').onclick=()=>setChrono(true);
 const erasEl=document.getElementById('eras'),tlEl=document.getElementById('tl'),tls=document.getElementById('tlsvg');
 erasEl.innerHTML=ERAS.map((e,i)=>`<button data-e="${i}" aria-pressed="${i===0}">${esc(e[0])}</button>`).join('');
 erasEl.addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(!b)return;era=+b.dataset.e;erasEl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawTL()});
