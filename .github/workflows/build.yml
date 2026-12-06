@@ -60,17 +60,19 @@ jobs:
             OTGenealogy.apk.sha256
 
       # A rolling pre-release tagged "latest", so the newest APK always has the same download link.
-      - name: Publish to the "latest" release
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+      # Branch builds go to a separate "preview" release so main's download link never changes.
+      - name: Publish the APK release
+        if: github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           VERSION=$(node -p "require('./package.json').version")
-          gh release delete latest --yes --cleanup-tag || true
-          gh release create latest OTGenealogy.apk OTGenealogy.apk.sha256 \
+          if [ "$GITHUB_REF" = "refs/heads/main" ]; then TAG=latest; LABEL="Latest build"; else TAG=preview; LABEL="Preview from ${GITHUB_REF_NAME}"; fi
+          gh release delete "$TAG" --yes --cleanup-tag || true
+          gh release create "$TAG" OTGenealogy.apk OTGenealogy.apk.sha256 \
             --prerelease \
             --target "$GITHUB_SHA" \
-            --title "Latest build (v$VERSION, build $GITHUB_RUN_NUMBER)" \
+            --title "$LABEL (v$VERSION, build $GITHUB_RUN_NUMBER)" \
             --notes "Debug-signed APK built from ${GITHUB_SHA::7}. Each new build installs over the previous one. SHA-256: $(cut -d' ' -f1 OTGenealogy.apk.sha256)"
 
   web:

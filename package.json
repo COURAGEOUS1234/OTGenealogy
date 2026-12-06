@@ -1,6 +1,6 @@
 {
   "name": "otgenealogy",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Old Testament Genealogy: family tree, kings, map, timeline and quiz",
   "scripts": {
     "build": "node scripts/build-web.mjs",
