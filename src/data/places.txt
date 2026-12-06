@@ -1,0 +1,74 @@
+#PLACES name|lon|lat|major(1/0)
+Ur|46.10|30.96|1
+Haran|39.03|36.86|1
+Babylon|44.42|32.54|1
+Nineveh|43.15|36.36|1
+Susa|48.25|32.19|1
+Erech (Uruk)|45.64|31.32|0
+Akkad|44.10|33.10|0
+Mount Ararat|44.30|39.70|1
+Memphis|31.25|29.85|1
+On (Heliopolis)|31.31|30.13|0
+Goshen|31.80|30.75|1
+Tahpanhes|32.10|30.85|0
+Mount Sinai|33.97|28.54|1
+Midian|35.10|28.30|1
+Kadesh-barnea|34.42|30.69|0
+Wilderness of Paran|34.40|30.10|0
+Ezion-geber|34.98|29.55|0
+Mount Hor|35.40|30.32|0
+Edom (Bozrah)|35.60|30.73|0
+Moab|35.70|31.18|0
+Mount Nebo|35.73|31.77|0
+Damascus|36.29|33.51|1
+Hamath|36.75|35.13|0
+Riblah|36.55|34.45|0
+Tyre|35.20|33.27|0
+Sidon|35.37|33.56|0
+Jerusalem|35.23|31.78|1
+Bethlehem|35.20|31.70|0
+Hebron|35.10|31.53|0
+Beersheba|34.79|31.25|0
+Gerar|34.60|31.38|0
+Sodom|35.40|31.08|0
+Bethel|35.22|31.93|0
+Ai|35.26|31.92|0
+Shechem|35.28|32.21|0
+Dothan|35.24|32.42|0
+Shiloh|35.29|32.06|0
+Jericho|35.44|31.87|0
+Gilgal|35.47|31.85|0
+Gibeah|35.23|31.82|0
+Gibeon|35.18|31.85|0
+Ramah|35.23|31.85|0
+Mizpah|35.22|31.88|0
+Anathoth|35.26|31.81|0
+Tekoa|35.21|31.63|0
+Valley of Elah|34.96|31.69|0
+Gath|34.85|31.70|0
+Gaza|34.46|31.50|0
+Zorah|34.97|31.78|0
+Timnah|34.91|31.78|0
+Lachish|34.85|31.56|0
+Ziklag|34.80|31.38|0
+En-gedi|35.39|31.46|0
+Joppa|34.75|32.05|0
+Samaria|35.19|32.28|0
+Tirzah|35.33|32.30|0
+Megiddo|35.18|32.58|0
+Jezreel|35.33|32.56|0
+Mount Gilboa|35.40|32.48|0
+Endor|35.41|32.65|0
+Mount Carmel|35.00|32.73|0
+Mount Tabor|35.39|32.69|0
+Shunem|35.33|32.61|0
+Nazareth|35.30|32.70|0
+Gath-hepher|35.32|32.74|0
+Dan|35.65|33.25|0
+Penuel|35.68|32.18|0
+Mahanaim|35.63|32.18|0
+Jabesh-gilead|35.60|32.40|0
+Ramoth-gilead|35.85|32.55|0
+Moresheth|34.90|31.60|0
+Tishbe|35.70|32.35|0
+Abel-meholah|35.55|32.33|0

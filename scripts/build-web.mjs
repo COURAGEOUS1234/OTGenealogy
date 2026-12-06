@@ -9,6 +9,10 @@ const out = 'www';
 mkdirSync(`${out}/fonts`, { recursive: true });
 
 let html = readFileSync('src/index.html', 'utf8');
+// Data lives in src/data/: __DATA_name__ is replaced by name.txt as a string, __JSON_name__ by name.json as an object.
+const safe = v => JSON.stringify(v).replace(/<\//g, '<\\/');
+html = html.replace(/__DATA_(\w+)__/g, (_, n) => safe(readFileSync(`src/data/${n}.txt`, 'utf8').replace(/\s+$/, '')));
+html = html.replace(/__JSON_(\w+)__/g, (_, n) => safe(JSON.parse(readFileSync(`src/data/${n}.json`, 'utf8'))));
 const swap = (from, to) => {
   if (!html.includes(from)) throw new Error(`build-web: expected text not found: ${from.slice(0, 60)}`);
   html = html.replace(from, to);

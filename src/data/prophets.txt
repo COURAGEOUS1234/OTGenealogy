@@ -1,0 +1,24 @@
+Samuel|United Israel|Saul,David|c. 1067–1015 BC|Anointed Israel's first two kings
+nathan-p|United Israel|David,Solomon|c. 1000–970 BC|Promised David a lasting dynasty; confronted him over Bathsheba
+gad-p|United Israel|David|c. 1015–970 BC|Offered David a choice of punishments after the census
+ahijah-sh|Israel (north)|Solomon,Jeroboam|c. 935–910 BC|Tore a cloak into twelve pieces to announce the split
+Elijah|Israel (north)|Ahab,ahaziah-i|c. 875–848 BC|Drought, fire on Mount Carmel, a chariot of fire
+micaiah-i|Israel (north)|Ahab,Jehoshaphat|c. 853 BC|Alone foretold Ahab's death in battle
+Elisha|Israel (north)|joram-i,Jehu,jehoahaz-i,jehoash-i|c. 850–795 BC|A double portion of Elijah's spirit, and twice the miracles
+Jonah|Israel (north)|jeroboam-2|c. 785–760 BC|Swallowed by a great fish; preached to Nineveh
+amos-p|Israel (north)|jeroboam-2,Uzziah|c. 760–750 BC|A Judean herdsman condemning the north's injustice
+Hosea|Israel (north)|jeroboam-2,Menahem,Pekah,hoshea-k|c. 755–715 BC|His marriage to Gomer pictured Israel's unfaithfulness
+Isaiah|Judah|Uzziah,Jotham,Ahaz,Hezekiah|c. 740–681 BC|The Immanuel sign; Jerusalem's rescue from Assyria
+micah-p|Judah|Jotham,Ahaz,Hezekiah|c. 735–700 BC|A ruler from Bethlehem; "act justly, love mercy"
+nahum-p|Judah|Manasseh,Josiah|c. 663–612 BC|The fall of Nineveh; no king named, so dated by its events
+Zephaniah|Judah|Josiah|c. 635–620 BC|The day of the Lord; possibly a great-great-grandson of Hezekiah
+Huldah|Judah|Josiah|c. 622 BC|Confirmed the newly found Book of the Law
+Jeremiah|Judah|Josiah,Jehoahaz,Jehoiakim,Jehoiachin,Zedekiah|c. 627–580 BC|Warned of Babylon for forty years and saw Jerusalem fall
+Habakkuk|Judah|Jehoiakim|c. 609–598 BC|Argued with God about injustice; king inferred from the rising Babylonian threat
+Ezekiel|Exiles in Babylon|Jehoiachin,Zedekiah,Nebuchadnezzar|c. 593–571 BC|Visions of God's throne and the valley of dry bones
+daniel-p|Babylon, then Persia|Jehoiakim,Nebuchadnezzar,Cyrus|c. 605–535 BC|Dreams, the writing on the wall, the lions' den
+obadiah-p|Judah (date debated)||Probably soon after 586 BC|Judgement on Edom; the shortest book
+Joel|Judah (date debated)||Date unknown|A locust plague as a picture of the day of the Lord
+Haggai|Judah (Persian province)|Zerubbabel,jeshua-hp|520 BC|Got the rebuilding of the temple restarted
+zechariah-p|Judah (Persian province)|Zerubbabel,jeshua-hp|c. 520–518 BC|Night visions; a king "riding on a donkey"
+Malachi|Judah (Persian province)|Nehemiah|c. 450–430 BC|The last prophetic book; Elijah will return

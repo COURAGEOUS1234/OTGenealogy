@@ -1,0 +1,846 @@
+== ROOT
+Adam | r:Gen 2–5 | w:Eve | First man, formed from the dust; lived 930 years
+  Cain | r:Gen 4:1-17 | m:Eve | Farmer who killed his brother Abel
+    Enoch {enoch-c} | r:Gen 4:17 | m:Cain's wife | Cain named a city after him
+      Irad | r:Gen 4:18
+        Mehujael | r:Gen 4:18
+          Methushael | r:Gen 4:18
+            Lamech {lamech-c} | r:Gen 4:18-24 | w:Adah {adah-l}, Zillah | Boasted of avenging himself seventy-sevenfold
+              Jabal | r:Gen 4:20 | m:Adah {adah-l} | Father of tent-dwelling herders
+              Jubal | r:Gen 4:21 | m:Adah {adah-l} | Father of lyre and pipe players
+              Tubal-cain | r:Gen 4:22 | m:Zillah | Forger of bronze and iron tools
+              Naamah {naamah-c} | r:Gen 4:22 | m:Zillah | f
+  Abel | r:Gen 4:2-8 | m:Eve | Shepherd whose offering God accepted
+  Seth | r:Gen 4:25; 5:3-8 | m:Eve | Given in place of Abel; lived 912 years
+    Enosh | r:Gen 5:6-11 | In his day people began to call on the Lord; lived 905 years
+      Kenan | r:Gen 5:9-14 | Lived 910 years
+        Mahalalel | r:Gen 5:12-17 | Lived 895 years
+          Jared | r:Gen 5:15-20 | Lived 962 years
+            Enoch | r:Gen 5:18-24 | Walked with God and was taken at 365 years
+              Methuselah | r:Gen 5:21-27 | Lived 969 years, the longest recorded life
+                Lamech | r:Gen 5:25-31 | Lived 777 years
+                  Noah | r:Gen 5:28–9:29 | Built the ark and survived the flood; lived 950 years
+
+== Noah
+Shem | r:Gen 10:21-31; 11:10-11 | Blessed by Noah
+  Elam {elam-s} | r:Gen 10:22 | g | Ancestor of the Elamites
+  Asshur | r:Gen 10:22 | g | Ancestor of Assyria
+  Arphaxad | r:Gen 11:10-13 | Born two years after the flood
+    Shelah | r:Gen 11:12-15 | Luke 3:36 places a Cainan between Arphaxad and Shelah, following the Greek Old Testament
+      Eber | r:Gen 11:14-17 | The name "Hebrew" is linked to him
+        Peleg | r:Gen 10:25; 11:16-19 | In his days the earth was divided
+          Reu | r:Gen 11:18-21
+            Serug | r:Gen 11:20-23
+              Nahor {nahor-1} | r:Gen 11:22-25
+                Terah | r:Gen 11:24-32 | Left Ur of the Chaldeans for Haran
+        Joktan | r:Gen 10:25-30 | Father of thirteen Arabian peoples
+          Almodad, Sheleph, Hazarmaveth, Jerah, Hadoram, Uzal, Diklah, Obal, Abimael, Sheba {sheba-j}, Ophir, Havilah {havilah-j}, Jobab | r:Gen 10:26-29 | g
+  Lud | r:Gen 10:22 | g
+  Aram {aram-s} | r:Gen 10:22-23 | g | Ancestor of the Arameans
+    Uz {uz-a}, Hul, Gether, Mash | r:Gen 10:23 | g
+Ham | r:Gen 9:18-27; 10:6-20 | Father of the southern peoples
+  Cush | r:Gen 10:6-8 | g | Ethiopia and Arabia
+    Seba, Havilah, Sabtah, Sabteca | r:Gen 10:7 | g
+    Raamah | r:Gen 10:7 | g
+      Sheba {sheba-c}, Dedan {dedan-c} | r:Gen 10:7 | g
+    Nimrod | r:Gen 10:8-12 | k | Mighty hunter; founded Babel, Erech and Nineveh
+  Mizraim | r:Gen 10:6,13-14 | g | Egypt
+    Ludim, Anamim, Lehabim, Naphtuhim, Pathrusim, Caphtorim | r:Gen 10:13-14 | g
+    Casluhim | r:Gen 10:14 | g | The Philistines came from them
+  Put | r:Gen 10:6 | g | Libya
+  Canaan | r:Gen 9:25-27; 10:15-19 | Cursed by Noah; father of the Canaanite peoples
+    Sidon | r:Gen 10:15 | g | Firstborn; the Phoenician city
+    Heth | r:Gen 10:15 | g | The Hittites
+    Jebusites, Amorites, Girgashites, Hivites, Arkites, Sinites, Arvadites, Zemarites, Hamathites | r:Gen 10:16-18 | g
+Japheth | r:Gen 10:2-5 | Father of the coastland peoples
+  Gomer | r:Gen 10:2-3 | g
+    Ashkenaz, Riphath, Togarmah | r:Gen 10:3 | g
+  Magog, Madai, Tubal, Meshech, Tiras | r:Gen 10:2 | g
+  Javan | r:Gen 10:2,4 | g | The Greeks (Ionians)
+    Elishah, Tarshish, Kittim, Dodanim | r:Gen 10:4 | g
+
+== Terah
+Abraham | r:Gen 11:26–25:10 | w:Sarah, Hagar, Keturah | Called Abram until Gen 17; father of many nations; died at 175
+Nahor | r:Gen 11:26-29; 22:20-24 | w:Milcah, Reumah
+Haran {haran-t} | r:Gen 11:26-28 | Died in Ur before his father
+Sarah | r:Gen 11:29–23:2; 20:12 | w:Abraham | f | Called Sarai until Gen 17; Abraham's half-sister by the same father; bore Isaac at 90
+
+== haran-t
+Lot | r:Gen 11:27–19:38 | Settled near Sodom; rescued before its destruction
+  Moab | r:Gen 19:37 | m:Lot's elder daughter | Father of the Moabites
+  Ben-ammi | r:Gen 19:38 | m:Lot's younger daughter | Father of the Ammonites
+Milcah | r:Gen 11:29 | w:Nahor | f
+Iscah | r:Gen 11:29 | f
+
+== Nahor
+Uz, Buz, Chesed, Hazo, Pildash, Jidlaph | r:Gen 22:21-22 | m:Milcah
+Kemuel | r:Gen 22:21 | m:Milcah
+  Aram {aram-k} | r:Gen 22:21
+Bethuel | r:Gen 22:22-23; 24:15 | m:Milcah
+  Rebekah | r:Gen 24–27 | w:Isaac | f | Mother of Esau and Jacob
+  Laban | r:Gen 24:29–31:55 | Jacob's uncle and father-in-law
+    Leah | r:Gen 29–49 | w:Jacob | f | Mother of six tribes
+    Rachel | r:Gen 29–35 | w:Jacob | f | Jacob's beloved; died giving birth to Benjamin
+Tebah, Gaham, Tahash | r:Gen 22:24 | m:Reumah
+Maacah {maacah-n} | r:Gen 22:24 | m:Reumah
+
+== Abraham
+Ishmael | r:Gen 16; 21; 25:12-18 | m:Hagar | Firstborn of Abraham; father of twelve princes; died at 137
+  Nebaioth, Kedar, Adbeel, Mibsam, Mishma, Dumah, Massa, Hadad {hadad-i}, Tema, Jetur, Naphish, Kedemah | r:Gen 25:13-15 | Tribal princes of Arabia
+  Basemath {basemath-i} | r:Gen 36:3; 28:9 | w:Esau | f | Also called Mahalath
+Isaac | r:Gen 21–35 | m:Sarah | w:Rebekah | Son of the promise; bound on Mount Moriah; died at 180
+Zimran, Medan, Ishbak, Shuah | r:Gen 25:2 | m:Keturah
+Jokshan | r:Gen 25:2-3 | m:Keturah
+  Sheba, Dedan | r:Gen 25:3
+Midian | r:Gen 25:2-4 | m:Keturah | Father of the Midianites
+  Ephah, Epher, Hanoch {hanoch-m}, Abida, Eldaah | r:Gen 25:4
+  Jethro | r:Ex 2:16-21; 3:1; 18 | Priest of Midian, also called Reuel; how he descends from Midian is not recorded
+    Zipporah | r:Ex 2:21; 4:25 | w:Moses | f
+    Hobab | r:Num 10:29; Judg 4:11 | Moses' brother-in-law and guide
+
+== Isaac
+Esau | r:Gen 25–36 | m:Rebekah | w:Judith, Adah {adah-e}, Oholibamah {oholibamah}, Basemath {basemath-i} | Also called Edom; sold his birthright for stew
+  Eliphaz | r:Gen 36:4,10-12 | m:Adah {adah-e}
+    Teman, Omar, Zepho, Gatam, Kenaz {kenaz-e} | r:Gen 36:11 | Edomite chiefs
+    Amalek | r:Gen 36:12 | m:Timna | Father of the Amalekites
+  Reuel {reuel-e} | r:Gen 36:4,13 | m:Basemath {basemath-i}
+    Nahath, Zerah {zerah-e}, Shammah {shammah-e}, Mizzah | r:Gen 36:13
+  Jeush, Jalam, Korah {korah-e} | r:Gen 36:5,14 | m:Oholibamah {oholibamah}
+Jacob | r:Gen 25–50 | m:Rebekah | w:Leah, Rachel, Bilhah, Zilpah | Renamed Israel; father of the twelve tribes; died in Egypt at 147
+
+== Jacob
+Reuben | r:Gen 29:32; 35:22; 46:9 | m:Leah | Firstborn; lost the birthright
+  Hanoch {hanoch-r}, Hezron {hezron-r}, Carmi {carmi-r} | r:Gen 46:9
+  Pallu | r:Gen 46:9; Num 26:5-9
+    Eliab {eliab-r} | r:Num 26:8
+      Nemuel {nemuel-r} | r:Num 26:9
+      Dathan, Abiram | r:Num 16; 26:9 | Joined Korah's revolt; swallowed by the earth
+Simeon | r:Gen 29:33; 34; 46:10 | m:Leah
+  Jemuel, Jamin, Ohad, Jachin, Zohar | r:Gen 46:10
+  Shaul {shaul-s} | r:Gen 46:10 | Son of a Canaanite woman
+Levi | r:Gen 29:34; Ex 6:16-25 | m:Leah | Father of the priests and Levites; lived 137 years
+Judah | r:Gen 29:35; 38; 49:8-12 | m:Leah | w:Bath-shua, Tamar | The royal tribe
+Dan | r:Gen 30:6; 46:23 | m:Bilhah
+  Hushim | r:Gen 46:23 | Called Shuham in Num 26:42
+  Manoah | r:Judg 13 | Of the clan of the Danites; link to Dan's sons not recorded
+    Samson | r:Judg 13–16 | Judge of great strength; took a Nazirite vow from birth
+Naphtali | r:Gen 30:8; 46:24 | m:Bilhah
+  Jahzeel, Guni, Jezer, Shillem | r:Gen 46:24
+  Abinoam | r:Judg 4:6 | Of Kedesh in Naphtali; link not recorded
+    Barak | r:Judg 4–5 | Led Israel's army with Deborah
+Gad | r:Gen 30:11; 46:16 | m:Zilpah
+  Ziphion, Haggi, Shuni, Ezbon, Eri, Arodi, Areli | r:Gen 46:16
+Asher | r:Gen 30:13; 46:17 | m:Zilpah
+  Imnah, Ishvah, Ishvi | r:Gen 46:17
+  Beriah {beriah-a} | r:Gen 46:17
+    Heber {heber-a}, Malchiel | r:Gen 46:17
+  Serah | r:Gen 46:17; Num 26:46 | f
+Issachar | r:Gen 30:18; 46:13 | m:Leah
+  Tola {tola-i}, Puah {puah-i}, Jashub, Shimron | r:Gen 46:13
+  Dodo | r:Judg 10:1 | Of Issachar; link not recorded
+    Puah {puah-j} | r:Judg 10:1
+      Tola | r:Judg 10:1-2 | Judged Israel 23 years
+  Ahijah {ahijah-i} | r:1 Kgs 15:27 | Of the house of Issachar; link not recorded
+    Baasha | r:1 Kgs 15:27–16:7 | k | King of Israel 24 years; wiped out Jeroboam's house
+      Elah {elah-i} | r:1 Kgs 16:8-14 | k | King of Israel 2 years; murdered by Zimri
+Zebulun | r:Gen 30:20; 46:14 | m:Leah
+  Sered, Elon {elon-z}, Jahleel | r:Gen 46:14
+Dinah | r:Gen 30:21; 34 | m:Leah | f | Only daughter of Jacob named in the text
+Joseph | r:Gen 30:24; 37–50 | m:Rachel | w:Asenath | Sold into Egypt; rose to govern it; died at 110
+Benjamin | r:Gen 35:16-18; 46:21 | m:Rachel | Youngest son; born on the road to Bethlehem
+
+== Levi
+Gershon | r:Ex 6:17; Num 3:21-26 | Clan that carried the tabernacle's curtains
+  Libni, Shimei {shimei-g} | r:Ex 6:17
+Kohath | r:Ex 6:18; Num 4:1-15 | Clan that carried the holy objects; lived 133 years
+  Amram | r:Ex 6:18-20 | w:Jochebed | Lived 137 years
+  Izhar | r:Ex 6:18,21
+    Korah | r:Num 16 | Led a revolt against Moses and Aaron; his sons survived (Num 26:11)
+      Assir, Abiasaph | r:Ex 6:24
+      Elkanah {elkanah-k} | r:Ex 6:24
+      Zuph | r:1 Sam 1:1; 1 Chr 6:22-35 | 1 Chr 6 lists several generations between Korah and Zuph
+        Tohu | r:1 Sam 1:1
+          Elihu {elihu-s} | r:1 Sam 1:1
+            Jeroham {jeroham-s} | r:1 Sam 1:1
+              Elkanah | r:1 Sam 1–2 | w:Hannah, Peninnah | Ephraimite by residence, Levite by descent
+    Nepheg {nepheg-l}, Zichri | r:Ex 6:21
+  Hebron {hebron-k} | r:Ex 6:18
+  Uzziel | r:Ex 6:18,22
+    Mishael {mishael-l}, Elzaphan, Sithri | r:Ex 6:22 | Mishael and Elzaphan carried out Nadab and Abihu
+Merari | r:Ex 6:19; Num 4:29-33 | Clan that carried the tabernacle's frames
+  Mahli, Mushi | r:Ex 6:19
+Jochebed | r:Ex 6:20; Num 26:59 | w:Amram | f | Daughter of Levi; mother of Miriam, Aaron and Moses
+
+== Elkanah
+Samuel | r:1 Sam 1–25 | m:Hannah | Prophet and last judge; anointed Saul and David
+  Joel {joel-s} | r:1 Sam 8:2
+    Heman | r:1 Chr 6:33 | Temple singer under David
+  Abijah {abijah-s} | r:1 Sam 8:2
+
+== Amram
+Miriam | r:Ex 15:20-21; Num 12; 20:1 | m:Jochebed | f | Prophetess; led the song at the sea
+Aaron | r:Ex 4–Num 20 | m:Jochebed | w:Elisheba | hp | First high priest; died on Mount Hor at 123
+Moses | r:Exodus–Deuteronomy | m:Jochebed | w:Zipporah | Led Israel out of Egypt and received the Law; died at 120
+
+== Moses
+Gershom {gershom-m} | r:Ex 2:22; 18:3 | m:Zipporah
+  Jonathan {jonathan-dan} | r:Judg 18:30 | Priest of the tribe of Dan's shrine
+Eliezer {eliezer-m} | r:Ex 18:4; 1 Chr 23:15-17 | m:Zipporah
+  Rehabiah | r:1 Chr 23:17
+
+== Aaron
+Nadab, Abihu | r:Lev 10:1-2 | m:Elisheba | Died offering unauthorised fire
+Eleazar | r:Num 20:25-28; Josh 24:33 | m:Elisheba | hp | High priest after Aaron
+Ithamar | r:Ex 6:23; 1 Chr 24:3-6 | m:Elisheba | Oversaw the Levites' work
+
+== Eleazar
+Phinehas | r:Num 25:7-13 | hp | His zeal stopped a plague; given a lasting priesthood
+  Abishua | r:1 Chr 6:4 | hp
+    Bukki | r:1 Chr 6:5 | hp
+      Uzzi | r:1 Chr 6:5 | hp
+        Zerahiah | r:1 Chr 6:6
+          Meraioth | r:1 Chr 6:6
+            Amariah {amariah-1} | r:1 Chr 6:7
+              Ahitub {ahitub-1} | r:1 Chr 6:8
+                Zadok | r:2 Sam 8:17; 1 Kgs 1:32-45 | hp | Anointed Solomon; first high priest of the temple era
+
+== Zadok
+Ahimaaz | r:2 Sam 15:27; 17:17-21; 1 Chr 6:8 | Carried news to David during Absalom's revolt
+  Azariah {azariah-1} | r:1 Kgs 4:2; 1 Chr 6:9 | hp
+    Johanan {johanan-p} | r:1 Chr 6:9
+      Azariah {azariah-2} | r:1 Chr 6:10 | hp | Served in the temple Solomon built
+        Amariah {amariah-2} | r:1 Chr 6:11; 2 Chr 19:11 | hp | Chief priest under Jehoshaphat
+          Ahitub {ahitub-2} | r:1 Chr 6:11
+            Zadok {zadok-2} | r:1 Chr 6:12
+              Shallum {shallum-p} | r:1 Chr 6:12
+                Hilkiah {hilkiah-p} | r:2 Kgs 22:8; 1 Chr 6:13 | hp | Found the Book of the Law in Josiah's reign
+                  Azariah {azariah-3} | r:1 Chr 6:13
+                    Seraiah {seraiah-p} | r:2 Kgs 25:18-21; 1 Chr 6:14 | hp | Chief priest executed at Riblah by Babylon
+
+== seraiah-p
+Jehozadak | r:1 Chr 6:14-15 | Taken into exile by Nebuchadnezzar
+  Jeshua {jeshua-hp} | r:Ezra 3:2; Hag 1:1; Zech 3 | hp | High priest of the return; also called Joshua
+    Joiakim | r:Neh 12:10,26 | hp
+      Eliashib {eliashib-hp} | r:Neh 3:1; 12:10; 13:4 | hp | Rebuilt the Sheep Gate
+        Joiada | r:Neh 12:10; 13:28 | hp
+          Jonathan {jonathan-hp} | r:Neh 12:11 | hp | Also Johanan (Neh 12:22)
+            Jaddua | r:Neh 12:11,22 | hp | Last high priest named in the Old Testament
+Ezra | r:Ezra 7:1-10 | Priest and scribe who taught the Law in Jerusalem; "son of Seraiah" likely means descendant
+
+== Ithamar
+Eli | r:1 Sam 1–4 | hp | Priest at Shiloh; descent from Ithamar is inferred from 1 Chr 24:3, with generations between not recorded
+  Hophni | r:1 Sam 2:12-34; 4:11 | Corrupt priest killed in battle
+  Phinehas {phinehas-e} | r:1 Sam 4:11-22 | Killed when the ark was captured
+    Ichabod | r:1 Sam 4:21 | His name means "the glory has departed"
+    Ahitub {ahitub-e} | r:1 Sam 14:3; 22:9
+      Ahijah {ahijah-p} | r:1 Sam 14:3,18 | Priest with Saul
+      Ahimelech | r:1 Sam 21–22 | Priest at Nob, killed on Saul's orders for helping David
+        Abiathar | r:1 Sam 22:20; 1 Kgs 2:26-27 | hp | David's priest; banished by Solomon
+
+== Judah
+Er, Onan | r:Gen 38:3-10 | m:Bath-shua | Both died for their wickedness
+Shelah {shelah-j} | r:Gen 38:5; 1 Chr 4:21 | m:Bath-shua
+  Er {er-s}, Laadah | r:1 Chr 4:21
+Perez | r:Gen 38:29; Ruth 4:18 | m:Tamar | Twin of Zerah
+  Hezron | r:Ruth 4:18-19; 1 Chr 2:5,9,21-24 | w:Abijah {abijah-hz}, Daughter of Machir {machir-d}
+    Ram | r:Ruth 4:19; 1 Chr 2:9-10
+      Amminadab | r:Ruth 4:19; Ex 6:23
+        Nahshon | r:Num 1:7; 7:12; Ruth 4:20 | Leader of Judah in the wilderness
+          Salmon | r:Ruth 4:20-21; 1 Chr 2:11
+            Boaz | r:Ruth 2–4 | w:Ruth | Kinsman-redeemer of Bethlehem
+              Obed | r:Ruth 4:17,21 | m:Ruth
+                Jesse | r:1 Sam 16; 1 Chr 2:12-17 | Of Bethlehem
+        Elisheba | r:Ex 6:23 | w:Aaron | f | Wife of Aaron, sister of Nahshon
+    Caleb {caleb-h} | r:1 Chr 2:9,18-20,42-50 | w:Azubah, Jerioth, Ephrath, Ephah {ephah-c}, Maacah {maacah-c} | Also called Chelubai
+      Hur | r:1 Chr 2:19-20; Ex 17:10-12 | m:Ephrath | Likely the Hur who held up Moses' hands
+        Uri | r:1 Chr 2:20
+          Bezalel | r:Ex 31:2-5; 35:30 | Master craftsman of the tabernacle
+    Jerahmeel | r:1 Chr 2:9,25-41 | w:Atarah | Father of a large clan of Judah
+  Hamul | r:Gen 46:12
+Zerah | r:Gen 38:30; 1 Chr 2:6 | m:Tamar
+  Zimri {zimri-z} | r:1 Chr 2:6
+    Carmi | r:1 Chr 2:7; Josh 7:1
+      Achan | r:Josh 7 | Took devoted plunder at Jericho; also Achar
+  Ethan, Heman {heman-z}, Calcol, Dara | r:1 Chr 2:6; 1 Kgs 4:31 | Renowned for wisdom
+Jephunneh | r:Num 13:6; 32:12 | A Kenizzite counted in Judah; link not recorded
+  Caleb | r:Num 13–14; Josh 14–15 | Faithful spy; took Hebron at 85
+    Iru, Elah {elah-c}, Naam | r:1 Chr 4:15
+    Achsah | r:Josh 15:16-19; Judg 1:12-15 | w:Othniel | f | Asked her father for springs of water
+Kenaz {kenaz-j} | r:Judg 1:13; 1 Chr 4:13 | Younger brother of Caleb, or of his clan
+  Othniel | r:Judg 3:7-11 | w:Achsah | First judge of Israel
+    Hathath | r:1 Chr 4:13
+  Seraiah {seraiah-k} | r:1 Chr 4:13
+Elimelech | r:Ruth 1:1-3 | w:Naomi | Of Bethlehem in Judah; link not recorded
+  Mahlon | r:Ruth 1:2-5; 4:10 | w:Ruth | Died in Moab
+  Chilion | r:Ruth 1:2-5 | w:Orpah | Died in Moab
+
+== Jesse
+Eliab, Abinadab {abinadab-j}, Shimea, Nethanel, Raddai, Ozem | r:1 Sam 16:6-9; 1 Chr 2:13-15 | David's older brothers
+David | r:1 Sam 16–1 Kgs 2 | w:Michal, Ahinoam, Abigail, Maacah {maacah-t}, Haggith, Abital, Eglah, Bathsheba | k | Shepherd, psalmist and king of Israel 40 years; promised an everlasting throne
+Zeruiah | r:1 Chr 2:16 | f | David's sister
+  Abishai | r:1 Sam 26:6; 2 Sam 23:18 | David's warrior
+  Joab | r:2 Sam 2–20; 1 Kgs 2 | David's army commander
+  Asahel | r:2 Sam 2:18-23 | Swift runner killed by Abner
+Abigail {abigail-j} | r:1 Chr 2:16-17 | f | David's sister
+  Amasa | r:2 Sam 17:25; 20:4-10 | Absalom's commander; killed by Joab
+
+== Shimea
+Jonadab | r:2 Sam 13:3-5 | Advised Amnon's scheme
+Jonathan {jonathan-sh} | r:2 Sam 21:21 | Killed a giant of Gath
+
+== David
+Amnon | r:2 Sam 3:2; 13 | m:Ahinoam | Firstborn; killed by Absalom
+Chileab | r:2 Sam 3:3 | m:Abigail | Called Daniel in 1 Chr 3:1
+Absalom | r:2 Sam 3:3; 13–18 | m:Maacah {maacah-t} | Rebelled against his father; killed by Joab
+  Tamar {tamar-a} | r:2 Sam 14:27 | f
+Tamar {tamar-d} | r:2 Sam 13 | m:Maacah {maacah-t} | f
+Adonijah | r:2 Sam 3:4; 1 Kgs 1–2 | m:Haggith | Tried to seize the throne
+Shephatiah {shephatiah-d} | r:2 Sam 3:4 | m:Abital
+Ithream | r:2 Sam 3:5 | m:Eglah
+Shimea {shimea-d}, Shobab, Nathan {nathan-d} | r:1 Chr 3:5 | m:Bathsheba
+Solomon | r:2 Sam 12:24; 1 Kgs 1–11 | m:Bathsheba | w:Naamah, Pharaoh's daughter | k | Built the temple; king 40 years; also called Jedidiah
+Ibhar, Elishua, Elpelet, Nogah, Nepheg, Japhia, Elishama {elishama-d}, Eliada, Eliphelet | r:1 Chr 3:6-8 | Born in Jerusalem
+
+== Solomon
+Rehoboam | r:1 Kgs 12–14 | m:Naamah | k | King of Judah 17 years; the kingdom split under him
+  Abijah {abijah-k} | r:1 Kgs 15:1-8; 2 Chr 13 | m:Maacah {maacah-a} | k | King of Judah 3 years; also Abijam
+    Asa | r:1 Kgs 15:9-24 | w:Azubah {azubah-q} | k | King of Judah 41 years; removed idols, even deposing Maacah as queen mother
+      Jehoshaphat | r:1 Kgs 22; 2 Chr 17–20 | m:Azubah {azubah-q} | k | King of Judah 25 years; sent teachers of the Law
+        Jehoram {jehoram-j} | r:2 Kgs 8:16-24 | w:Athaliah | k | King of Judah 8 years
+        Azariah {azariah-jh}, Jehiel, Zechariah {zechariah-jh}, Azariahu, Michael, Shephatiah {shephatiah-jh} | r:2 Chr 21:2-4 | Killed by their brother Jehoram
+
+== jehoram-j
+Ahaziah {ahaziah-j} | r:2 Kgs 8:25–9:29 | m:Athaliah | k | King of Judah 1 year; killed by Jehu
+  Joash {joash-j} | r:2 Kgs 11–12 | m:Zibiah | k | Hidden from Athaliah as a baby; King of Judah 40 years
+    Amaziah | r:2 Kgs 14 | m:Jehoaddin | k | King of Judah 29 years
+      Uzziah | r:2 Kgs 15:1-7; 2 Chr 26 | m:Jecoliah | k | King of Judah 52 years; struck with leprosy; also Azariah
+        Jotham | r:2 Kgs 15:32-38 | m:Jerusha | k | King of Judah 16 years
+          Ahaz | r:2 Kgs 16; Isa 7 | k | King of Judah 16 years; turned to Assyria
+            Hezekiah | r:2 Kgs 18–20; Isa 36–39 | m:Abi | k | King of Judah 29 years; trusted God against Sennacherib
+              Manasseh | r:2 Kgs 21; 2 Chr 33 | m:Hephzibah | k | King of Judah 55 years; repented in captivity
+                Amon | r:2 Kgs 21:19-26 | m:Meshullemeth | k | King of Judah 2 years
+                  Josiah | r:2 Kgs 22–23 | m:Jedidah | k | Crowned at eight; renewed the covenant; killed at Megiddo
+Jehosheba | r:2 Kgs 11:2; 2 Chr 22:11 | w:Jehoiada | f | Rescued the infant Joash
+
+== Josiah
+Johanan {johanan-j} | r:1 Chr 3:15 | Firstborn
+Jehoahaz | r:2 Kgs 23:31-34 | m:Hamutal | k | Reigned 3 months; taken to Egypt; also Shallum
+Jehoiakim | r:2 Kgs 23:34–24:6; Jer 36 | m:Zebidah | k | Born Eliakim; burned Jeremiah's scroll
+  Jehoiachin | r:2 Kgs 24:8-17; 25:27-30 | m:Nehushta | k | Reigned 3 months; exiled to Babylon; also Jeconiah
+    Shealtiel | r:1 Chr 3:17; Ezra 3:2
+    Malchiram, Shenazzar, Jekamiah, Hoshama, Nedabiah | r:1 Chr 3:18
+    Pedaiah | r:1 Chr 3:18-19
+      Zerubbabel | r:Ezra 3–5; Hag 1–2 | k | Governor of Judah; rebuilt the temple. Ezra and Haggai call him son of Shealtiel
+      Shimei {shimei-pd} | r:1 Chr 3:19
+Zedekiah | r:2 Kgs 24:17–25:7; Jer 52 | m:Hamutal | k | Born Mattaniah; last king of Judah; blinded and exiled
+
+== Zerubbabel
+Meshullam {meshullam-z}, Hashubah, Ohel, Berechiah {berechiah-z}, Hasadiah, Jushab-hesed | r:1 Chr 3:19-20
+Shelomith | r:1 Chr 3:19 | f
+Hananiah {hananiah-z} | r:1 Chr 3:19-21
+  Pelatiah, Jeshaiah | r:1 Chr 3:21
+  Shecaniah | r:1 Chr 3:21-22 | Where he joins the line is unclear in the Hebrew
+    Shemaiah {shemaiah-z} | r:1 Chr 3:22
+      Hattush, Igal, Bariah, Shaphat {shaphat-z} | r:1 Chr 3:22
+      Neariah | r:1 Chr 3:22-23
+        Hizkiah, Azrikam | r:1 Chr 3:23
+        Elioenai | r:1 Chr 3:23-24
+          Hodaviah, Eliashib, Pelaiah, Akkub, Johanan, Delaiah, Anani | r:1 Chr 3:24 | The last generation of David's line recorded
+
+== Joseph
+Manasseh {manasseh-j} | r:Gen 41:51; 48 | m:Asenath | Firstborn; father of a tribe
+  Machir | r:Num 26:29; Josh 17:1; 1 Chr 7:14-17 | m:An Aramean concubine | w:Maacah {maacah-m} | Warrior who took Gilead
+    Gilead | r:Num 26:29-30
+      Helek, Asriel, Shechem {shechem-m}, Shemida | r:Num 26:30-32
+      Iezer | r:Num 26:30 | Also Abiezer; Gideon's clan
+        Joash {joash-g} | r:Judg 6:11,29-31 | Generations between Abiezer and Joash are not recorded
+          Gideon | r:Judg 6–8 | Judge who routed Midian with 300 men; also Jerubbaal
+            Jether {jether-g} | r:Judg 8:20
+            Abimelech {abimelech-g} | r:Judg 9 | k | Made himself king at Shechem; killed his brothers
+            Jotham {jotham-g} | r:Judg 9:5-21 | Youngest son; told the parable of the trees
+      Hepher | r:Num 26:32
+        Zelophehad | r:Num 27:1-11; 36 | Died with no sons
+          Mahlah, Noah {noah-z}, Hoglah, Milcah {milcah-z}, Tirzah | r:Num 27:1-7 | f | Won daughters the right to inherit
+Ephraim | r:Gen 41:52; 48 | m:Asenath | Blessed above his older brother
+  Shuthelah | r:Num 26:35; 1 Chr 7:20
+  Beriah {beriah-e} | r:1 Chr 7:23 | Born after his brothers were killed by raiders
+    Rephah | r:1 Chr 7:25
+      Resheph | r:1 Chr 7:25
+        Telah | r:1 Chr 7:25
+          Tahan | r:1 Chr 7:25
+            Ladan | r:1 Chr 7:26
+              Ammihud | r:1 Chr 7:26
+                Elishama {elishama-e} | r:Num 1:10; 1 Chr 7:26 | Leader of Ephraim in the wilderness
+                  Nun | r:1 Chr 7:27
+                    Joshua | r:Exodus–Joshua | Moses' successor; led the conquest of Canaan; died at 110
+  Sheerah | r:1 Chr 7:24 | f | Built Lower and Upper Beth-horon
+  Nebat | r:1 Kgs 11:26 | An Ephraimite; link not recorded
+    Jeroboam | r:1 Kgs 11:26–14:20 | m:Zeruah | k | First king of northern Israel 22 years; set up golden calves
+      Nadab {nadab-i} | r:1 Kgs 15:25-28 | k | King of Israel 2 years; killed by Baasha
+      Abijah {abijah-i} | r:1 Kgs 14:1-18 | Died as a child
+
+== Benjamin
+Bela, Becher, Ashbel, Naaman, Ehi, Rosh, Muppim, Huppim, Ard | r:Gen 46:21
+Gera | r:Gen 46:21
+  Ehud | r:Judg 3:12-30 | Left-handed judge who killed Eglon of Moab; "son of Gera" likely means of Gera's clan
+  Shimei {shimei-b} | r:2 Sam 16:5-13 | Cursed David; also "son of Gera"
+Jeiel | r:1 Chr 9:35-39 | Father of Gibeon; link to Benjamin's sons not recorded
+  Ner | r:1 Chr 9:36,39; 1 Sam 14:50
+    Kish | r:1 Sam 9:1-3
+      Saul | r:1 Sam 9–31 | w:Ahinoam {ahinoam-s}, Rizpah | k | First king of Israel; died on Mount Gilboa
+    Abner | r:1 Sam 14:50-51; 2 Sam 3 | Saul's army commander
+Kish {kish-m} | r:Esth 2:5 | Ancestor of Mordecai; link not recorded
+  Shimei {shimei-m} | r:Esth 2:5
+    Jair {jair-m} | r:Esth 2:5
+      Mordecai | r:Esther 2–10 | Exposed a plot against the king; second to Xerxes
+    Abihail | r:Esth 2:15
+      Esther | r:Esther 1–10 | w:Xerxes | f | k | Queen of Persia who saved her people; also Hadassah
+
+== Saul
+Jonathan | r:1 Sam 13–31 | m:Ahinoam {ahinoam-s} | David's covenant friend; killed at Gilboa
+  Mephibosheth | r:2 Sam 4:4; 9; 19:24-30 | Lame from childhood; ate at David's table; also Merib-baal
+    Mica | r:2 Sam 9:12; 1 Chr 8:34
+      Pithon, Melech, Tarea | r:1 Chr 8:35
+      Ahaz {ahaz-b} | r:1 Chr 8:35-36
+Ishvi, Malchishua, Abinadab {abinadab-s} | r:1 Sam 14:49; 31:2
+Ish-bosheth | r:2 Sam 2–4 | k | Ruled Israel 2 years; also Eshbaal
+Merab | r:1 Sam 18:17-19; 2 Sam 21:8 | w:Adriel | f
+Michal | r:1 Sam 18:20-27; 25:44; 2 Sam 6:16-23 | w:David, Paltiel | f | Given to Paltiel while David was a fugitive, then taken back
+Armoni, Mephibosheth {meph-r} | r:2 Sam 21:8 | m:Rizpah | Handed to the Gibeonites
+
+== Hezron
+Segub | r:1 Chr 2:21-22 | m:Daughter of Machir {machir-d}
+  Jair {jair-g} | r:1 Chr 2:22; Num 32:41 | Held twenty-three towns in Gilead
+Ashhur | r:1 Chr 2:24; 4:5-7 | m:Abijah {abijah-hz} | w:Helah, Naarah | Born after his father's death; father of Tekoa
+  Ahuzzam, Hepher {hepher-a}, Temeni, Haahashtari | r:1 Chr 4:6 | m:Naarah
+  Zereth, Izhar {izhar-a}, Ethnan | r:1 Chr 4:7 | m:Helah
+
+== caleb-h
+Jesher, Shobab {shobab-c}, Ardon | r:1 Chr 2:18 | m:Azubah
+Haran {haran-c}, Moza {moza-c}, Gazez | r:1 Chr 2:46 | m:Ephah {ephah-c}
+Sheber, Tirhanah, Shaaph, Sheva | r:1 Chr 2:48-49 | m:Maacah {maacah-c}
+
+== Jerahmeel
+Ram {ram-j} | r:1 Chr 2:25,27 | Firstborn
+  Maaz, Jamin {jamin-j}, Eker | r:1 Chr 2:27
+Bunah, Oren, Ozem {ozem-j}, Ahijah {ahijah-j} | r:1 Chr 2:25
+Onam | r:1 Chr 2:26,28 | m:Atarah
+  Shammai | r:1 Chr 2:28
+    Nadab {nadab-j} | r:1 Chr 2:28,30
+      Seled | r:1 Chr 2:30 | Died childless
+      Appaim | r:1 Chr 2:30-31
+        Ishi | r:1 Chr 2:31
+          Sheshan | r:1 Chr 2:31,34-35 | Had daughters but no sons; gave a daughter to his Egyptian servant Jarha
+            Ahlai | r:1 Chr 2:31 | f | Named as Sheshan's child; possibly the daughter who married Jarha
+            Daughter of Sheshan {sheshan-d} | r:1 Chr 2:34-35 | w:Jarha | f
+    Abishur | r:1 Chr 2:28-29 | w:Abihail {abihail-ab}
+      Ahban, Molid | r:1 Chr 2:29 | m:Abihail {abihail-ab}
+  Jada | r:1 Chr 2:28,32
+    Jether {jether-j} | r:1 Chr 2:32 | Died childless
+    Jonathan {jonathan-j} | r:1 Chr 2:32-33
+      Peleth, Zaza | r:1 Chr 2:33
+
+== sheshan-d
+Attai | r:1 Chr 2:35-36 | Son of Jarha the Egyptian
+  Nathan {nathan-j} | r:1 Chr 2:36
+    Zabad | r:1 Chr 2:36
+      Ephlal | r:1 Chr 2:37
+        Obed {obed-j} | r:1 Chr 2:37
+          Jehu {jehu-j} | r:1 Chr 2:38
+            Azariah {azariah-j} | r:1 Chr 2:38
+              Helez | r:1 Chr 2:39
+                Eleasah {eleasah-j} | r:1 Chr 2:39
+                  Sismai | r:1 Chr 2:40
+                    Shallum {shallum-j} | r:1 Chr 2:40
+                      Jekamiah {jekamiah-j} | r:1 Chr 2:41
+                        Elishama {elishama-j} | r:1 Chr 2:41 | Thirteen generations from Sheshan's daughter
+
+== Judah
+Ezrah | r:1 Chr 4:17 | Of Judah; link not recorded
+  Jether {jether-ez}, Epher {epher-ez}, Jalon | r:1 Chr 4:17
+  Mered | r:1 Chr 4:17-18 | w:Bithiah, Mered's Judahite wife | Married a daughter of Pharaoh
+    Miriam {miriam-m}, Shammai {shammai-m}, Ishbah | r:1 Chr 4:17 | m:Bithiah
+    Jered, Heber {heber-m}, Jekuthiel | r:1 Chr 4:18 | m:Mered's Judahite wife
+
+== shaul-s
+Shallum {shallum-s} | r:1 Chr 4:25
+  Mibsam {mibsam-s} | r:1 Chr 4:25
+    Mishma {mishma-s} | r:1 Chr 4:25
+      Hammuel | r:1 Chr 4:26
+        Zaccur | r:1 Chr 4:26
+          Shimei {shimei-s} | r:1 Chr 4:26-27 | Had sixteen sons and six daughters
+
+== Reuben
+Joel {joel-r} | r:1 Chr 5:4 | Of Reuben; link not recorded
+  Shemaiah {shemaiah-r} | r:1 Chr 5:4
+    Gog | r:1 Chr 5:4
+      Shimei {shimei-r} | r:1 Chr 5:4
+        Micah {micah-r} | r:1 Chr 5:5
+          Reaiah | r:1 Chr 5:5
+            Baal {baal-r} | r:1 Chr 5:5
+              Beerah | r:1 Chr 5:6 | Reubenite chief exiled by Tiglath-pileser of Assyria
+
+== Gershon
+Jahath | r:1 Chr 6:43
+  Shimei {shimei-jh} | r:1 Chr 6:42
+    Zimmah | r:1 Chr 6:42
+      Ethan {ethan-g} | r:1 Chr 6:42
+        Adaiah | r:1 Chr 6:41
+          Zerah {zerah-g} | r:1 Chr 6:41
+            Ethni | r:1 Chr 6:41
+              Malchijah | r:1 Chr 6:40
+                Baaseiah | r:1 Chr 6:40
+                  Michael {michael-g} | r:1 Chr 6:40
+                    Shimea {shimea-g} | r:1 Chr 6:39
+                      Berechiah {berechiah-g} | r:1 Chr 6:39
+                        Asaph | r:1 Chr 6:39; 16:5-7 | Chief singer under David; Psalms 50 and 73–83 bear his name
+
+== Mushi
+Mahli {mahli-2} | r:1 Chr 6:47
+  Shemer | r:1 Chr 6:46
+    Bani | r:1 Chr 6:46
+      Amzi | r:1 Chr 6:46
+        Hilkiah {hilkiah-m} | r:1 Chr 6:45
+          Amaziah {amaziah-m} | r:1 Chr 6:45
+            Hashabiah | r:1 Chr 6:45
+              Malluch | r:1 Chr 6:44
+                Abdi | r:1 Chr 6:44
+                  Kishi | r:1 Chr 6:44
+                    Ethan {ethan-m} | r:1 Chr 6:44; 15:17-19 | Temple singer; Psalm 89 is credited to Ethan
+
+== tola-i
+Uzzi {uzzi-i}, Rephaiah, Jeriel, Jahmai, Ibsam, Shemuel | r:1 Chr 7:2 | Mighty warriors of Issachar
+== uzzi-i
+Izrahiah | r:1 Chr 7:3
+  Michael {michael-i}, Obadiah {obadiah-i}, Joel {joel-i}, Isshiah | r:1 Chr 7:3 | Chiefs with many wives and sons
+
+== Benjamin
+Jediael | r:1 Chr 7:6,10-11
+  Bilhan | r:1 Chr 7:10
+    Jeush {jeush-b}, Benjamin {benjamin-b}, Ehud {ehud-b}, Chenaanah, Zethan, Tarshish {tarshish-b}, Ahishahar | r:1 Chr 7:10
+== Bela
+Ezbon {ezbon-b}, Uzzi {uzzi-b}, Uzziel {uzziel-b}, Jerimoth, Iri | r:1 Chr 7:7
+== Becher
+Zemirah, Joash {joash-b}, Eliezer {eliezer-b}, Elioenai {elioenai-b}, Omri {omri-b}, Jeremoth, Abijah {abijah-b}, Anathoth, Alemeth {alemeth-b} | r:1 Chr 7:8
+
+== ahaz-b
+Jehoaddah | r:1 Chr 8:36
+  Alemeth, Azmaveth | r:1 Chr 8:36
+  Zimri {zimri-b} | r:1 Chr 8:36
+    Moza | r:1 Chr 8:36-37
+      Binea | r:1 Chr 8:37
+        Raphah | r:1 Chr 8:37
+          Eleasah | r:1 Chr 8:37
+            Azel | r:1 Chr 8:37-38
+              Azrikam {azrikam-b}, Bocheru, Ishmael {ishmael-b}, Sheariah, Obadiah {obadiah-b}, Hanan | r:1 Chr 8:38 | Saul's line, about eleven generations on
+            Eshek | r:1 Chr 8:39
+              Ulam | r:1 Chr 8:39-40 | His sons were archers with 150 descendants
+              Jeush {jeush-e}, Eliphelet {eliphelet-e} | r:1 Chr 8:39
+
+== Machir
+Daughter of Machir {machir-d} | r:1 Chr 2:21 | w:Hezron | f | Married Hezron when he was sixty
+Peresh, Sheresh | r:1 Chr 7:16 | m:Maacah {maacah-m}
+Hammoleketh | r:1 Chr 7:18 | f | Sister of Gilead
+  Ishhod, Abiezer {abiezer-h} | r:1 Chr 7:18
+  Mahlah {mahlah-h} | r:1 Chr 7:18
+== Sheresh
+Ulam {ulam-m} | r:1 Chr 7:16-17
+  Bedan | r:1 Chr 7:17
+Rakem | r:1 Chr 7:16
+== Shemida
+Ahian, Shechem {shechem-s}, Likhi, Aniam | r:1 Chr 7:19
+
+== heber-a
+Japhlet, Shomer, Hotham | r:1 Chr 7:32
+  Pasach, Bimhal, Ashvath | r:1 Chr 7:33
+Shua {shua-a} | r:1 Chr 7:32 | f
+== Malchiel
+Birzaith | r:1 Chr 7:31
+
+== Adam
+Adam's daughters | r:Gen 5:4 | f | After Seth, Adam "had other sons and daughters" (Gen 5:4). None is named. Cain's and Seth's wives must have come from Adam's family, though the text does not say so; later Jewish tradition (the Book of Jubilees, not the Bible) names Cain's wife Awan and Seth's wife Azura
+Adam's other sons | r:Gen 5:4 | Unnamed sons born after Seth
+
+== Lot
+Lot's elder daughter | r:Gen 19:8,30-37 | f | Escaped Sodom with her father; mother of Moab
+Lot's younger daughter | r:Gen 19:8,30-38 | f | Escaped Sodom with her father; mother of Ben-ammi
+
+== Zerubbabel
+Abiud | r:Matt 1:13 | Named only in Matthew's genealogy; 1 Chr 3 lists no Abiud among Zerubbabel's sons
+  Eliakim {eliakim-nt} | r:Matt 1:13
+    Azor | r:Matt 1:13-14
+      Zadok {zadok-nt} | r:Matt 1:14
+        Achim | r:Matt 1:14
+          Eliud | r:Matt 1:14-15
+            Eleazar {eleazar-nt} | r:Matt 1:15
+              Matthan | r:Matt 1:15
+                Jacob {jacob-nt} | r:Matt 1:15-16
+                  Joseph {joseph-nt} | r:Matt 1:16-25 | w:Mary | Carpenter of Nazareth; Jesus' legal father
+                    Jesus | r:Matt 1:16-25; Luke 2 | m:Mary | Born of Mary in Bethlehem. Matthew traces him to David and Abraham through Joseph; this line comes from the New Testament, not the Old
+
+== nathan-d
+Mattatha | r:Luke 3:31 | Luke's line to Jesus runs through David's son Nathan rather than Solomon
+== Mattatha
+Menna | r:Luke 3:31
+== Menna
+Melea | r:Luke 3:31
+== Melea
+Eliakim {eliakim-lk} | r:Luke 3:30
+== eliakim-lk
+Jonam | r:Luke 3:30
+== Jonam
+Joseph {joseph-lk1} | r:Luke 3:30
+== joseph-lk1
+Judah {judah-lk} | r:Luke 3:30
+== judah-lk
+Simeon {simeon-lk} | r:Luke 3:30
+== simeon-lk
+Levi {levi-lk1} | r:Luke 3:29
+== levi-lk1
+Matthat {matthat-lk1} | r:Luke 3:29
+== matthat-lk1
+Jorim | r:Luke 3:29
+== Jorim
+Eliezer {eliezer-lk} | r:Luke 3:29
+== eliezer-lk
+Joshua {joshua-lk} | r:Luke 3:29
+== joshua-lk
+Er {er-lk} | r:Luke 3:28
+== er-lk
+Elmadam | r:Luke 3:28
+== Elmadam
+Cosam | r:Luke 3:28
+== Cosam
+Addi | r:Luke 3:28
+== Addi
+Melchi {melchi-lk1} | r:Luke 3:28
+== melchi-lk1
+Neri | r:Luke 3:27
+== Neri
+Shealtiel {shealtiel-lk} | r:Luke 3:27 | s:?Shealtiel | Luke calls him son of Neri; 1 Chronicles and Matthew make Shealtiel a son of King Jehoiachin. Whether they are the same man is debated
+== shealtiel-lk
+Zerubbabel {zerubbabel-lk} | r:Luke 3:27 | s:?Zerubbabel | Luke's Zerubbabel, son of Shealtiel; possibly the governor of the return
+== zerubbabel-lk
+Rhesa | r:Luke 3:27
+== Rhesa
+Joanan | r:Luke 3:27
+== Joanan
+Joda | r:Luke 3:26
+== Joda
+Josech | r:Luke 3:26
+== Josech
+Semein | r:Luke 3:26
+== Semein
+Mattathias {mattathias-lk1} | r:Luke 3:26
+== mattathias-lk1
+Maath | r:Luke 3:26
+== Maath
+Naggai | r:Luke 3:25
+== Naggai
+Esli | r:Luke 3:25
+== Esli
+Nahum {nahum-lk} | r:Luke 3:25
+== nahum-lk
+Amos {amos-lk} | r:Luke 3:25
+== amos-lk
+Mattathias {mattathias-lk2} | r:Luke 3:25
+== mattathias-lk2
+Joseph {joseph-lk2} | r:Luke 3:24
+== joseph-lk2
+Jannai | r:Luke 3:24
+== Jannai
+Melchi {melchi-lk2} | r:Luke 3:24
+== melchi-lk2
+Levi {levi-lk2} | r:Luke 3:24
+== levi-lk2
+Matthat {matthat-lk2} | r:Luke 3:24
+== matthat-lk2
+Heli | r:Luke 3:23 | Many readers take Heli to be Mary's father
+== Heli
+Joseph {joseph-lk} | r:Luke 3:23 | s:joseph-nt | w:Mary
+
+== Judah
+Jabez | r:1 Chr 4:9-10 | Of Judah; link not recorded
+
+== LOOSE
+Elijah | r:1 Kgs 17–2 Kgs 2 | The Tishbite, from Gilead; parents not named
+Nathan {nathan-p} | r:2 Sam 7; 12; 1 Kgs 1 | Prophet at David's court
+Gad {gad-p} | r:1 Sam 22:5; 2 Sam 24:11-19 | David's seer
+Ahijah {ahijah-sh} | r:1 Kgs 11:29-39; 14:1-18 | Prophet of Shiloh
+Amos {amos-p} | r:Amos 1:1; 7:10-15 | Herdsman of Tekoa
+Micah {micah-p} | r:Mic 1:1 | Prophet from Moresheth
+Nahum {nahum-p} | r:Nah 1:1 | Prophet from Elkosh
+Habakkuk | r:Hab 1:1 | Prophet
+Obadiah {obadiah-p} | r:Obad 1 | Prophet
+Haggai | r:Hag 1:1; Ezra 5:1 | Prophet of the rebuilding
+Malachi | r:Mal 1:1 | The last of the prophetic books
+Daniel {daniel-p} | r:Dan 1–12 | Judean noble exiled to Babylon
+Shadrach, Meshach, Abednego | r:Dan 1–3 | Daniel's friends, renamed in Babylon
+Nebuchadnezzar | r:2 Kgs 24–25; Dan 1–4 | k | King of Babylon
+Cyrus | r:Ezra 1; Isa 44:28–45:1 | k | King of Persia
+Mary | r:Matt 1:16-25; Luke 1–2 | w:Joseph {joseph-nt} | f | Mother of Jesus
+Cain's wife | r:Gen 4:17 | w:Cain | f | Unnamed; most likely one of Adam's daughters (Gen 5:4)
+Noah's wife | r:Gen 6:18; 7:7,13; 8:16 | w:Noah | f | Unnamed; one of the eight people on the ark
+Shem's wife | r:Gen 7:13 | w:Shem | f | Unnamed; on the ark
+Ham's wife | r:Gen 7:13 | w:Ham | f | Unnamed; on the ark
+Japheth's wife | r:Gen 7:13 | w:Japheth | f | Unnamed; on the ark
+Lot's wife | r:Gen 19:15-26 | w:Lot | f | Looked back at Sodom and became a pillar of salt
+Eve | r:Gen 2:18–4:26 | w:Adam | f | First woman, "mother of all living"
+Adah {adah-l} | r:Gen 4:19-23 | w:Lamech {lamech-c} | f
+Zillah | r:Gen 4:19-23 | w:Lamech {lamech-c} | f
+Hagar | r:Gen 16; 21:9-21 | w:Abraham | f | Sarah's Egyptian servant; met by God in the desert
+Keturah | r:Gen 25:1-4; 1 Chr 1:32 | w:Abraham | f | Married Abraham after Sarah died
+Reumah | r:Gen 22:24 | w:Nahor | f | Nahor's concubine
+Bilhah | r:Gen 29:29; 30:3-8 | w:Jacob | f | Rachel's servant; mother of Dan and Naphtali
+Zilpah | r:Gen 29:24; 30:9-13 | w:Jacob | f | Leah's servant; mother of Gad and Asher
+Deborah {deborah-n} | r:Gen 24:59; 35:8 | f | Rebekah's nurse, buried under the oak of weeping
+Judith | r:Gen 26:34 | w:Esau | f | Daughter of Beeri the Hittite
+Adah {adah-e} | r:Gen 36:2,4 | w:Esau | f | Daughter of Elon the Hittite
+Bath-shua | r:Gen 38:2-5; 1 Chr 2:3 | w:Judah | f | Canaanite daughter of Shua
+Tamar | r:Gen 38 | w:Er, Onan | f | Widow of Er and Onan; bore Perez and Zerah to Judah
+Shiphrah, Puah {puah-mw} | r:Ex 1:15-21 | f | Hebrew midwives who defied Pharaoh
+Pharaoh's daughter {pharaoh-d1} | r:Ex 2:5-10 | f | Drew Moses from the Nile and raised him
+Cozbi | r:Num 25:6-18 | f | Midianite woman killed by Phinehas
+Rahab | r:Josh 2; 6:22-25 | f | Sheltered the spies at Jericho; Matthew 1:5 later names her the wife of Salmon
+Deborah | r:Judg 4–5 | w:Lappidoth | f | Prophetess and judge; led Israel with Barak
+Jael | r:Judg 4:17-22; 5:24-27 | w:Heber the Kenite | f | Killed Sisera with a tent peg
+Delilah | r:Judg 16:4-21 | f | Betrayed Samson to the Philistines
+Ruth | r:Ruth 1–4 | w:Mahlon, Boaz | f | Moabite who chose Naomi's people and God; great-grandmother of David
+Naomi | r:Ruth 1–4 | w:Elimelech | f | Returned to Bethlehem widowed; nursed her grandson Obed
+Orpah | r:Ruth 1:4-14 | w:Chilion | f | Returned to her people in Moab
+Hannah | r:1 Sam 1:1–2:21 | w:Elkanah | f | Prayed for a son and gave him to the Lord
+Peninnah | r:1 Sam 1:2-6 | w:Elkanah | f | Elkanah's other wife, who provoked Hannah
+Ahinoam {ahinoam-s} | r:1 Sam 14:50 | w:Saul | f | Daughter of Ahimaaz
+Rizpah | r:2 Sam 3:7; 21:8-14 | w:Saul | f | Daughter of Aiah; guarded her sons' bodies through harvest
+Ahinoam | r:1 Sam 25:43; 2 Sam 3:2 | w:David | f | Of Jezreel; mother of Amnon
+Abigail | r:1 Sam 25 | w:Nabal, David | f | Wise widow of Nabal who turned David from bloodshed
+Haggith | r:2 Sam 3:4 | w:David | f | Mother of Adonijah
+Abital | r:2 Sam 3:4 | w:David | f | Mother of Shephatiah
+Eglah | r:2 Sam 3:5 | w:David | f | Mother of Ithream
+Abishag | r:1 Kgs 1:1-4; 2:17-22 | f | Shunammite who cared for the aged David
+Naamah | r:1 Kgs 14:21,31 | w:Solomon | f | An Ammonite; mother of Rehoboam
+Pharaoh's daughter | r:1 Kgs 3:1; 9:24 | w:Solomon | f | Solomon built her a palace
+Zeruah | r:1 Kgs 11:26 | w:Nebat | f | A widow; mother of Jeroboam
+Maacah {maacah-a} | r:1 Kgs 15:2,10,13; 2 Chr 11:20-22 | w:Rehoboam | f | Daughter of Abishalom (Absalom); Rehoboam's favourite wife
+Azubah {azubah-q} | r:1 Kgs 22:42 | w:Asa | f | Daughter of Shilhi
+Zibiah | r:2 Kgs 12:1 | w:Ahaziah {ahaziah-j} | f | Of Beersheba
+Jehoaddin | r:2 Kgs 14:2 | w:Joash {joash-j} | f | Of Jerusalem
+Jecoliah | r:2 Kgs 15:2 | w:Amaziah | f | Of Jerusalem
+Jerusha | r:2 Kgs 15:33 | w:Uzziah | f | Daughter of Zadok
+Abi | r:2 Kgs 18:2; 2 Chr 29:1 | w:Ahaz | f | Daughter of Zechariah; also Abijah
+Hephzibah | r:2 Kgs 21:1 | w:Hezekiah | f
+Meshullemeth | r:2 Kgs 21:19 | w:Manasseh | f | Daughter of Haruz of Jotbah
+Jedidah | r:2 Kgs 22:1 | w:Amon | f | Daughter of Adaiah of Bozkath
+Hamutal | r:2 Kgs 23:31; 24:18 | w:Josiah | f | Daughter of Jeremiah of Libnah
+Zebidah | r:2 Kgs 23:36 | w:Josiah | f | Daughter of Pedaiah of Rumah
+Nehushta | r:2 Kgs 24:8 | w:Jehoiakim | f | Daughter of Elnathan; exiled with her son
+Huldah | r:2 Kgs 22:14-20 | w:Shallum son of Tikvah | f | Prophetess who confirmed the Book of the Law
+Noadiah | r:Neh 6:14 | f | Prophetess who opposed Nehemiah
+Vashti | r:Esth 1 | w:Xerxes | f | k | Queen deposed for refusing the king
+Xerxes | r:Esth 1–10; Ezra 4:6 | k | King of Persia (Ahasuerus)
+Zeresh | r:Esth 5:10-14; 6:13 | w:Haman | f | Wife of Haman
+Haman | r:Esth 3–7 | Agagite official who plotted against the Jews
+Jehoiada | r:2 Kgs 11–12; 2 Chr 22–24 | w:Jehosheba | Priest who crowned the boy Joash
+Atarah | r:1 Chr 2:26 | w:Jerahmeel | f | Mother of Onam
+Abihail {abihail-ab} | r:1 Chr 2:29 | w:Abishur | f
+Abijah {abijah-hz} | r:1 Chr 2:24 | w:Hezron | f | Mother of Ashhur
+Azubah | r:1 Chr 2:18-19 | w:Caleb {caleb-h} | f
+Jerioth | r:1 Chr 2:18 | w:Caleb {caleb-h} | f
+Ephrath | r:1 Chr 2:19,50 | w:Caleb {caleb-h} | f | Mother of Hur
+Ephah {ephah-c} | r:1 Chr 2:46 | w:Caleb {caleb-h} | f | Caleb's concubine
+Maacah {maacah-c} | r:1 Chr 2:48 | w:Caleb {caleb-h} | f | Caleb's concubine
+Helah, Naarah | r:1 Chr 4:5-7 | w:Ashhur | f | Wives of Ashhur
+Bithiah | r:1 Chr 4:18 | w:Mered | f | Daughter of Pharaoh who married into Judah
+Mered's Judahite wife | r:1 Chr 4:18 | w:Mered | f
+Maacah {maacah-m} | r:1 Chr 7:15-16 | w:Machir | f
+Jarha | r:1 Chr 2:34-35 | w:Daughter of Sheshan {sheshan-d} | Egyptian servant who married into Jerahmeel's clan
+
+== ROOT
+Other recorded families {OTHER} | grp | Families the text names without linking them to the lines above
+
+== OTHER
+Seir the Horite | r:Gen 36:20-30 | Earliest inhabitants of Edom
+  Lotan, Shobal, Dishon, Ezer, Dishan | r:Gen 36:20-21
+  Timna | r:Gen 36:12,22 | f | Concubine of Eliphaz; mother of Amalek
+  Zibeon | r:Gen 36:20,24
+    Anah {anah-z} | r:Gen 36:24-25 | Found hot springs in the wilderness
+      Oholibamah {oholibamah} | r:Gen 36:2,25 | w:Esau | f
+Potiphera | r:Gen 41:45 | Priest of On in Egypt
+  Asenath | r:Gen 41:45,50 | w:Joseph | f | Mother of Manasseh and Ephraim
+Talmai | r:2 Sam 3:3 | k | King of Geshur
+  Maacah {maacah-t} | r:2 Sam 3:3 | w:David | f | Mother of Absalom and Tamar
+Ahithophel | r:2 Sam 15–17; 23:34 | David's counsellor who sided with Absalom
+  Eliam | r:2 Sam 11:3; 23:34 | One of David's mighty men
+    Bathsheba | r:2 Sam 11–12; 1 Kgs 1–2 | w:Uriah, David | f | Mother of Solomon
+Ethbaal | r:1 Kgs 16:31 | k | King of the Sidonians
+  Jezebel | r:1 Kgs 16:31; 18–21; 2 Kgs 9 | w:Ahab | f | Queen who promoted Baal worship and persecuted prophets
+Omri | r:1 Kgs 16:16-28 | k | King of Israel 12 years; built Samaria
+  Ahab | r:1 Kgs 16:29–22:40 | w:Jezebel | k | King of Israel 22 years; opposed by Elijah
+    Ahaziah {ahaziah-i} | r:1 Kgs 22:51–2 Kgs 1 | m:Jezebel | k | King of Israel 2 years
+    Joram {joram-i} | r:2 Kgs 3; 9:14-26 | k | King of Israel 12 years; killed by Jehu; also Jehoram
+    Athaliah | r:2 Kgs 8:18,26; 11 | w:Jehoram {jehoram-j} | f | k | Seized Judah's throne for six years
+Nimshi | r:2 Kgs 9:2
+  Jehoshaphat {jehoshaphat-n} | r:2 Kgs 9:2
+    Jehu | r:2 Kgs 9–10 | k | King of Israel 28 years; destroyed Ahab's house
+      Jehoahaz {jehoahaz-i} | r:2 Kgs 13:1-9 | k | King of Israel 17 years
+        Jehoash {jehoash-i} | r:2 Kgs 13:10-25 | k | King of Israel 16 years
+          Jeroboam II {jeroboam-2} | r:2 Kgs 14:23-29 | k | King of Israel 41 years; restored its borders
+            Zechariah {zechariah-k} | r:2 Kgs 15:8-12 | k | King of Israel 6 months
+Jabesh | r:2 Kgs 15:10
+  Shallum {shallum-k} | r:2 Kgs 15:10-15 | k | King of Israel 1 month
+Gadi | r:2 Kgs 15:14
+  Menahem | r:2 Kgs 15:14-22 | k | King of Israel 10 years; paid tribute to Assyria
+    Pekahiah | r:2 Kgs 15:23-26 | k | King of Israel 2 years
+Remaliah | r:2 Kgs 15:25
+  Pekah | r:2 Kgs 15:25-31; Isa 7 | k | King of Israel 20 years
+Elah {elah-h} | r:2 Kgs 15:30
+  Hoshea {hoshea-k} | r:2 Kgs 17 | k | Last king of Israel; Samaria fell to Assyria in his reign
+Zimri {zimri-k} | r:1 Kgs 16:9-20 | k | King of Israel for seven days; father not named
+Shaphat {shaphat-e} | r:1 Kgs 19:16,19 | Of Abel-meholah
+  Elisha | r:1 Kgs 19:16-21; 2 Kgs 2–13 | Prophet who succeeded Elijah
+Imlah | r:1 Kgs 22:8
+  Micaiah {micaiah-i} | r:1 Kgs 22:8-28 | Prophet who foretold Ahab's death
+Ginath | r:1 Kgs 16:21
+  Tibni | r:1 Kgs 16:21-22 | k | Rival of Omri for the throne
+Amoz | r:Isa 1:1
+  Isaiah | r:Isaiah; 2 Kgs 19–20 | Prophet in Jerusalem under four kings
+    Shear-jashub | r:Isa 7:3 | Name means "a remnant shall return"
+    Maher-shalal-hash-baz | r:Isa 8:1-4 | Name means "quick to plunder, swift to the spoil"
+Hilkiah {hilkiah-a} | r:Jer 1:1 | Priest of Anathoth in Benjamin
+  Jeremiah | r:Jeremiah; Lamentations | Prophet through the fall of Jerusalem
+Mahseiah | r:Jer 32:12
+  Neriah | r:Jer 32:12
+    Baruch | r:Jer 32; 36; 45 | Jeremiah's scribe
+    Seraiah {seraiah-n} | r:Jer 51:59-64 | Carried Jeremiah's scroll to Babylon
+Shaphan | r:2 Kgs 22:3-14 | Josiah's secretary
+  Ahikam | r:2 Kgs 22:12; Jer 26:24 | Protected Jeremiah
+    Gedaliah {gedaliah-g} | r:2 Kgs 25:22-25; Jer 40–41 | k | Governor of Judah after the fall; assassinated
+  Gemariah | r:Jer 36:10-25 | Urged the king not to burn the scroll
+    Micaiah {micaiah-s} | r:Jer 36:11-13
+  Elasah | r:Jer 29:3
+Buzi | r:Ezek 1:3 | A priest
+  Ezekiel | r:Ezekiel | Priest and prophet among the exiles in Babylon
+Diblaim | r:Hos 1:3
+  Gomer {gomer-h} | r:Hos 1:3 | w:Hosea | f
+Beeri | r:Hos 1:1
+  Hosea | r:Hosea | w:Gomer {gomer-h} | Prophet whose marriage pictured God's love for Israel
+    Jezreel, Lo-ruhamah, Lo-ammi | r:Hos 1:3-9 | m:Gomer {gomer-h} | Names were signs to Israel
+Pethuel | r:Joel 1:1
+  Joel | r:Joel | Prophet of the day of the Lord
+Amittai | r:Jonah 1:1; 2 Kgs 14:25
+  Jonah | r:Jonah | Prophet sent to Nineveh
+Iddo | r:Zech 1:1; Ezra 5:1
+  Berechiah | r:Zech 1:1
+    Zechariah {zechariah-p} | r:Zechariah | Prophet of the rebuilding
+Hezekiah {hezekiah-z} | r:Zeph 1:1 | Possibly King Hezekiah, which would make Zephaniah royal
+  Amariah {amariah-z} | r:Zeph 1:1
+    Gedaliah | r:Zeph 1:1
+      Cushi | r:Zeph 1:1
+        Zephaniah | r:Zephaniah | Prophet in Josiah's reign
+Hacaliah | r:Neh 1:1
+  Nehemiah | r:Nehemiah | k | Cupbearer to Artaxerxes; governor who rebuilt Jerusalem's walls
+  Hanani | r:Neh 1:2; 7:2 | Brought Nehemiah news of Jerusalem
+Gilead {gilead-j} | r:Judg 11:1
+  Jephthah | r:Judg 11–12 | Judge of Gilead; made a rash vow
+Job | r:Job | Righteous man of Uz who was tested
+  Jemimah, Keziah, Keren-happuch | r:Job 42:13-15 | f | The most beautiful women in the land; given an inheritance
