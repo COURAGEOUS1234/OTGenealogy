@@ -61,6 +61,7 @@ button{font:inherit;color:inherit}
   <button data-v="map" role="tab" aria-selected="false">Map</button>
   <button data-v="kings" role="tab" aria-selected="false">Kings</button>
   <button data-v="tribes" role="tab" aria-selected="false">Tribes</button>
+  <button data-v="history" role="tab" aria-selected="false">History</button>
   <button data-v="timeline" role="tab" aria-selected="false">Timeline</button>
   <button data-v="marriages" role="tab" aria-selected="false">Marriages</button>
   <button data-v="quiz" role="tab" aria-selected="false">Quiz</button>
@@ -220,6 +221,20 @@ button{font:inherit;color:inherit}
 .chrono{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 8px;font-size:14px;color:var(--mute)}
 .chrono button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer;font-size:13.5px;color:var(--ink)}
 .chrono button[aria-pressed=true]{background:var(--olive);border-color:var(--olive);color:#fff}
+.ncards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
+.nc{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg);display:flex;flex-direction:column;gap:8px}
+.nc h3{margin:0;font:700 24px "Cormorant Garamond",Georgia,serif;color:var(--lapis)}
+.nc .span{font-size:13px;color:var(--mute);margin:-4px 0 0}
+.nc h4{margin:4px 0 0;font-size:12.5px;font-weight:600;color:var(--mute)}
+.nc p{margin:0;font-size:14.5px}
+.nc .bib{border-left:3px solid var(--gold);padding-left:10px}.nc .his{border-left:3px solid var(--lapis);padding-left:10px}
+.nc .src{font-size:12.5px;color:var(--mute)}.nc .src a{color:var(--terra)}
+.nc .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.stat{align-self:flex-start;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid}
+.stat.s1{color:var(--olive);border-color:var(--olive)}.stat.s2{color:var(--gold);border-color:var(--gold)}.stat.s3{color:var(--terra);border-color:var(--terra)}.stat.s4{color:var(--mute);border-color:var(--mute)}
+.bridge{list-style:none;padding:0;margin:0;border-left:2px solid var(--lapis);margin-left:6px}
+.bridge li{position:relative;padding:0 0 14px 18px}.bridge li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--lapis)}
+.bridge b{display:block;font-size:13px;color:var(--terra)}.bridge strong{display:block;font-size:15.5px}.bridge span{font-size:14px;color:var(--mute)}
 .tleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:10px}
 .tleg i{display:inline-block;width:18px;height:9px;border-radius:3px;margin-right:6px;vertical-align:0}
 @media(max-width:820px){.view{height:auto;min-height:0}}
@@ -274,6 +289,15 @@ button{font:inherit;color:inherit}
   <section class="view" id="vTribes" hidden aria-label="The twelve tribes">
     <div class="vh"><h2>The tribes of Israel</h2><p>Jacob's twelve sons became the tribes. Levi received no land, and Joseph's share went to his two sons, Ephraim and Manasseh, so the land was still divided twelve ways. Blessings are from Jacob (Genesis 49) and Moses (Deuteronomy 33).</p></div>
     <div class="tlist" id="tribeList"></div>
+  </section>
+
+  <section class="view" id="vHistory" hidden aria-label="Nations and history">
+    <div class="vh"><h2>Where the nations came from</h2><p>Each card sets the Bible's account beside what historians and archaeologists say. The two are kept apart on purpose: they often agree, sometimes differ, and both are worth knowing.</p></div>
+    <div class="ncards" id="nationList"></div>
+    <div class="vh" style="margin-top:30px"><h2>From the Old Testament to today</h2><p>The Bible's family lines stop in the 1st century AD. History carries on; these are the milestones that link the two.</p></div>
+    <ol class="bridge" id="bridgeList"></ol>
+    <div class="vh" style="margin-top:30px"><h2>Claims of descent today</h2><p>No documented line runs unbroken from the Old Testament to the present. These are the best-known claims, each marked by how well it stands up.</p></div>
+    <div class="ncards" id="lineList"></div>
   </section>
 
   <section class="view" id="vQuiz" hidden aria-label="Quiz">
@@ -379,8 +403,8 @@ button{font:inherit;color:inherit}
 .rd-f{margin:0;padding:8px 16px 14px;font-size:12.5px;color:var(--mute);border-top:1px solid var(--line)}.rd-f a{color:var(--terra)}
 </style>
 <footer class="foot">
-  <p>Built from the genealogies in Genesis 4–46, Exodus 6, Numbers 26–27, Ruth 4, 1–2 Samuel, 1–2 Kings, 1 Chronicles 1–9, Ezra, Nehemiah, Esther and the prophets' own headings, with one New Testament addition: Matthew 1:13-16 and Luke 3:23-31, the two genealogies of Jesus. It covers the main recorded lines and the people most often looked up, not every one of the roughly 3,000 names in the Old Testament.</p>
-  <p>Biblical genealogies often skip generations, and "son of" can mean descendant. Where the text does not say how a family connects to the main tree, the note says so; families with no stated link sit under "Other recorded families".</p>
+  <p>Built from the genealogies in Genesis 4–46, Exodus 6, Numbers 26–27, Ruth 4, 1–2 Samuel, 1–2 Kings, 1 Chronicles 1–9, Ezra, Nehemiah, Esther and the prophets' own headings; the New Testament (Matthew 1, Luke 3 and the families the Gospels and Acts name); the Apocrypha (Tobit, Judith, Susanna, Sirach, 1–2 Maccabees), always marked as such; and, for the Herods and Hasmoneans, the historian Josephus, also marked. It is not every one of the roughly 3,000 names in the Old Testament.</p>
+  <p>Biblical genealogies often skip generations, and "son of" can mean descendant. Where the text does not say how a family connects to the main tree, the note says so; families with no stated link sit under "Other recorded families". Bible text in the reader is the World English Bible (public domain).</p>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
@@ -784,6 +808,11 @@ const mzoom=d3.zoom().scaleExtent([1,24]).translateExtent([[0,0],[MW,MH]]).on('z
 d3.select(mapSvg).call(mzoom).on('dblclick.zoom',null);
 function mapScale(){const W=mapSvg.clientWidth||600,H=mapSvg.clientHeight||500;const u=Math.max(MW/W,MH/H)/mzk;
   for(const g of mpl.children){const mj=g.classList.contains('mj');g.querySelector('circle').setAttribute('r',(mj?4.5:3.5)*u);const t=g.querySelector('text');t.setAttribute('x',6*u);t.style.fontSize=(mj?12.5:11.5)*u+'px';t.style.display=(mj||mzk>=3||(g.classList.contains('on')&&mzk>=2.5))?'':'none';t.style.strokeWidth=3*u+'px'}
+  // Hide minor labels that would overlap ones already placed (route stops and major places win).
+  const placed=[];const gs=[...mpl.children].sort((a,b)=>(b.classList.contains('on')-a.classList.contains('on'))||(b.classList.contains('mj')-a.classList.contains('mj')));
+  for(const g of gs){const t=g.querySelector('text');if(t.style.display==='none')continue;const p=plist[+g.dataset.pl];const[x,y]=prj(p.lon,p.lat);const fs=parseFloat(t.style.fontSize);
+    const bx={x0:x,x1:x+6*u+p.nm.length*fs*0.56,y0:y-fs*0.6,y1:y+fs*0.6};
+    if(!g.classList.contains('on')&&placed.some(q=>bx.x0<q.x1&&q.x0<bx.x1&&bx.y0<q.y1&&q.y0<bx.y1)){t.style.display='none';continue}placed.push(bx)}
   for(const t of mtri.children){t.style.fontSize=10.5*u+'px';t.style.display=showTri&&mzk>=3?'':'none'}
   for(const t of document.getElementById('mreg').children){t.style.fontSize=11*u*Math.min(mzk,2.2)+'px';t.style.display=mzk>5?'none':''}
   for(const c of mroute.querySelectorAll('circle'))c.setAttribute('r',8*u);for(const t of mroute.querySelectorAll('text'))t.style.fontSize=10*u+'px';
@@ -834,6 +863,19 @@ document.getElementById('tribeList').innerHTML=TRIBES.map(([k,bl,land,nb,fate])=
  ${TRIBEPOS[k]?`<button class="sec tmap" data-tk="${k}">Show on map</button>`:''}</article>`}).join('');
 document.getElementById('tribeList').addEventListener('click',e=>{const b=e.target.closest('[data-tk]');if(!b)return;showTri=true;mTriB.setAttribute('aria-pressed','true');location.hash='map';setView('map');const[lo,la]=TRIBEPOS[b.dataset.tk];const[x,y]=prj(lo,la);setTimeout(()=>mapFit([[x-30,y-30],[x+30,y+30]],9),30)});
 VIEWS_EXTRA.tribes=document.getElementById('vTribes');
+
+
+/* ================= HISTORY ================= */
+const NATIONS=__JSON_nations__,BRIDGE=__JSON_history__,LINES=__JSON_lineages__;
+const srcHtml=s=>s&&s.length?`<p class="src">Sources: ${s.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('; ')}</p>`:'';
+document.getElementById('nationList').innerHTML=NATIONS.map((n,i)=>{const a=n.ancestor&&byKey[n.ancestor];return`<article class="nc"><h3>${esc(n.name)}</h3><p class="span">${esc(n.span)}</p>
+ <h4>The Bible's account</h4><p class="bib">${esc(n.bible)}</p><h4>What historians and archaeologists say</h4><p class="his">${esc(n.history)}</p>${srcHtml(n.sources)}
+ <div class="row">${a?`<span class="mute2">Ancestor in the tree:</span>${chip(a)}`:''}${n.place&&PL[n.place]?`<button class="sec tmap" data-np="${i}">Show on map</button>`:''}</div></article>`}).join('');
+document.getElementById('nationList').addEventListener('click',e=>{const b=e.target.closest('[data-np]');if(!b)return;const p=PL[NATIONS[+b.dataset.np].place];location.hash='map';setView('map');const[x,y]=prj(p.lon,p.lat);setTimeout(()=>{mapFit([[x-60,y-60],[x+60,y+60]],5);placeInfo(p)},30)});
+document.getElementById('bridgeList').innerHTML=BRIDGE.map(([d,t,x])=>`<li><b>${esc(d)}</b><strong>${esc(t)}</strong><span>${esc(x)}</span></li>`).join('');
+const SC={'Partly supported':'s1','Tradition':'s2','Early record, then lost':'s2','Legend':'s3','No evidence':'s4'};
+document.getElementById('lineList').innerHTML=LINES.map(l=>`<article class="nc"><h3>${esc(l.name)}</h3><span class="stat ${SC[l.status]||'s2'}">${esc(l.status)}</span><h4>The claim</h4><p>${esc(l.claim)}</p><h4>What is known</h4><p>${esc(l.detail)}</p>${srcHtml(l.sources)}</article>`).join('');
+VIEWS_EXTRA.history=document.getElementById('vHistory');
 
 /* ================= QUIZ ================= */
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
