@@ -1,0 +1,94 @@
+name: Build app
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    name: Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Build the web app
+        run: |
+          npm ci
+          node scripts/build-web.mjs
+
+      - name: Copy it into the Android project
+        run: npx cap sync android
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build debug APK
+        working-directory: android
+        run: chmod +x gradlew && ./gradlew assembleDebug --stacktrace
+
+      - name: Name the APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk OTGenealogy.apk && sha256sum OTGenealogy.apk | tee OTGenealogy.apk.sha256
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OTGenealogy-apk
+          path: |
+            OTGenealogy.apk
+            OTGenealogy.apk.sha256
+
+      # A rolling pre-release tagged "latest", so the newest APK always has the same download link.
+      - name: Publish to the "latest" release
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest OTGenealogy.apk OTGenealogy.apk.sha256 \
+            --prerelease \
+            --target "$GITHUB_SHA" \
+            --title "Latest build (v$VERSION, build $GITHUB_RUN_NUMBER)" \
+            --notes "Debug-signed APK built from ${GITHUB_SHA::7}. Each new build installs over the previous one. SHA-256: $(cut -d' ' -f1 OTGenealogy.apk.sha256)"
+
+  web:
+    name: Web app (GitHub Pages)
+    runs-on: ubuntu-latest
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    # Pages has to be switched on once in the repo settings; until then this job fails without affecting the APK.
+    continue-on-error: true
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci && node scripts/build-web.mjs
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: www
+      - id: deploy
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,23 @@
+{
+  "name": "otgenealogy",
+  "version": "1.0.0",
+  "description": "Old Testament Genealogy: family tree, kings, map, timeline and quiz",
+  "scripts": {
+    "build": "node scripts/build-web.mjs",
+    "sync": "node scripts/build-web.mjs && npx cap sync android"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@capacitor/android": "^6.2.4",
+    "@capacitor/core": "^6.2.4"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.4",
+    "@fontsource/cormorant-garamond": "^5.3.0",
+    "@fontsource/inter": "^5.3.0",
+    "d3": "^7.9.0"
+  },
+  "private": true
+}

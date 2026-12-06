@@ -1,0 +1,6 @@
+{
+  "appId": "com.gabrielmutseriwa.otgenealogy",
+  "appName": "OT Genealogy",
+  "webDir": "www",
+  "android": { "backgroundColor": "#1f4e9c" }
+}

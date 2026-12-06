@@ -1,0 +1,1805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Old Testament Genealogy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, scholarly, reverent; a reference tool first.
+   IDEA: a scribe's genealogical scroll — "these are the generations of…" — read left to right through time.
+   PICTURE: the living tree itself, filling the first screen, branches opening as you tap.
+   COLOUR and TYPE: white limestone ground, lapis ink, olive branches, terracotta for women; Cormorant Garamond titles, Inter text.
+   LAYOUT: title + search band, preset row, tree with a person panel beside it (stacked below on phones). */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10161d);--panel:light-dark(#f3f5f8,#18212b);--ink:light-dark(#1b1f24,#e9edf2);--mute:light-dark(#5b6470,#9aa6b4);--lapis:light-dark(#1f4e9c,#7fa8ec);--olive:light-dark(#7d8c4a,#93a35c);--terra:light-dark(#c0502a,#ec8a63);--gold:light-dark(#b8891c,#e3b84a);--line:light-dark(#dfe3e8,#2a3541)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--lapis);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding:22px max(4vw,16px) 12px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;justify-content:space-between;border-bottom:1px solid var(--line)}
+.top h1{font-size:clamp(32px,5vw,48px);color:var(--lapis)}
+.top p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.srch{position:relative;flex:1 1 300px;max-width:440px}
+.srch input{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);min-height:46px}
+.res{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 4px);background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 30px #0003;max-height:340px;overflow:auto;display:none}
+.res.on{display:block}
+.res button{display:block;width:100%;text-align:left;background:none;border:0;padding:10px 14px;min-height:44px;cursor:pointer;border-bottom:1px solid var(--line)}
+.res button:hover,.res button:focus-visible{background:var(--panel)}
+.res small{color:var(--mute);display:block;font-size:13px}
+.pre{display:flex;gap:8px;padding:10px max(4vw,16px);overflow-x:auto;scrollbar-width:thin}
+.pre button{flex:none;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;font-size:14px;white-space:nowrap}
+.pre button:hover{border-color:var(--lapis);color:var(--lapis)}
+</style>
+<header class="top">
+  <div>
+    <h1>Old Testament Genealogy</h1>
+    <p id="stat">The recorded generations from Adam to the return from exile</p>
+  </div>
+  <div class="srch">
+    <input id="q" type="search" placeholder="Search a name: Boaz, Zadok, Esther…" autocomplete="off" aria-label="Search people">
+    <div class="res" id="res" role="listbox"></div>
+  </div>
+</header>
+<style>
+.tabs{display:flex;gap:2px;padding:4px max(4vw,16px) 0;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+@media(max-width:700px){.tabs{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:40px}}
+.tabs button{flex:none;border:0;background:none;padding:10px 12px;min-height:44px;font-weight:600;font-size:15px;color:var(--mute);border-bottom:3px solid transparent;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--lapis);border-color:var(--lapis)}
+</style>
+<nav class="tabs" role="tablist" aria-label="Views">
+  <button data-v="tree" role="tab" aria-selected="true">Tree</button>
+  <button data-v="connect" role="tab" aria-selected="false">Connect</button>
+  <button data-v="map" role="tab" aria-selected="false">Map</button>
+  <button data-v="kings" role="tab" aria-selected="false">Kings</button>
+  <button data-v="tribes" role="tab" aria-selected="false">Tribes</button>
+  <button data-v="timeline" role="tab" aria-selected="false">Timeline</button>
+  <button data-v="marriages" role="tab" aria-selected="false">Marriages</button>
+  <button data-v="quiz" role="tab" aria-selected="false">Quiz</button>
+  <button data-v="saved" role="tab" aria-selected="false">Saved</button>
+</nav>
+<nav class="pre" aria-label="Key lines">
+  <button data-p="adam">Adam to Noah</button>
+  <button data-p="nations">Table of Nations</button>
+  <button data-p="abraham">Abraham's family</button>
+  <button data-p="tribes">The twelve tribes</button>
+  <button data-p="david">Line of David</button>
+  <button data-p="kings">Kings of Judah</button>
+  <button data-p="priests">High priests</button>
+  <button data-p="exile">Exile and return</button>
+  <button data-p="jesus">Matthew's line to Jesus</button>
+  <button data-p="luke">Luke's line</button>
+  <button data-p="other">Other families</button>
+</nav>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,1fr) 360px;border-top:1px solid var(--line)}
+.fig{display:flex;flex-direction:column;height:calc(100vh - 236px);min-height:460px;background:radial-gradient(circle at 20% 30%,color-mix(in srgb,var(--olive) 7%,transparent),transparent 60%),var(--bg);overflow:hidden;touch-action:none}
+.cv{position:relative;flex:1;min-height:0;touch-action:none}.fig svg{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:8px 12px;border-top:1px solid var(--line);background:var(--bg)}
+.lk{fill:none;stroke:var(--olive);stroke-opacity:.55;stroke-width:1.6}
+.n{cursor:pointer}
+.n circle{fill:var(--lapis);stroke:var(--bg);stroke-width:2}
+.n.f circle{fill:var(--terra)}
+.n.k circle{stroke:var(--gold);stroke-width:3}
+.n.hp circle{fill:var(--bg);stroke:var(--lapis);stroke-width:3}
+.n.g circle{fill:var(--bg);stroke:var(--mute);stroke-width:1.5;stroke-dasharray:2 2}
+.n.grp circle{fill:var(--olive)}
+.n text{font:13.5px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.n.g text{fill:var(--mute);font-style:italic}
+.n .ct{fill:var(--olive);font-weight:600;font-size:12px}
+.n.sel circle{r:9}
+.n.sel .nm{font-weight:700;fill:var(--lapis)}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);flex:1 1 300px}
+.leg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px;background:var(--lapis)}
+.leg .lf{background:var(--terra)}.leg .lk2{box-shadow:0 0 0 2.5px var(--gold)}.leg .lh{background:none;box-shadow:inset 0 0 0 2.5px var(--lapis)}.leg .lg{background:none;border:1.5px dashed var(--mute)}
+.zm{display:flex;gap:6px;order:2;margin-left:auto}
+.zm button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:18px}
+.hint{font-size:13px;color:var(--mute);margin:0;flex:1 1 100%}
+.n .sp{font-size:12.5px;fill:var(--terra)}
+.n .sp .sl{text-decoration:underline dotted;cursor:pointer}
+.leg .lsp{color:var(--terra);font-weight:600;margin-right:4px}
+.view{height:calc(100vh - 236px);min-height:460px;overflow:auto;padding:20px max(3vw,16px) 28px}
+.view[hidden],.fig[hidden],.pre[hidden]{display:none}
+.view h2{font-size:32px;color:var(--lapis)}
+.vh p{color:var(--mute);margin:6px 0 12px;max-width:68ch;font-size:15px}
+.view input[type=search]{width:100%;max-width:380px;font:16px Inter,sans-serif;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);min-height:46px}
+.mar{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px;margin:14px 0 30px}
+.cp{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg)}
+.cpn{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.ring{color:var(--terra);font-size:22px;line-height:1;padding:0 2px}
+.cpk{margin-top:8px;display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:13px;color:var(--mute)}
+.cpk>span{margin-right:4px}
+.cpk .chip{font-size:13px;min-height:30px;padding:3px 8px}
+.wl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:6px;margin-top:12px}
+.wc{text-align:left;border:1px solid var(--line);border-left:3px solid var(--terra);background:var(--bg);border-radius:8px;padding:8px 10px;cursor:pointer;min-height:44px;font-size:14.5px}
+.wc small{display:block;color:var(--mute);font-size:12.5px}
+.empty{color:var(--mute)}
+.eras{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px}
+.eras button{flex:none;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;font-size:14px;white-space:nowrap}
+.eras button[aria-pressed=true]{background:var(--lapis);border-color:var(--lapis);color:#fff}
+.tl svg{display:block;width:100%}
+.gl{stroke:var(--line)}.tk{font-size:11.5px;fill:var(--mute)}
+.ev{stroke:var(--terra);stroke-dasharray:3 3;opacity:.7}.evc{fill:var(--terra)}.evn{fill:#fff;font-size:10.5px;font-weight:700}
+.tlev{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:6px 16px;font-size:14px}
+.tlev b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--terra);color:#fff;font-size:11px;margin-right:8px}.evt{font-size:11.5px;fill:var(--terra);font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:3px}
+.rl{font-size:12.5px;fill:var(--ink);pointer-events:none}.rl.fem{fill:var(--terra)}
+.hit{fill:transparent;cursor:pointer}.hit:hover{fill:color-mix(in srgb,var(--lapis) 7%,transparent)}
+.b-life{fill:var(--lapis);opacity:.45}.b-life.fem{fill:var(--terra);opacity:.6}.b-reign{fill:var(--gold)}.b-isr{fill:var(--olive)}.b-off{fill:color-mix(in srgb,var(--lapis) 25%,transparent);stroke:var(--lapis);stroke-width:1.2}
+.kgd{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px;margin:6px 0 16px}
+.kc{border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:12px;background:var(--bg);display:flex;flex-direction:column;gap:3px;font-size:14px;color:var(--mute)}
+.kc b{color:var(--ink);font-size:16px}
+.kt{width:100%;border-collapse:collapse;font-size:14px}
+.kt th{text-align:left;font-size:12.5px;color:var(--mute);font-weight:600;padding:8px;border-bottom:2px solid var(--line)}
+.kt td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.kt tr[data-id]{cursor:pointer}.kt tr[data-id]:hover{background:var(--panel)}
+.kt td:first-child{font-weight:600;color:var(--lapis)}
+.kt .yr{white-space:nowrap}
+.kt .J td:first-child{border-left:3px solid var(--gold)}.kt .I td:first-child{border-left:3px solid var(--olive)}.kt .U td:first-child{border-left:3px solid var(--gold)}.kt .O td:first-child{border-left:3px solid var(--lapis)}
+@media(max-width:600px){.kt thead{display:none}.kt tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.kt td{display:flow-root;border:0;padding:2px 8px 2px 6.5em}.kt td::before{content:attr(data-l);float:left;width:6em;margin-left:-6em;color:var(--mute);font-size:12.5px;font-weight:400}.kt .yr{white-space:normal}}
+.bio{margin:0 0 12px}.cav{font-size:13px;color:var(--mute);margin:-4px 0 12px}
+.reign{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:4px 12px 10px;margin:8px 0 4px}
+.reign dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:14px;margin:0}
+.reign dt{color:var(--mute)}.reign dd{margin:0}
+.reign ul{padding-left:18px;margin:4px 0 0;font-size:14px}.reign li{margin:3px 0}
+
+.mean{font-style:italic;color:var(--mute);margin:4px 0 0;font-size:14.5px}
+.ref a{color:var(--terra);text-decoration:none;border-bottom:1px dotted}
+.stops{margin:4px 0 0;padding-left:22px;font-size:14px}.stops li{margin:3px 0}
+.chip small{color:var(--mute);font-size:12px;margin-left:4px}
+.mine{display:flex;flex-direction:column;gap:8px}
+.mine textarea{font:15px/1.4 Inter,sans-serif;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical;min-height:70px;font-size:16px}
+.star{align-self:flex-start;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;font-size:14px}
+.star[aria-pressed=true]{background:var(--gold);color:#1b1f24;border-color:var(--gold)}
+.cpick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-bottom:10px}
+.srch2{position:relative}.srch2 label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+.srch2 input{width:100%;font:16px Inter,sans-serif;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);min-height:46px}
+.csum{margin:16px 0 8px;font-size:16px}
+.cpath{list-style:none;padding:0;margin:0;border-left:2px solid var(--olive);margin-left:8px}
+.cpath li{padding:6px 0 6px 16px;position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.cpath li::before{content:"";position:absolute;left:-6px;top:50%;width:10px;height:10px;border-radius:50%;background:var(--olive);transform:translateY(-50%)}
+.rel{color:var(--mute);font-size:13.5px}
+.hint2,.mute2{color:var(--mute);font-size:13.5px}
+.mctl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.mctl button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;font-size:14px}
+.mctl button[aria-pressed=true]{background:var(--lapis);border-color:var(--lapis);color:#fff}
+.mapfig{position:relative;width:100%;max-width:980px;aspect-ratio:1008/840;border:1px solid var(--line);border-radius:12px;overflow:hidden;touch-action:none}
+.mapfig svg{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.land{fill:light-dark(#efece4,#1b222b)}.sea,.isle{fill:light-dark(#cfe0ef,#15283c)}.isle{fill:light-dark(#efece4,#1b222b);stroke:light-dark(#b9cde0,#24405e)}
+.river{fill:none;stroke:light-dark(#8fb3d6,#2f5b86);stroke-width:var(--sw,1.5px);stroke-linejoin:round}
+.reg{fill:light-dark(#8b8676,#5f6b78);letter-spacing:.12em;font-weight:600;pointer-events:none}
+.pl{cursor:pointer}.pl circle{fill:var(--mute)}.pl.hasp circle{fill:var(--lapis)}.pl.on circle{fill:var(--terra)}
+.pl text{fill:var(--ink);paint-order:stroke;stroke:light-dark(#efece4,#1b222b);stroke-linejoin:round}
+.pl.on text{font-weight:700}
+.tri{fill:var(--olive);font-weight:700;letter-spacing:.08em;opacity:.85;cursor:pointer;paint-order:stroke;stroke:light-dark(#efece4,#1b222b);stroke-width:2px}
+.route{fill:none;stroke:var(--terra);stroke-dasharray:6 4;stroke-linejoin:round}
+.rt{pointer-events:none}.rt circle{fill:var(--terra);stroke:#fff;stroke-width:var(--sw,1px)}.rt text{fill:#fff;font-weight:700;pointer-events:none}
+#mapInfo{margin-top:12px}#mapInfo h3{font-size:18px;color:var(--ink);margin:0 0 6px}
+.plpeople{font-size:14px;padding-left:18px;margin:8px 0 0}
+.sub3{font-size:15px;margin:18px 0 8px}
+.tlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.tc{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg);display:flex;flex-direction:column;gap:10px}
+.tc header{display:flex;flex-direction:column}.tc header span{color:var(--mute);font-size:13.5px}
+.tname{background:none;border:0;padding:0;text-align:left;font:700 26px "Cormorant Garamond",Georgia,serif;color:var(--lapis);cursor:pointer}
+.tc dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;margin:0;font-size:14px}.tc dt{color:var(--mute)}.tc dd{margin:0}
+.tmap{align-self:flex-start;border:1px solid var(--line);background:none;border-radius:10px;padding:8px 12px;min-height:40px;cursor:pointer;font-size:14px}
+.qcard{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--bg);max-width:640px}
+.qnum{color:var(--mute);font-size:13px;margin:0}.qq{font-size:20px;font-weight:600;margin:6px 0 14px;line-height:1.35}
+.qopts{display:grid;gap:8px}
+.qo{text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:12px 14px;min-height:48px;font-size:16px;cursor:pointer}
+.qo:hover:not(:disabled){border-color:var(--lapis)}.qo.right{background:color-mix(in srgb,var(--olive) 25%,var(--bg));border-color:var(--olive)}.qo.wrong{background:color-mix(in srgb,var(--terra) 22%,var(--bg));border-color:var(--terra)}
+.qfb{margin:14px 0 0;font-size:15px}.qfb.ok b{color:var(--olive)}.qfb.no b{color:var(--terra)}
+.qbtn{border:0;background:var(--lapis);color:#fff;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;font-size:15px}
+.qdone{text-align:center}.qscore{font:700 56px "Cormorant Garamond",Georgia,serif;color:var(--lapis);margin:0}
+.sv{border-bottom:1px solid var(--line);padding:10px 0}.sv>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.sv small{color:var(--mute)}.sv p{margin:6px 0 0;white-space:pre-wrap;font-size:15px}.stari{color:var(--gold);font-size:18px}
+.alive{margin-top:30px;border-top:1px solid var(--line);padding-top:18px}
+.alrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:10px 0}
+#alY{font:700 28px "Cormorant Garamond",Georgia,serif;color:var(--lapis);min-width:120px}
+#alR{flex:1 1 220px;accent-color:var(--lapis);min-height:44px}
+.alq{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
+.alq button{flex:none;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer;font-size:13.5px}
+.lsc{display:grid;gap:3px;margin-top:10px;max-width:760px}
+.lsr{display:grid;grid-template-columns:110px minmax(0,1fr) 40px;align-items:center;gap:8px;background:none;border:0;padding:2px 0;cursor:pointer;font-size:13.5px;text-align:left}
+.lsr:hover .lsn{color:var(--lapis)}.lsn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lsb{height:12px;background:var(--panel);border-radius:4px;overflow:hidden}.lsb i{display:block;height:100%;background:var(--lapis);opacity:.6;border-radius:4px}
+.lsa{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+.tleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:10px}
+.tleg i{display:inline-block;width:18px;height:9px;border-radius:3px;margin-right:6px;vertical-align:0}
+@media(max-width:820px){.view{height:auto;min-height:0}}
+</style>
+<main class="main">
+ <div class="left">
+  <section class="fig" id="vTree" aria-label="Family tree">
+    <div class="cv"><svg id="tree" role="img" aria-label="Interactive family tree"></svg></div>
+    <div class="bar">
+    <p class="hint">Tap a name to open its family. Drag to move; pinch or scroll to zoom.</p>
+    <div class="zm">
+      <button id="zi" aria-label="Zoom in">+</button>
+      <button id="zo" aria-label="Zoom out">−</button>
+      <button id="zc" aria-label="Centre on selected person">◎</button>
+    </div>
+    <div class="leg"><span><i></i>Man</span><span><i class="lf"></i>Woman</span><span><i class="lk2"></i>King or ruler</span><span><i class="lh"></i>High priest</span><span><i class="lg"></i>People or nation</span><span><b class="lsp">∞</b>Married to</span></div>
+    </div>
+  </section>
+
+  <section class="view" id="vMar" hidden aria-label="Marriages and women">
+    <div class="vh">
+      <h2>Who married whom</h2>
+      <p id="marStat"></p>
+      <input id="mq" type="search" placeholder="Filter by husband or wife" aria-label="Filter marriages">
+    </div>
+    <div class="mar" id="marList"></div>
+    <div class="vh">
+      <h2>Women of the Old Testament</h2>
+      <p id="womStat"></p>
+    </div>
+    <div class="wl" id="womList"></div>
+  </section>
+
+  <section class="view" id="vConnect" hidden aria-label="How are they related">
+    <div class="vh"><h2>How are they related?</h2><p>Pick any two people to see the shortest chain of recorded parents, children and marriages between them, and what to call the relationship.</p></div>
+    <div class="cpick">
+      <div class="srch2"><label for="ca">First person</label><input id="ca" type="search" placeholder="e.g. Ruth" autocomplete="off"><div class="res" id="car"></div></div>
+      <div class="srch2"><label for="cb">Second person</label><input id="cb" type="search" placeholder="e.g. Zedekiah" autocomplete="off"><div class="res" id="cbr"></div></div>
+    </div>
+    <div class="acts"><button class="sec" id="cswap">Swap</button><button class="sec" id="crand">Surprise me</button></div>
+    <div id="cres"></div>
+  </section>
+
+  <section class="view" id="vMap" hidden aria-label="Map of Bible places">
+    <div class="vh"><h2>Map of Bible places</h2><p>A simplified, hand-drawn map. Positions are approximate, and some sites, such as Sodom, Midian and Mount Sinai, are traditional guesses. Where the text says only "Egypt", the pin is Memphis. Pinch or scroll to zoom; small towns appear as you zoom in.</p></div>
+    <div class="mctl"><button id="mWhole">Whole region</button><button id="mIsr">Land of Israel</button><button id="mTri" aria-pressed="true">Tribe names</button><button id="mClear">Clear journey</button></div>
+    <div class="mapfig"><svg id="map" role="img" aria-label="Map of the ancient Near East"></svg></div>
+    <div id="mapInfo"><p class="mute2">Tap a place to see who is connected with it, or pick a journey below.</p></div>
+    <h3 class="sub3">Journeys</h3><div class="chips" id="mPeople"></div>
+  </section>
+
+  <section class="view" id="vTribes" hidden aria-label="The twelve tribes">
+    <div class="vh"><h2>The tribes of Israel</h2><p>Jacob's twelve sons became the tribes. Levi received no land, and Joseph's share went to his two sons, Ephraim and Manasseh, so the land was still divided twelve ways. Blessings are from Jacob (Genesis 49) and Moses (Deuteronomy 33).</p></div>
+    <div class="tlist" id="tribeList"></div>
+  </section>
+
+  <section class="view" id="vQuiz" hidden aria-label="Quiz">
+    <div class="vh"><h2>Quiz</h2><p>Ten questions drawn from the tree, the kings and the map. Every round is different.</p></div>
+    <div class="qcard" id="qBox"></div>
+    <div class="acts"><button class="sec" id="qNew">Start a new round</button></div>
+  </section>
+
+  <section class="view" id="vSaved" hidden aria-label="Saved people and notes">
+    <div class="vh"><h2>Saved</h2><p>People you star and notes you write. They stay in this browser on this device only, and may be lost if you clear your browsing data.</p></div>
+    <div class="acts"><button class="sec" id="svCopy">Copy all notes</button></div>
+    <div id="savedList"></div>
+  </section>
+
+  <section class="view" id="vKings" hidden aria-label="Kings and kingdoms">
+    <div class="vh">
+      <h2>Kings and kingdoms</h2>
+      <p>Israel had one kingdom for about 120 years, then split in two after Solomon. Tap any ruler for their reign, capital, verdict and notable events. Dates are approximate (Thiele's chronology); overlaps mean a son ruled alongside his father.</p>
+    </div>
+    <div class="kgd">
+      <div class="kc" style="--c:var(--gold)"><b>United kingdom</b><span>c. 1050–931 BC</span><span>Capitals: Gibeah, Hebron, then Jerusalem</span><span>Saul, David and Solomon, plus Ish-bosheth's rival reign</span><span>Split when the northern tribes rejected Rehoboam</span></div>
+      <div class="kc" style="--c:var(--gold)"><b>Judah, the south</b><span>931–586 BC · 345 years</span><span>Capital: Jerusalem</span><span>20 rulers, all of David's line except Athaliah; 8 judged good</span><span>Fell to Babylon; the temple burned in 586 BC</span></div>
+      <div class="kc" style="--c:var(--olive)"><b>Israel, the north</b><span>931–722 BC · 209 years</span><span>Capitals: Shechem, Tirzah, then Samaria</span><span>20 kings in nine ruling families; seven were assassinated; none judged good</span><span>Fell to Assyria; its people were deported</span></div>
+      <div class="kc" style="--c:var(--lapis)"><b>After the exile</b><span>538–c. 430 BC</span><span>Judah as a Persian province, capital Jerusalem</span><span>Governors: Zerubbabel, Nehemiah; Persian kings ruled over them</span><span>No king again in the Old Testament</span></div>
+    </div>
+    <div class="eras" id="kf" role="group" aria-label="Kingdom"></div>
+    <table class="kt stack"><thead><tr><th>Ruler</th><th>Kingdom</th><th>Reigned</th><th>Length</th><th>Capital</th><th>Verdict</th></tr></thead><tbody id="kt"></tbody></table>
+    <div class="vh" style="margin-top:28px"><h2>Prophets and the rulers they spoke to</h2><p>Prophets confronted, advised and warned kings throughout the monarchy. Dates are approximate.</p></div>
+    <table class="kt stack"><thead><tr><th>Prophet</th><th>Where</th><th>Rulers</th><th>When</th><th>Known for</th></tr></thead><tbody id="pt"></tbody></table>
+  </section>
+
+  <section class="view" id="vTime" hidden aria-label="Timeline">
+    <div class="vh">
+      <h2>Timeline</h2>
+      <p>Approximate dates. Ages before Abraham come straight from the Hebrew text of Genesis 5 and 11, anchored to Abraham's birth at about 2166 BC; later dates follow a common early-Exodus chronology (Exodus about 1446 BC) and Thiele's dates for the kings. Scholars disagree widely before David, so read early dates as rough.</p>
+    </div>
+    <div class="eras" id="eras" role="group" aria-label="Era"></div>
+    <div class="tl" id="tl"><svg id="tlsvg" role="img" aria-label="Timeline chart"></svg></div>
+    <ol class="tlev" id="tlev"></ol>
+    <div class="alive">
+      <h2>Who was alive?</h2>
+      <p class="mute2">Slide through time to see who was living, ruling or prophesying in a given year, using the timeline's dates.</p>
+      <div class="alrow"><output id="alY"></output><input type="range" id="alR" min="-4114" max="-420" value="-2166" aria-label="Year"></div>
+      <div class="alq"><button data-yr="2166">Abraham's birth</button><button data-yr="1446">The Exodus</button><button data-yr="1000">1000 BC</button><button data-yr="740">Isaiah's call</button><button data-yr="586">Fall of Jerusalem</button><button data-yr="445">Nehemiah</button></div>
+      <div id="alL"></div>
+      <p class="mute2">Try Abraham's birth: by Genesis' numbers, Noah and Shem were both still alive.</p>
+    </div>
+    <div class="alive">
+      <h2>How long they lived</h2>
+      <p class="mute2">Ages at death given in the text. Lifespans fall after the Flood, again after Peleg, and settle near Moses' 120.</p>
+      <div id="lsChart" class="lsc"></div>
+    </div>
+    <div class="tleg"><span><i style="background:var(--lapis);opacity:.45"></i>Lifetime</span><span><i style="background:var(--terra);opacity:.6"></i>Woman's lifetime</span><span><i style="background:var(--gold)"></i>Reign (united kingdom or Judah)</span><span><i style="background:var(--olive)"></i>Reign (northern Israel)</span><span><i style="background:color-mix(in srgb,var(--lapis) 25%,transparent);box-shadow:inset 0 0 0 1.2px var(--lapis)"></i>Judge, prophet or priest in office</span><span><i style="background:none;border-left:2px dashed var(--terra);border-radius:0;width:4px"></i>Event</span></div>
+  </section>
+ </div>
+
+<style>
+.side{border-left:1px solid var(--line);background:var(--panel);padding:22px 20px 28px;overflow:auto;height:calc(100vh - 236px);min-height:460px}
+.side h2{font-size:38px;color:var(--lapis)}
+.ref{color:var(--terra);font-weight:600;font-size:14px;margin:6px 0 0}
+.gen{color:var(--mute);font-size:14px;margin:2px 0 12px}
+.note{margin:0 0 16px}
+.side h3{font-size:13px;font-weight:600;color:var(--mute);margin:16px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 10px;font-size:14px;cursor:pointer;min-height:36px}
+.chip:hover{border-color:var(--lapis);color:var(--lapis)}
+.chip.fm{border-left:3px solid var(--terra)}
+.txt{font-size:14px;padding:6px 2px}
+.path{font-size:13.5px;line-height:1.9}
+.path button{background:none;border:0;padding:0 2px;color:var(--lapis);cursor:pointer;font-size:13.5px}
+.path span{color:var(--mute)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.acts button{border:0;background:var(--lapis);color:#fff;border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer;font-size:14px}
+.acts button.sec{background:none;border:1px solid var(--line);color:var(--ink)}
+@media(max-width:820px){.main{grid-template-columns:minmax(0,1fr)}.fig{height:62vh;min-height:380px}.side{height:auto;min-height:0;border-left:0;border-top:1px solid var(--line)}.hint{display:none}.leg{font-size:12px}}
+</style>
+  <aside class="side" id="side" aria-live="polite"></aside>
+</main>
+
+<style>
+.foot{padding:22px max(4vw,16px) 36px;color:var(--mute);font-size:14px;border-top:1px solid var(--line);max-width:900px}
+.foot p{margin:0 0 8px}
+</style>
+<footer class="foot">
+  <p>Built from the genealogies in Genesis 4–46, Exodus 6, Numbers 26–27, Ruth 4, 1–2 Samuel, 1–2 Kings, 1 Chronicles 1–9, Ezra, Nehemiah, Esther and the prophets' own headings, with one New Testament addition: Matthew 1:13-16 and Luke 3:23-31, the two genealogies of Jesus. It covers the main recorded lines and the people most often looked up, not every one of the roughly 3,000 names in the Old Testament.</p>
+  <p>Biblical genealogies often skip generations, and "son of" can mean descendant. Where the text does not say how a family connects to the main tree, the note says so; families with no stated link sit under "Other recorded families".</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+{
+const X_BIO="Elijah|A prophet from Tishbe in Gilead who announced a three-year drought to Ahab, was fed by ravens beside a brook, and kept a widow's flour and oil from running out. On Mount Carmel he challenged 450 prophets of Baal, and fire fell on his water-soaked altar. Fleeing Jezebel, he heard God not in wind, earthquake or fire but in \"a gentle whisper\". He never died: a chariot of fire parted him from Elisha and he went up to heaven in a whirlwind.\nElisha|Ploughing with twelve pairs of oxen when Elijah threw his cloak over him, he burned the ploughing gear to cook the oxen and followed. He asked for a double portion of Elijah's spirit and is credited with about twice as many miracles: he made an axe head float, healed the Aramean general Naaman, and when youths jeered \"Go up, baldy!\" two bears came out of the woods. After his death, a corpse that touched his bones came back to life.\nnathan-p|Prophet at David's court who passed on God's promise of a dynasty that would last for ever. After David took Bathsheba, Nathan told him of a rich man who stole a poor man's only lamb; when David exploded in anger, Nathan said, \"You are the man!\" He later helped put Solomon on the throne.\ngad-p|\"David's seer\", who told him to leave his hiding place and go back to Judah. After David's census he offered the king a choice of three punishments: famine, flight from his enemies, or plague.\nahijah-sh|Prophet of Shiloh who tore his new cloak into twelve pieces and gave ten to Jeroboam. Years later, old and blind, he recognised Jeroboam's disguised wife before she reached his door and foretold her son's death.\nmicaiah-i|The one prophet among 400 who would not promise Ahab victory. He described a vision of a lying spirit sent to mislead the king's prophets, was slapped and jailed on bread and water, and was proved right when Ahab died at Ramoth-gilead.\namos-p|A herdsman and grower of sycamore-figs from Tekoa in Judah, sent north to the royal shrine at Bethel. \"I was neither a prophet nor the son of a prophet,\" he said. He condemned the rich who \"sell the needy for a pair of sandals\" and called their wives \"cows of Bashan\".\nmicah-p|A country prophet from Moresheth who foretold that Jerusalem would be ploughed like a field, and that a ruler would come from little Bethlehem. He summed up what God asks: \"to act justly, to love mercy and to walk humbly with your God\". A century later, his words saved Jeremiah's life (Jeremiah 26:18).\nnahum-p|A prophet from Elkosh whose whole book celebrates the coming fall of Nineveh, the Assyrian capital that had crushed the northern kingdom. Nineveh fell in 612 BC.\nHabakkuk|Unusually for a prophet, he argues with God, asking why the wicked prosper, then stands on a watchtower waiting for the answer. He ends: \"Though the fig tree does not bud\u2026 yet I will rejoice in the Lord.\"\nobadiah-p|Author of the shortest book in the Old Testament, 21 verses, condemning Edom for gloating and looting when Jerusalem fell.\nHaggai|In 520 BC he told the returned exiles they were living in panelled houses while God's house lay in ruins. Work restarted within weeks, and the temple was finished four years later.\nMalachi|The last book of the Old Testament, from about 450 BC, set out as a series of arguments between God and a weary people. It closes with a promise that Elijah will return \"before the great and dreadful day of the Lord\".\ndaniel-p|A young Judean noble taken to Babylon in 605 BC and renamed Belteshazzar. He refused the king's rich food, interpreted Nebuchadnezzar's dreams and the writing on the wall at Belshazzar's feast, and spent a night in a den of lions. His career spanned about seventy years, into the reign of Cyrus.\nShadrach,Meshach,Abednego|Daniel's friends Hananiah, Mishael and Azariah, given Babylonian names. They refused to bow to Nebuchadnezzar's golden statue, ninety feet tall, and were thrown into a furnace heated seven times hotter than usual. A fourth figure was seen walking with them, and they came out without even the smell of smoke.\nNebuchadnezzar|King of Babylon from 605 to 562 BC, who took Jehoiachin into exile and destroyed Jerusalem and its temple in 586 BC. Daniel records his dream of a statue made of four metals, and seven years in which he lived like an animal, eating grass, before praising God.\nCyrus|Persian king who took Babylon in 539 BC and let the exiles go home to rebuild the temple. Isaiah names him as God's \"anointed\", the only non-Israelite given that title. His own clay \"Cyrus Cylinder\" boasts of sending conquered peoples back to their homelands.",X_REIGN="Nebuchadnezzar|Babylon|Babylon|605|562|43 years|Not given|Defeated Egypt at Carchemish (605 BC); Took Jehoiachin and 10,000 captives to Babylon (597 BC); Destroyed Jerusalem and the temple (586 BC); Built Babylon's famous Ishtar Gate\nCyrus|Persia|Pasargadae, and Babylon after 539 BC|559|530|About 29 years|Not given|Conquered the Medes and Lydia; Took Babylon without a battle (539 BC); Decreed the return of the Jews and the rebuilding of the temple; Called God's \"anointed\" by Isaiah",X_PROPH="Samuel|United Israel|Saul,David|c. 1067\u20131015 BC|Anointed Israel's first two kings\nnathan-p|United Israel|David,Solomon|c. 1000\u2013970 BC|Promised David a lasting dynasty; confronted him over Bathsheba\ngad-p|United Israel|David|c. 1015\u2013970 BC|Offered David a choice of punishments after the census\nahijah-sh|Israel (north)|Solomon,Jeroboam|c. 935\u2013910 BC|Tore a cloak into twelve pieces to announce the split\nElijah|Israel (north)|Ahab,ahaziah-i|c. 875\u2013848 BC|Drought, fire on Mount Carmel, a chariot of fire\nmicaiah-i|Israel (north)|Ahab,Jehoshaphat|c. 853 BC|Alone foretold Ahab's death in battle\nElisha|Israel (north)|joram-i,Jehu,jehoahaz-i,jehoash-i|c. 850\u2013795 BC|A double portion of Elijah's spirit, and twice the miracles\nJonah|Israel (north)|jeroboam-2|c. 785\u2013760 BC|Swallowed by a great fish; preached to Nineveh\namos-p|Israel (north)|jeroboam-2,Uzziah|c. 760\u2013750 BC|A Judean herdsman condemning the north's injustice\nHosea|Israel (north)|jeroboam-2,Menahem,Pekah,hoshea-k|c. 755\u2013715 BC|His marriage to Gomer pictured Israel's unfaithfulness\nIsaiah|Judah|Uzziah,Jotham,Ahaz,Hezekiah|c. 740\u2013681 BC|The Immanuel sign; Jerusalem's rescue from Assyria\nmicah-p|Judah|Jotham,Ahaz,Hezekiah|c. 735\u2013700 BC|A ruler from Bethlehem; \"act justly, love mercy\"\nnahum-p|Judah|Manasseh,Josiah|c. 663\u2013612 BC|The fall of Nineveh; no king named, so dated by its events\nZephaniah|Judah|Josiah|c. 635\u2013620 BC|The day of the Lord; possibly a great-great-grandson of Hezekiah\nHuldah|Judah|Josiah|c. 622 BC|Confirmed the newly found Book of the Law\nJeremiah|Judah|Josiah,Jehoahaz,Jehoiakim,Jehoiachin,Zedekiah|c. 627\u2013580 BC|Warned of Babylon for forty years and saw Jerusalem fall\nHabakkuk|Judah|Jehoiakim|c. 609\u2013598 BC|Argued with God about injustice; king inferred from the rising Babylonian threat\nEzekiel|Exiles in Babylon|Jehoiachin,Zedekiah,Nebuchadnezzar|c. 593\u2013571 BC|Visions of God's throne and the valley of dry bones\ndaniel-p|Babylon, then Persia|Jehoiakim,Nebuchadnezzar,Cyrus|c. 605\u2013535 BC|Dreams, the writing on the wall, the lions' den\nobadiah-p|Judah (date debated)||Probably soon after 586 BC|Judgement on Edom; the shortest book\nJoel|Judah (date debated)||Date unknown|A locust plague as a picture of the day of the Lord\nHaggai|Judah (Persian province)|Zerubbabel,jeshua-hp|520 BC|Got the rebuilding of the temple restarted\nzechariah-p|Judah (Persian province)|Zerubbabel,jeshua-hp|c. 520\u2013518 BC|Night visions; a king \"riding on a donkey\"\nMalachi|Judah (Persian province)|Nehemiah|c. 450\u2013430 BC|The last prophetic book; Elijah will return",X_TL="R Nebuchadnezzar 605 562\nR Cyrus 559 530\nJ daniel-p 605 535\nJ Elijah 875 848\nJ Elisha 850 795\nJ amos-p 760 750\nJ micah-p 735 700\nJ nathan-p 1000 970\nJ Haggai 520 520\nJ Malachi 450 430\nJ Habakkuk 609 598\nJ nahum-p 663 612",X_MEAN="Adam|\"man\", from adamah, \"ground\"\nEve|\"living\" or \"life\"\nCain|sounds like the Hebrew for \"gotten\"\nAbel|\"breath\" or \"vapour\"\nSeth|\"appointed\" or \"granted\"\nEnosh|\"man\" or \"mortal\"\nEnoch,enoch-c|\"dedicated\"\nMethuselah|possibly \"man of the spear\"\nNoah|\"rest\", with a play on \"comfort\"\nShem|\"name\"\nHam|possibly \"hot\"\nJapheth|\"may he enlarge\", the wordplay in Noah's blessing\nEber|\"beyond\" or \"the other side\"\nPeleg|\"division\"\nNimrod|possibly \"we will rebel\"\nAbraham|\"father of many\"; earlier Abram, \"exalted father\"\nSarah|\"princess\"\nHagar|possibly \"flight\" or \"stranger\"\nKeturah|\"incense\"\nIshmael|\"God hears\"\nIsaac|\"he laughs\"\nEsau|possibly \"hairy\"\nJacob|\"he grasps the heel\", read as \"he supplants\"\nLeah|possibly \"weary\" or \"wild cow\"\nRachel|\"ewe\"\nLaban|\"white\"\nReuben|\"look, a son!\"\nSimeon|\"heard\"\nLevi|\"joined\" or \"attached\"\nJudah|\"praise\"\nDan|\"he has judged\"\nNaphtali|\"my struggle\"\nGad|\"good fortune\"\nAsher|\"happy\" or \"blessed\"\nIssachar|\"reward\" or \"hire\"\nZebulun|\"honour\" or \"dwelling\"\nDinah|\"judged\" or \"vindicated\"\nJoseph|\"may he add\"\nBenjamin|\"son of the right hand\"; his mother named him Ben-oni, \"son of my sorrow\"\nManasseh,manasseh-j|\"making to forget\"\nEphraim|\"doubly fruitful\"\nPerez|\"breach\" or \"bursting out\"\nZerah|\"dawning\" or \"rising\"\nMoses|\"drawn out\", a Hebrew play on how he was found; also like the Egyptian for \"born of\"\nGershom,gershom-m|\"a stranger there\"\nEleazar|\"God has helped\"\nPhinehas|Egyptian, \"the Nubian\"\nZipporah|\"bird\"\nJoshua|\"the Lord saves\"\nCaleb|\"dog\"\nDeborah,deborah-n|\"bee\"\nBarak|\"lightning\"\nJael|\"mountain goat\"\nGideon|\"hewer\" or \"one who cuts down\"\nabimelech-g|\"my father is king\"\nJephthah|\"he opens\"\nSamson|\"little sun\" or \"of the sun\"\nDelilah|possibly \"delicate\" or \"dainty\"\nRuth|possibly \"friend\" or \"companion\"\nNaomi|\"pleasant\"; she asked to be called Mara, \"bitter\"\nOrpah|possibly \"back of the neck\", fitting for the one who turned back\nBoaz|possibly \"in him is strength\"\nObed|\"servant\" or \"worshipper\"\nElimelech|\"my God is king\"\nMahlon|possibly \"sickly\"\nChilion|possibly \"wasting away\"\nEli|\"high\" or \"exalted\"\nIchabod|\"where is the glory?\" or \"no glory\"\nHannah|\"grace\" or \"favour\"\nPeninnah|\"coral\" or \"pearl\"\nSamuel|\"name of God\", heard by Hannah as \"asked of God\"\nSaul|\"asked for\"\nJonathan|\"the Lord has given\"\nMichal|possibly \"who is like God?\"\nIsh-bosheth|\"man of shame\"; scribes swapped \"shame\" for the god-name Baal (his name was Eshbaal)\nMephibosheth|\"from the mouth of shame\"; also called Merib-baal\nAbner|\"my father is a lamp\"\nDavid|\"beloved\"\nBathsheba|\"daughter of an oath\" or \"daughter of seven\"\nAbigail|\"my father is joy\"\nAbsalom|\"father of peace\"\nAmnon|\"faithful\"\nTamar,tamar-d,tamar-a|\"date palm\"\nAdonijah|\"my Lord is the Lord\"\nSolomon|\"peaceful\"; the prophet Nathan also named him Jedidiah, \"loved by the Lord\"\nnathan-d,nathan-p|\"he gave\"\nJoab|\"the Lord is father\"\nRehoboam|\"the people are enlarged\"\nJeroboam,jeroboam-2|possibly \"may the people increase\" or \"the people contend\"\nAsa|possibly \"healer\"\nJehoshaphat|\"the Lord has judged\"\njehoram-j,joram-i|\"the Lord is exalted\"\nahaziah-j,ahaziah-i|\"the Lord has grasped\"\nAthaliah|possibly \"the Lord is exalted\"\njoash-j,jehoash-i|possibly \"the Lord has given\"\nAmaziah|\"the Lord is mighty\"\nUzziah|\"the Lord is my strength\"\nJotham|\"the Lord is perfect\"\nAhaz|\"he has grasped\"\nHezekiah|\"the Lord strengthens\"\nAmon|\"faithful\" or \"skilled\"\nJosiah|\"the Lord supports\"\nJehoahaz,jehoahaz-i|\"the Lord has grasped\"\nJehoiakim|\"the Lord raises up\"; his birth name was Eliakim, \"God raises up\"\nJehoiachin|\"the Lord establishes\"\nZedekiah|\"the Lord is righteous\"; his birth name was Mattaniah, \"gift of the Lord\"\nAhab|\"father's brother\"\nJezebel|possibly \"where is the prince?\", a cry from Baal worship\nJehu|\"the Lord is he\"\nElijah|\"my God is the Lord\"\nElisha|\"God saves\"\nIsaiah|\"the Lord saves\"\nJeremiah|\"the Lord exalts\"\nEzekiel|\"God strengthens\"\nHosea|\"salvation\"\nJoel|\"the Lord is God\"\namos-p|\"burden-bearer\"\nobadiah-p|\"servant of the Lord\"\nJonah|\"dove\"\nmicah-p|\"who is like the Lord?\"\nnahum-p|\"comfort\"\nHabakkuk|possibly \"embrace\"\nZephaniah|\"the Lord has hidden\"\nHaggai|\"festive\"\nzechariah-p|\"the Lord remembers\"\nMalachi|\"my messenger\"\ndaniel-p|\"God is my judge\"\nEsther|possibly \"star\" (Persian); her Hebrew name Hadassah means \"myrtle\"\nMordecai|from Marduk, Babylon's chief god\nVashti|possibly \"beautiful\" (Persian)\nEzra|\"help\"\nNehemiah|\"the Lord comforts\"\nZerubbabel,zerubbabel-lk|\"seed of Babylon\"\nShealtiel,shealtiel-lk|\"I asked God\"\njeshua-hp|\"the Lord saves\", the same name as Joshua and Jesus\nJesus|the Greek form of Joshua, \"the Lord saves\"\nMary|the Greek form of Miriam\nZadok|\"righteous\"\nAbiathar|\"father of abundance\"\nAhimelech|\"my brother is king\"\nHuldah|\"weasel\" or \"mole\"\nRahab|\"broad\" or \"wide\"\nBezalel|\"in the shadow of God\"\nAchan|linked to \"trouble\" (he is called Achar in 1 Chr 2:7)\nJabez|sounds like the Hebrew for \"pain\"\nJemimah|\"dove\"\nKeziah|\"cassia\", a cinnamon-like spice\nKeren-happuch|\"horn of eye-paint\"\nLo-ruhamah|\"not loved\" or \"not pitied\"\nLo-ammi|\"not my people\"\nJezreel|\"God sows\"\nShear-jashub|\"a remnant will return\"\nMaher-shalal-hash-baz|\"quick to the plunder, swift to the spoil\", the longest personal name in the Bible\nNaamah,naamah-c|\"pleasant\"\nAdah,adah-l,adah-e|\"ornament\"\nZillah|\"shade\"\nTirzah|\"pleasantness\"\nShiphrah|\"beautiful\"\nAsaph|\"gatherer\"\ngomer-h|\"complete\"\nMiriam|uncertain; possibly Egyptian \"beloved\"\nUri|\"my light\"\nElisheba|\"my God is an oath\", the Hebrew behind \"Elizabeth\"\nJochebed|\"the Lord is glory\"\nMethushael|possibly \"man of God\"\nMahalalel|\"praise of God\"\nHezron|possibly \"enclosure\"\nNahshon|\"serpent\" or \"diviner\"\nAmminadab|\"my kinsman is generous\"\nZelophehad|uncertain\nJair,jair-g,jair-m|\"he enlightens\"\nHeli|possibly \"the Lord is high\"",X_PLACES="#PLACES name|lon|lat|major(1/0)\nUr|46.10|30.96|1\nHaran|39.03|36.86|1\nBabylon|44.42|32.54|1\nNineveh|43.15|36.36|1\nSusa|48.25|32.19|1\nErech (Uruk)|45.64|31.32|0\nAkkad|44.10|33.10|0\nMount Ararat|44.30|39.70|1\nMemphis|31.25|29.85|1\nOn (Heliopolis)|31.31|30.13|0\nGoshen|31.80|30.75|1\nTahpanhes|32.10|30.85|0\nMount Sinai|33.97|28.54|1\nMidian|35.10|28.30|1\nKadesh-barnea|34.42|30.69|0\nWilderness of Paran|34.40|30.10|0\nEzion-geber|34.98|29.55|0\nMount Hor|35.40|30.32|0\nEdom (Bozrah)|35.60|30.73|0\nMoab|35.70|31.18|0\nMount Nebo|35.73|31.77|0\nDamascus|36.29|33.51|1\nHamath|36.75|35.13|0\nRiblah|36.55|34.45|0\nTyre|35.20|33.27|0\nSidon|35.37|33.56|0\nJerusalem|35.23|31.78|1\nBethlehem|35.20|31.70|0\nHebron|35.10|31.53|0\nBeersheba|34.79|31.25|0\nGerar|34.60|31.38|0\nSodom|35.40|31.08|0\nBethel|35.22|31.93|0\nAi|35.26|31.92|0\nShechem|35.28|32.21|0\nDothan|35.24|32.42|0\nShiloh|35.29|32.06|0\nJericho|35.44|31.87|0\nGilgal|35.47|31.85|0\nGibeah|35.23|31.82|0\nGibeon|35.18|31.85|0\nRamah|35.23|31.85|0\nMizpah|35.22|31.88|0\nAnathoth|35.26|31.81|0\nTekoa|35.21|31.63|0\nValley of Elah|34.96|31.69|0\nGath|34.85|31.70|0\nGaza|34.46|31.50|0\nZorah|34.97|31.78|0\nTimnah|34.91|31.78|0\nLachish|34.85|31.56|0\nZiklag|34.80|31.38|0\nEn-gedi|35.39|31.46|0\nJoppa|34.75|32.05|0\nSamaria|35.19|32.28|0\nTirzah|35.33|32.30|0\nMegiddo|35.18|32.58|0\nJezreel|35.33|32.56|0\nMount Gilboa|35.40|32.48|0\nEndor|35.41|32.65|0\nMount Carmel|35.00|32.73|0\nMount Tabor|35.39|32.69|0\nShunem|35.33|32.61|0\nNazareth|35.30|32.70|0\nGath-hepher|35.32|32.74|0\nDan|35.65|33.25|0\nPenuel|35.68|32.18|0\nMahanaim|35.63|32.18|0\nJabesh-gilead|35.60|32.40|0\nRamoth-gilead|35.85|32.55|0\nMoresheth|34.90|31.60|0\nTishbe|35.70|32.35|0\nAbel-meholah|35.55|32.33|0",X_PP="Noah|Mount Ararat:The ark came to rest on \"the mountains of Ararat\"\nNimrod|Babylon:His kingdom began at Babel;Erech (Uruk):One of his first cities;Akkad:Another of his cities;Nineveh:Went on to build Nineveh\nTerah|Ur:Set out from Ur of the Chaldeans;Haran:Settled and died at Haran\nAbraham|Ur:Grew up in Ur of the Chaldeans;Haran:Lived here until he was 75;Shechem:Built his first altar in Canaan;Bethel:Pitched his tent between Bethel and Ai;Memphis:Went down to Egypt in a famine;Hebron:Settled by the oaks of Mamre;Beersheba:Dug a well and planted a tamarisk;Jerusalem:Offered Isaac on Mount Moriah;Hebron:Buried in the cave of Machpelah\nSarah|Ur:Married Abram in Ur;Haran:Moved with Terah's household;Memphis:Taken into Pharaoh's palace;Gerar:Taken by King Abimelech;Hebron:Died and was buried at Machpelah\nHagar|Beersheba:Wandered in the desert of Beersheba;Wilderness of Paran:Settled with Ishmael\nIshmael|Beersheba:Sent away with Hagar;Wilderness of Paran:Grew up as an archer;Hebron:Helped bury Abraham\nLot|Ur:Born in Ur;Haran:Travelled with Abram;Bethel:Parted from Abram;Sodom:Settled in Sodom\nIsaac|Beersheba:Grew up here;Jerusalem:Bound on Mount Moriah;Gerar:Passed Rebekah off as his sister;Hebron:Died at Mamre\nRebekah|Haran:Found at a well near Nahor's town;Beersheba:Lived with Isaac\nEsau|Beersheba:Sold his birthright;Edom (Bozrah):Settled in the hill country of Seir\nJacob|Beersheba:Grew up in his father's camp;Bethel:Dreamed of a stairway to heaven;Haran:Worked twenty years for Laban;Penuel:Wrestled with God by the Jabbok;Shechem:Bought land and built an altar;Bethlehem:Rachel died on the road here;Hebron:Returned to his father;Goshen:Moved to Egypt in the famine;Hebron:Buried at Machpelah\nRachel|Haran:Met Jacob at the well;Bethlehem:Died giving birth to Benjamin\nLeah|Haran:Married Jacob;Hebron:Buried at Machpelah\nJoseph|Hebron:Sent from the valley of Hebron;Dothan:Thrown into a pit and sold;Memphis:Rose to rule Egypt;Goshen:Settled his family here;Shechem:His bones were buried here\nMoses|Goshen:Born among the enslaved Hebrews;Midian:Fled here for forty years;Mount Sinai:Met God at the burning bush and received the Law;Kadesh-barnea:Sent out the twelve spies;Mount Nebo:Saw the promised land and died\nAaron|Goshen:Spoke for Moses before Pharaoh;Mount Sinai:Made the golden calf;Mount Hor:Died here\nMiriam|Goshen:Watched over baby Moses;Kadesh-barnea:Died and was buried here\nJethro|Midian:Priest of Midian;Mount Sinai:Visited Moses at the mountain of God\nZipporah|Midian:Met Moses at a well\nJoshua|Goshen:Born a slave in Egypt;Mount Sinai:Waited partway up the mountain for Moses;Kadesh-barnea:One of the twelve spies;Jericho:Its walls fell;Ai:Took it at the second attempt;Gibeon:The sun stood still;Shiloh:Set up the tabernacle and divided the land;Shechem:Renewed the covenant\nCaleb|Kadesh-barnea:Gave the faithful spy report;Hebron:Took it at 85\nRahab|Jericho:Hid the spies\nDeborah|Ramah:Judged under a palm tree between Ramah and Bethel;Mount Tabor:Sent Barak down from Tabor\nBarak|Mount Tabor:Gathered 10,000 men here\nGideon|Jezreel:Midian camped in the valley of Jezreel;Mount Gilboa:Chose his 300 at the spring of Harod nearby\nSamson|Zorah:Born here;Timnah:Married a Philistine woman and killed a lion;Gaza:Carried off the city gates, and later died in Dagon's temple\nRuth|Moab:Born a Moabite;Bethlehem:Gleaned in Boaz's field\nNaomi|Bethlehem:Left in a famine;Moab:Lost her husband and sons;Bethlehem:Came home\nBoaz|Bethlehem:Landowner of Bethlehem\nEli|Shiloh:Priest at the sanctuary\nHannah|Ramah:Her home;Shiloh:Prayed for a son\nSamuel|Ramah:Born and buried here;Shiloh:Grew up at the sanctuary;Mizpah:Gathered Israel to repent;Gilgal:Made Saul king\nSaul|Gibeah:His home and capital;Jabesh-gilead:Rescued the town from Ammon;Gilgal:Confirmed as king;Endor:Visited the medium;Mount Gilboa:Died in battle\nJonathan|Gibeah:Saul's capital;Mount Gilboa:Died with his father\nDavid|Bethlehem:Born and anointed here;Valley of Elah:Killed Goliath;Gath:Pretended to be mad;En-gedi:Spared Saul in a cave;Ziklag:Lived among the Philistines;Hebron:King of Judah for 7\u00bd years;Jerusalem:Captured it and made it his capital\nBathsheba|Jerusalem:Seen from David's roof\nAbsalom|Hebron:Declared himself king;Jerusalem:Took the city;Mahanaim:Died in battle nearby\nSolomon|Gibeon:Asked God for wisdom;Jerusalem:Built the temple;Ezion-geber:Built a fleet\nJeroboam|Shechem:Made king of the north;Memphis:Took refuge in Egypt;Bethel:Set up a golden calf;Dan:Set up a golden calf;Tirzah:Later royal city\nRehoboam|Shechem:Lost the northern tribes here;Jerusalem:Reigned here\nOmri|Tirzah:Began his reign here;Samaria:Bought the hill and built his capital\nAhab|Samaria:His capital;Jezreel:His second palace, beside Naboth's vineyard;Mount Carmel:Elijah's contest with Baal's prophets;Ramoth-gilead:Killed in battle\nJezebel|Sidon:Daughter of the king of Sidon;Samaria:Queen in Samaria;Jezreel:Thrown from a window here\nJehu|Ramoth-gilead:Anointed king here;Jezreel:Killed Joram and Jezebel;Samaria:Destroyed the Baal temple\nElijah|Tishbe:His home town;Sidon:Stayed with a widow at Zarephath nearby;Mount Carmel:Called down fire;Mount Sinai:Heard the gentle whisper at Horeb;Jericho:Taken up in a whirlwind across the Jordan\nElisha|Abel-meholah:Called from his plough;Jericho:Healed the spring;Shunem:Raised the Shunammite's son;Dothan:Surrounded by Aram's army and horses of fire;Samaria:Lived through the siege\nJonah|Gath-hepher:His home town;Joppa:Took ship for Tarshish;Nineveh:Preached repentance\namos-p|Tekoa:Herdsman of Tekoa;Bethel:Preached at the royal shrine\nmicah-p|Moresheth:His home town;Jerusalem:Foretold its ruin\nIsaiah|Jerusalem:Prophesied in the capital\nHezekiah|Jerusalem:Defended it against Assyria;Lachish:Sennacherib besieged it\nJosiah|Jerusalem:Found the Book of the Law;Bethel:Tore down Jeroboam's altar;Megiddo:Killed by Pharaoh Neco\nJehoahaz|Jerusalem:Reigned three months;Riblah:Imprisoned by Neco;Memphis:Died in Egypt\nJehoiachin|Jerusalem:Surrendered to Babylon;Babylon:Lived in exile, later released\nZedekiah|Jerusalem:Last king in Jerusalem;Jericho:Captured fleeing on the plains;Riblah:Blinded;Babylon:Died in prison\nJeremiah|Anathoth:Born to a priestly family;Jerusalem:Prophesied for forty years;Mizpah:Stayed with Gedaliah;Tahpanhes:Taken to Egypt\ngedaliah-g|Mizpah:Governed and was murdered here\nEzekiel|Jerusalem:Born into a priestly family;Babylon:Saw visions by the Kebar canal\ndaniel-p|Jerusalem:Taken as a youth;Babylon:Served Babylon's kings;Susa:Saw a vision at the citadel\nEsther|Susa:Queen in the citadel of Susa\nMordecai|Susa:Sat at the king's gate\nNehemiah|Susa:Cupbearer to the king;Jerusalem:Rebuilt the walls\nEzra|Babylon:Set out from Babylon;Jerusalem:Read the Law to the people\nZerubbabel|Babylon:Born in exile;Jerusalem:Rebuilt the temple\nNebuchadnezzar|Babylon:His capital;Jerusalem:Destroyed it in 586 BC\nCyrus|Babylon:Took the city in 539 BC\nJesus|Bethlehem:Born here;Memphis:Taken to Egypt as a baby;Nazareth:Grew up here\nMary|Nazareth:Visited by Gabriel;Bethlehem:Gave birth to Jesus";
+const VIEWS_EXTRA={};
+const RAW=`
+== ROOT
+Adam | r:Gen 2–5 | w:Eve | First man, formed from the dust; lived 930 years
+  Cain | r:Gen 4:1-17 | m:Eve | Farmer who killed his brother Abel
+    Enoch {enoch-c} | r:Gen 4:17 | m:Cain's wife | Cain named a city after him
+      Irad | r:Gen 4:18
+        Mehujael | r:Gen 4:18
+          Methushael | r:Gen 4:18
+            Lamech {lamech-c} | r:Gen 4:18-24 | w:Adah {adah-l}, Zillah | Boasted of avenging himself seventy-sevenfold
+              Jabal | r:Gen 4:20 | m:Adah {adah-l} | Father of tent-dwelling herders
+              Jubal | r:Gen 4:21 | m:Adah {adah-l} | Father of lyre and pipe players
+              Tubal-cain | r:Gen 4:22 | m:Zillah | Forger of bronze and iron tools
+              Naamah {naamah-c} | r:Gen 4:22 | m:Zillah | f
+  Abel | r:Gen 4:2-8 | m:Eve | Shepherd whose offering God accepted
+  Seth | r:Gen 4:25; 5:3-8 | m:Eve | Given in place of Abel; lived 912 years
+    Enosh | r:Gen 5:6-11 | In his day people began to call on the Lord; lived 905 years
+      Kenan | r:Gen 5:9-14 | Lived 910 years
+        Mahalalel | r:Gen 5:12-17 | Lived 895 years
+          Jared | r:Gen 5:15-20 | Lived 962 years
+            Enoch | r:Gen 5:18-24 | Walked with God and was taken at 365 years
+              Methuselah | r:Gen 5:21-27 | Lived 969 years, the longest recorded life
+                Lamech | r:Gen 5:25-31 | Lived 777 years
+                  Noah | r:Gen 5:28–9:29 | Built the ark and survived the flood; lived 950 years
+
+== Noah
+Shem | r:Gen 10:21-31; 11:10-11 | Blessed by Noah
+  Elam {elam-s} | r:Gen 10:22 | g | Ancestor of the Elamites
+  Asshur | r:Gen 10:22 | g | Ancestor of Assyria
+  Arphaxad | r:Gen 11:10-13 | Born two years after the flood
+    Shelah | r:Gen 11:12-15 | Luke 3:36 places a Cainan between Arphaxad and Shelah, following the Greek Old Testament
+      Eber | r:Gen 11:14-17 | The name "Hebrew" is linked to him
+        Peleg | r:Gen 10:25; 11:16-19 | In his days the earth was divided
+          Reu | r:Gen 11:18-21
+            Serug | r:Gen 11:20-23
+              Nahor {nahor-1} | r:Gen 11:22-25
+                Terah | r:Gen 11:24-32 | Left Ur of the Chaldeans for Haran
+        Joktan | r:Gen 10:25-30 | Father of thirteen Arabian peoples
+          Almodad, Sheleph, Hazarmaveth, Jerah, Hadoram, Uzal, Diklah, Obal, Abimael, Sheba {sheba-j}, Ophir, Havilah {havilah-j}, Jobab | r:Gen 10:26-29 | g
+  Lud | r:Gen 10:22 | g
+  Aram {aram-s} | r:Gen 10:22-23 | g | Ancestor of the Arameans
+    Uz {uz-a}, Hul, Gether, Mash | r:Gen 10:23 | g
+Ham | r:Gen 9:18-27; 10:6-20 | Father of the southern peoples
+  Cush | r:Gen 10:6-8 | g | Ethiopia and Arabia
+    Seba, Havilah, Sabtah, Sabteca | r:Gen 10:7 | g
+    Raamah | r:Gen 10:7 | g
+      Sheba {sheba-c}, Dedan {dedan-c} | r:Gen 10:7 | g
+    Nimrod | r:Gen 10:8-12 | k | Mighty hunter; founded Babel, Erech and Nineveh
+  Mizraim | r:Gen 10:6,13-14 | g | Egypt
+    Ludim, Anamim, Lehabim, Naphtuhim, Pathrusim, Caphtorim | r:Gen 10:13-14 | g
+    Casluhim | r:Gen 10:14 | g | The Philistines came from them
+  Put | r:Gen 10:6 | g | Libya
+  Canaan | r:Gen 9:25-27; 10:15-19 | Cursed by Noah; father of the Canaanite peoples
+    Sidon | r:Gen 10:15 | g | Firstborn; the Phoenician city
+    Heth | r:Gen 10:15 | g | The Hittites
+    Jebusites, Amorites, Girgashites, Hivites, Arkites, Sinites, Arvadites, Zemarites, Hamathites | r:Gen 10:16-18 | g
+Japheth | r:Gen 10:2-5 | Father of the coastland peoples
+  Gomer | r:Gen 10:2-3 | g
+    Ashkenaz, Riphath, Togarmah | r:Gen 10:3 | g
+  Magog, Madai, Tubal, Meshech, Tiras | r:Gen 10:2 | g
+  Javan | r:Gen 10:2,4 | g | The Greeks (Ionians)
+    Elishah, Tarshish, Kittim, Dodanim | r:Gen 10:4 | g
+
+== Terah
+Abraham | r:Gen 11:26–25:10 | w:Sarah, Hagar, Keturah | Called Abram until Gen 17; father of many nations; died at 175
+Nahor | r:Gen 11:26-29; 22:20-24 | w:Milcah, Reumah
+Haran {haran-t} | r:Gen 11:26-28 | Died in Ur before his father
+Sarah | r:Gen 11:29–23:2; 20:12 | w:Abraham | f | Called Sarai until Gen 17; Abraham's half-sister by the same father; bore Isaac at 90
+
+== haran-t
+Lot | r:Gen 11:27–19:38 | Settled near Sodom; rescued before its destruction
+  Moab | r:Gen 19:37 | m:Lot's elder daughter | Father of the Moabites
+  Ben-ammi | r:Gen 19:38 | m:Lot's younger daughter | Father of the Ammonites
+Milcah | r:Gen 11:29 | w:Nahor | f
+Iscah | r:Gen 11:29 | f
+
+== Nahor
+Uz, Buz, Chesed, Hazo, Pildash, Jidlaph | r:Gen 22:21-22 | m:Milcah
+Kemuel | r:Gen 22:21 | m:Milcah
+  Aram {aram-k} | r:Gen 22:21
+Bethuel | r:Gen 22:22-23; 24:15 | m:Milcah
+  Rebekah | r:Gen 24–27 | w:Isaac | f | Mother of Esau and Jacob
+  Laban | r:Gen 24:29–31:55 | Jacob's uncle and father-in-law
+    Leah | r:Gen 29–49 | w:Jacob | f | Mother of six tribes
+    Rachel | r:Gen 29–35 | w:Jacob | f | Jacob's beloved; died giving birth to Benjamin
+Tebah, Gaham, Tahash | r:Gen 22:24 | m:Reumah
+Maacah {maacah-n} | r:Gen 22:24 | m:Reumah
+
+== Abraham
+Ishmael | r:Gen 16; 21; 25:12-18 | m:Hagar | Firstborn of Abraham; father of twelve princes; died at 137
+  Nebaioth, Kedar, Adbeel, Mibsam, Mishma, Dumah, Massa, Hadad {hadad-i}, Tema, Jetur, Naphish, Kedemah | r:Gen 25:13-15 | Tribal princes of Arabia
+  Basemath {basemath-i} | r:Gen 36:3; 28:9 | w:Esau | f | Also called Mahalath
+Isaac | r:Gen 21–35 | m:Sarah | w:Rebekah | Son of the promise; bound on Mount Moriah; died at 180
+Zimran, Medan, Ishbak, Shuah | r:Gen 25:2 | m:Keturah
+Jokshan | r:Gen 25:2-3 | m:Keturah
+  Sheba, Dedan | r:Gen 25:3
+Midian | r:Gen 25:2-4 | m:Keturah | Father of the Midianites
+  Ephah, Epher, Hanoch {hanoch-m}, Abida, Eldaah | r:Gen 25:4
+  Jethro | r:Ex 2:16-21; 3:1; 18 | Priest of Midian, also called Reuel; how he descends from Midian is not recorded
+    Zipporah | r:Ex 2:21; 4:25 | w:Moses | f
+    Hobab | r:Num 10:29; Judg 4:11 | Moses' brother-in-law and guide
+
+== Isaac
+Esau | r:Gen 25–36 | m:Rebekah | w:Judith, Adah {adah-e}, Oholibamah {oholibamah}, Basemath {basemath-i} | Also called Edom; sold his birthright for stew
+  Eliphaz | r:Gen 36:4,10-12 | m:Adah {adah-e}
+    Teman, Omar, Zepho, Gatam, Kenaz {kenaz-e} | r:Gen 36:11 | Edomite chiefs
+    Amalek | r:Gen 36:12 | m:Timna | Father of the Amalekites
+  Reuel {reuel-e} | r:Gen 36:4,13 | m:Basemath {basemath-i}
+    Nahath, Zerah {zerah-e}, Shammah {shammah-e}, Mizzah | r:Gen 36:13
+  Jeush, Jalam, Korah {korah-e} | r:Gen 36:5,14 | m:Oholibamah {oholibamah}
+Jacob | r:Gen 25–50 | m:Rebekah | w:Leah, Rachel, Bilhah, Zilpah | Renamed Israel; father of the twelve tribes; died in Egypt at 147
+
+== Jacob
+Reuben | r:Gen 29:32; 35:22; 46:9 | m:Leah | Firstborn; lost the birthright
+  Hanoch {hanoch-r}, Hezron {hezron-r}, Carmi {carmi-r} | r:Gen 46:9
+  Pallu | r:Gen 46:9; Num 26:5-9
+    Eliab {eliab-r} | r:Num 26:8
+      Nemuel {nemuel-r} | r:Num 26:9
+      Dathan, Abiram | r:Num 16; 26:9 | Joined Korah's revolt; swallowed by the earth
+Simeon | r:Gen 29:33; 34; 46:10 | m:Leah
+  Jemuel, Jamin, Ohad, Jachin, Zohar | r:Gen 46:10
+  Shaul {shaul-s} | r:Gen 46:10 | Son of a Canaanite woman
+Levi | r:Gen 29:34; Ex 6:16-25 | m:Leah | Father of the priests and Levites; lived 137 years
+Judah | r:Gen 29:35; 38; 49:8-12 | m:Leah | w:Bath-shua, Tamar | The royal tribe
+Dan | r:Gen 30:6; 46:23 | m:Bilhah
+  Hushim | r:Gen 46:23 | Called Shuham in Num 26:42
+  Manoah | r:Judg 13 | Of the clan of the Danites; link to Dan's sons not recorded
+    Samson | r:Judg 13–16 | Judge of great strength; took a Nazirite vow from birth
+Naphtali | r:Gen 30:8; 46:24 | m:Bilhah
+  Jahzeel, Guni, Jezer, Shillem | r:Gen 46:24
+  Abinoam | r:Judg 4:6 | Of Kedesh in Naphtali; link not recorded
+    Barak | r:Judg 4–5 | Led Israel's army with Deborah
+Gad | r:Gen 30:11; 46:16 | m:Zilpah
+  Ziphion, Haggi, Shuni, Ezbon, Eri, Arodi, Areli | r:Gen 46:16
+Asher | r:Gen 30:13; 46:17 | m:Zilpah
+  Imnah, Ishvah, Ishvi | r:Gen 46:17
+  Beriah {beriah-a} | r:Gen 46:17
+    Heber {heber-a}, Malchiel | r:Gen 46:17
+  Serah | r:Gen 46:17; Num 26:46 | f
+Issachar | r:Gen 30:18; 46:13 | m:Leah
+  Tola {tola-i}, Puah {puah-i}, Jashub, Shimron | r:Gen 46:13
+  Dodo | r:Judg 10:1 | Of Issachar; link not recorded
+    Puah {puah-j} | r:Judg 10:1
+      Tola | r:Judg 10:1-2 | Judged Israel 23 years
+  Ahijah {ahijah-i} | r:1 Kgs 15:27 | Of the house of Issachar; link not recorded
+    Baasha | r:1 Kgs 15:27–16:7 | k | King of Israel 24 years; wiped out Jeroboam's house
+      Elah {elah-i} | r:1 Kgs 16:8-14 | k | King of Israel 2 years; murdered by Zimri
+Zebulun | r:Gen 30:20; 46:14 | m:Leah
+  Sered, Elon {elon-z}, Jahleel | r:Gen 46:14
+Dinah | r:Gen 30:21; 34 | m:Leah | f | Only daughter of Jacob named in the text
+Joseph | r:Gen 30:24; 37–50 | m:Rachel | w:Asenath | Sold into Egypt; rose to govern it; died at 110
+Benjamin | r:Gen 35:16-18; 46:21 | m:Rachel | Youngest son; born on the road to Bethlehem
+
+== Levi
+Gershon | r:Ex 6:17; Num 3:21-26 | Clan that carried the tabernacle's curtains
+  Libni, Shimei {shimei-g} | r:Ex 6:17
+Kohath | r:Ex 6:18; Num 4:1-15 | Clan that carried the holy objects; lived 133 years
+  Amram | r:Ex 6:18-20 | w:Jochebed | Lived 137 years
+  Izhar | r:Ex 6:18,21
+    Korah | r:Num 16 | Led a revolt against Moses and Aaron; his sons survived (Num 26:11)
+      Assir, Abiasaph | r:Ex 6:24
+      Elkanah {elkanah-k} | r:Ex 6:24
+      Zuph | r:1 Sam 1:1; 1 Chr 6:22-35 | 1 Chr 6 lists several generations between Korah and Zuph
+        Tohu | r:1 Sam 1:1
+          Elihu {elihu-s} | r:1 Sam 1:1
+            Jeroham {jeroham-s} | r:1 Sam 1:1
+              Elkanah | r:1 Sam 1–2 | w:Hannah, Peninnah | Ephraimite by residence, Levite by descent
+    Nepheg {nepheg-l}, Zichri | r:Ex 6:21
+  Hebron {hebron-k} | r:Ex 6:18
+  Uzziel | r:Ex 6:18,22
+    Mishael {mishael-l}, Elzaphan, Sithri | r:Ex 6:22 | Mishael and Elzaphan carried out Nadab and Abihu
+Merari | r:Ex 6:19; Num 4:29-33 | Clan that carried the tabernacle's frames
+  Mahli, Mushi | r:Ex 6:19
+Jochebed | r:Ex 6:20; Num 26:59 | w:Amram | f | Daughter of Levi; mother of Miriam, Aaron and Moses
+
+== Elkanah
+Samuel | r:1 Sam 1–25 | m:Hannah | Prophet and last judge; anointed Saul and David
+  Joel {joel-s} | r:1 Sam 8:2
+    Heman | r:1 Chr 6:33 | Temple singer under David
+  Abijah {abijah-s} | r:1 Sam 8:2
+
+== Amram
+Miriam | r:Ex 15:20-21; Num 12; 20:1 | m:Jochebed | f | Prophetess; led the song at the sea
+Aaron | r:Ex 4–Num 20 | m:Jochebed | w:Elisheba | hp | First high priest; died on Mount Hor at 123
+Moses | r:Exodus–Deuteronomy | m:Jochebed | w:Zipporah | Led Israel out of Egypt and received the Law; died at 120
+
+== Moses
+Gershom {gershom-m} | r:Ex 2:22; 18:3 | m:Zipporah
+  Jonathan {jonathan-dan} | r:Judg 18:30 | Priest of the tribe of Dan's shrine
+Eliezer {eliezer-m} | r:Ex 18:4; 1 Chr 23:15-17 | m:Zipporah
+  Rehabiah | r:1 Chr 23:17
+
+== Aaron
+Nadab, Abihu | r:Lev 10:1-2 | m:Elisheba | Died offering unauthorised fire
+Eleazar | r:Num 20:25-28; Josh 24:33 | m:Elisheba | hp | High priest after Aaron
+Ithamar | r:Ex 6:23; 1 Chr 24:3-6 | m:Elisheba | Oversaw the Levites' work
+
+== Eleazar
+Phinehas | r:Num 25:7-13 | hp | His zeal stopped a plague; given a lasting priesthood
+  Abishua | r:1 Chr 6:4 | hp
+    Bukki | r:1 Chr 6:5 | hp
+      Uzzi | r:1 Chr 6:5 | hp
+        Zerahiah | r:1 Chr 6:6
+          Meraioth | r:1 Chr 6:6
+            Amariah {amariah-1} | r:1 Chr 6:7
+              Ahitub {ahitub-1} | r:1 Chr 6:8
+                Zadok | r:2 Sam 8:17; 1 Kgs 1:32-45 | hp | Anointed Solomon; first high priest of the temple era
+
+== Zadok
+Ahimaaz | r:2 Sam 15:27; 17:17-21; 1 Chr 6:8 | Carried news to David during Absalom's revolt
+  Azariah {azariah-1} | r:1 Kgs 4:2; 1 Chr 6:9 | hp
+    Johanan {johanan-p} | r:1 Chr 6:9
+      Azariah {azariah-2} | r:1 Chr 6:10 | hp | Served in the temple Solomon built
+        Amariah {amariah-2} | r:1 Chr 6:11; 2 Chr 19:11 | hp | Chief priest under Jehoshaphat
+          Ahitub {ahitub-2} | r:1 Chr 6:11
+            Zadok {zadok-2} | r:1 Chr 6:12
+              Shallum {shallum-p} | r:1 Chr 6:12
+                Hilkiah {hilkiah-p} | r:2 Kgs 22:8; 1 Chr 6:13 | hp | Found the Book of the Law in Josiah's reign
+                  Azariah {azariah-3} | r:1 Chr 6:13
+                    Seraiah {seraiah-p} | r:2 Kgs 25:18-21; 1 Chr 6:14 | hp | Chief priest executed at Riblah by Babylon
+
+== seraiah-p
+Jehozadak | r:1 Chr 6:14-15 | Taken into exile by Nebuchadnezzar
+  Jeshua {jeshua-hp} | r:Ezra 3:2; Hag 1:1; Zech 3 | hp | High priest of the return; also called Joshua
+    Joiakim | r:Neh 12:10,26 | hp
+      Eliashib {eliashib-hp} | r:Neh 3:1; 12:10; 13:4 | hp | Rebuilt the Sheep Gate
+        Joiada | r:Neh 12:10; 13:28 | hp
+          Jonathan {jonathan-hp} | r:Neh 12:11 | hp | Also Johanan (Neh 12:22)
+            Jaddua | r:Neh 12:11,22 | hp | Last high priest named in the Old Testament
+Ezra | r:Ezra 7:1-10 | Priest and scribe who taught the Law in Jerusalem; "son of Seraiah" likely means descendant
+
+== Ithamar
+Eli | r:1 Sam 1–4 | hp | Priest at Shiloh; descent from Ithamar is inferred from 1 Chr 24:3, with generations between not recorded
+  Hophni | r:1 Sam 2:12-34; 4:11 | Corrupt priest killed in battle
+  Phinehas {phinehas-e} | r:1 Sam 4:11-22 | Killed when the ark was captured
+    Ichabod | r:1 Sam 4:21 | His name means "the glory has departed"
+    Ahitub {ahitub-e} | r:1 Sam 14:3; 22:9
+      Ahijah {ahijah-p} | r:1 Sam 14:3,18 | Priest with Saul
+      Ahimelech | r:1 Sam 21–22 | Priest at Nob, killed on Saul's orders for helping David
+        Abiathar | r:1 Sam 22:20; 1 Kgs 2:26-27 | hp | David's priest; banished by Solomon
+
+== Judah
+Er, Onan | r:Gen 38:3-10 | m:Bath-shua | Both died for their wickedness
+Shelah {shelah-j} | r:Gen 38:5; 1 Chr 4:21 | m:Bath-shua
+  Er {er-s}, Laadah | r:1 Chr 4:21
+Perez | r:Gen 38:29; Ruth 4:18 | m:Tamar | Twin of Zerah
+  Hezron | r:Ruth 4:18-19; 1 Chr 2:5,9,21-24 | w:Abijah {abijah-hz}, Daughter of Machir {machir-d}
+    Ram | r:Ruth 4:19; 1 Chr 2:9-10
+      Amminadab | r:Ruth 4:19; Ex 6:23
+        Nahshon | r:Num 1:7; 7:12; Ruth 4:20 | Leader of Judah in the wilderness
+          Salmon | r:Ruth 4:20-21; 1 Chr 2:11
+            Boaz | r:Ruth 2–4 | w:Ruth | Kinsman-redeemer of Bethlehem
+              Obed | r:Ruth 4:17,21 | m:Ruth
+                Jesse | r:1 Sam 16; 1 Chr 2:12-17 | Of Bethlehem
+        Elisheba | r:Ex 6:23 | w:Aaron | f | Wife of Aaron, sister of Nahshon
+    Caleb {caleb-h} | r:1 Chr 2:9,18-20,42-50 | w:Azubah, Jerioth, Ephrath, Ephah {ephah-c}, Maacah {maacah-c} | Also called Chelubai
+      Hur | r:1 Chr 2:19-20; Ex 17:10-12 | m:Ephrath | Likely the Hur who held up Moses' hands
+        Uri | r:1 Chr 2:20
+          Bezalel | r:Ex 31:2-5; 35:30 | Master craftsman of the tabernacle
+    Jerahmeel | r:1 Chr 2:9,25-41 | w:Atarah | Father of a large clan of Judah
+  Hamul | r:Gen 46:12
+Zerah | r:Gen 38:30; 1 Chr 2:6 | m:Tamar
+  Zimri {zimri-z} | r:1 Chr 2:6
+    Carmi | r:1 Chr 2:7; Josh 7:1
+      Achan | r:Josh 7 | Took devoted plunder at Jericho; also Achar
+  Ethan, Heman {heman-z}, Calcol, Dara | r:1 Chr 2:6; 1 Kgs 4:31 | Renowned for wisdom
+Jephunneh | r:Num 13:6; 32:12 | A Kenizzite counted in Judah; link not recorded
+  Caleb | r:Num 13–14; Josh 14–15 | Faithful spy; took Hebron at 85
+    Iru, Elah {elah-c}, Naam | r:1 Chr 4:15
+    Achsah | r:Josh 15:16-19; Judg 1:12-15 | w:Othniel | f | Asked her father for springs of water
+Kenaz {kenaz-j} | r:Judg 1:13; 1 Chr 4:13 | Younger brother of Caleb, or of his clan
+  Othniel | r:Judg 3:7-11 | w:Achsah | First judge of Israel
+    Hathath | r:1 Chr 4:13
+  Seraiah {seraiah-k} | r:1 Chr 4:13
+Elimelech | r:Ruth 1:1-3 | w:Naomi | Of Bethlehem in Judah; link not recorded
+  Mahlon | r:Ruth 1:2-5; 4:10 | w:Ruth | Died in Moab
+  Chilion | r:Ruth 1:2-5 | w:Orpah | Died in Moab
+
+== Jesse
+Eliab, Abinadab {abinadab-j}, Shimea, Nethanel, Raddai, Ozem | r:1 Sam 16:6-9; 1 Chr 2:13-15 | David's older brothers
+David | r:1 Sam 16–1 Kgs 2 | w:Michal, Ahinoam, Abigail, Maacah {maacah-t}, Haggith, Abital, Eglah, Bathsheba | k | Shepherd, psalmist and king of Israel 40 years; promised an everlasting throne
+Zeruiah | r:1 Chr 2:16 | f | David's sister
+  Abishai | r:1 Sam 26:6; 2 Sam 23:18 | David's warrior
+  Joab | r:2 Sam 2–20; 1 Kgs 2 | David's army commander
+  Asahel | r:2 Sam 2:18-23 | Swift runner killed by Abner
+Abigail {abigail-j} | r:1 Chr 2:16-17 | f | David's sister
+  Amasa | r:2 Sam 17:25; 20:4-10 | Absalom's commander; killed by Joab
+
+== Shimea
+Jonadab | r:2 Sam 13:3-5 | Advised Amnon's scheme
+Jonathan {jonathan-sh} | r:2 Sam 21:21 | Killed a giant of Gath
+
+== David
+Amnon | r:2 Sam 3:2; 13 | m:Ahinoam | Firstborn; killed by Absalom
+Chileab | r:2 Sam 3:3 | m:Abigail | Called Daniel in 1 Chr 3:1
+Absalom | r:2 Sam 3:3; 13–18 | m:Maacah {maacah-t} | Rebelled against his father; killed by Joab
+  Tamar {tamar-a} | r:2 Sam 14:27 | f
+Tamar {tamar-d} | r:2 Sam 13 | m:Maacah {maacah-t} | f
+Adonijah | r:2 Sam 3:4; 1 Kgs 1–2 | m:Haggith | Tried to seize the throne
+Shephatiah {shephatiah-d} | r:2 Sam 3:4 | m:Abital
+Ithream | r:2 Sam 3:5 | m:Eglah
+Shimea {shimea-d}, Shobab, Nathan {nathan-d} | r:1 Chr 3:5 | m:Bathsheba
+Solomon | r:2 Sam 12:24; 1 Kgs 1–11 | m:Bathsheba | w:Naamah, Pharaoh's daughter | k | Built the temple; king 40 years; also called Jedidiah
+Ibhar, Elishua, Elpelet, Nogah, Nepheg, Japhia, Elishama {elishama-d}, Eliada, Eliphelet | r:1 Chr 3:6-8 | Born in Jerusalem
+
+== Solomon
+Rehoboam | r:1 Kgs 12–14 | m:Naamah | k | King of Judah 17 years; the kingdom split under him
+  Abijah {abijah-k} | r:1 Kgs 15:1-8; 2 Chr 13 | m:Maacah {maacah-a} | k | King of Judah 3 years; also Abijam
+    Asa | r:1 Kgs 15:9-24 | w:Azubah {azubah-q} | k | King of Judah 41 years; removed idols, even deposing Maacah as queen mother
+      Jehoshaphat | r:1 Kgs 22; 2 Chr 17–20 | m:Azubah {azubah-q} | k | King of Judah 25 years; sent teachers of the Law
+        Jehoram {jehoram-j} | r:2 Kgs 8:16-24 | w:Athaliah | k | King of Judah 8 years
+        Azariah {azariah-jh}, Jehiel, Zechariah {zechariah-jh}, Azariahu, Michael, Shephatiah {shephatiah-jh} | r:2 Chr 21:2-4 | Killed by their brother Jehoram
+
+== jehoram-j
+Ahaziah {ahaziah-j} | r:2 Kgs 8:25–9:29 | m:Athaliah | k | King of Judah 1 year; killed by Jehu
+  Joash {joash-j} | r:2 Kgs 11–12 | m:Zibiah | k | Hidden from Athaliah as a baby; King of Judah 40 years
+    Amaziah | r:2 Kgs 14 | m:Jehoaddin | k | King of Judah 29 years
+      Uzziah | r:2 Kgs 15:1-7; 2 Chr 26 | m:Jecoliah | k | King of Judah 52 years; struck with leprosy; also Azariah
+        Jotham | r:2 Kgs 15:32-38 | m:Jerusha | k | King of Judah 16 years
+          Ahaz | r:2 Kgs 16; Isa 7 | k | King of Judah 16 years; turned to Assyria
+            Hezekiah | r:2 Kgs 18–20; Isa 36–39 | m:Abi | k | King of Judah 29 years; trusted God against Sennacherib
+              Manasseh | r:2 Kgs 21; 2 Chr 33 | m:Hephzibah | k | King of Judah 55 years; repented in captivity
+                Amon | r:2 Kgs 21:19-26 | m:Meshullemeth | k | King of Judah 2 years
+                  Josiah | r:2 Kgs 22–23 | m:Jedidah | k | Crowned at eight; renewed the covenant; killed at Megiddo
+Jehosheba | r:2 Kgs 11:2; 2 Chr 22:11 | w:Jehoiada | f | Rescued the infant Joash
+
+== Josiah
+Johanan {johanan-j} | r:1 Chr 3:15 | Firstborn
+Jehoahaz | r:2 Kgs 23:31-34 | m:Hamutal | k | Reigned 3 months; taken to Egypt; also Shallum
+Jehoiakim | r:2 Kgs 23:34–24:6; Jer 36 | m:Zebidah | k | Born Eliakim; burned Jeremiah's scroll
+  Jehoiachin | r:2 Kgs 24:8-17; 25:27-30 | m:Nehushta | k | Reigned 3 months; exiled to Babylon; also Jeconiah
+    Shealtiel | r:1 Chr 3:17; Ezra 3:2
+    Malchiram, Shenazzar, Jekamiah, Hoshama, Nedabiah | r:1 Chr 3:18
+    Pedaiah | r:1 Chr 3:18-19
+      Zerubbabel | r:Ezra 3–5; Hag 1–2 | k | Governor of Judah; rebuilt the temple. Ezra and Haggai call him son of Shealtiel
+      Shimei {shimei-pd} | r:1 Chr 3:19
+Zedekiah | r:2 Kgs 24:17–25:7; Jer 52 | m:Hamutal | k | Born Mattaniah; last king of Judah; blinded and exiled
+
+== Zerubbabel
+Meshullam {meshullam-z}, Hashubah, Ohel, Berechiah {berechiah-z}, Hasadiah, Jushab-hesed | r:1 Chr 3:19-20
+Shelomith | r:1 Chr 3:19 | f
+Hananiah {hananiah-z} | r:1 Chr 3:19-21
+  Pelatiah, Jeshaiah | r:1 Chr 3:21
+  Shecaniah | r:1 Chr 3:21-22 | Where he joins the line is unclear in the Hebrew
+    Shemaiah {shemaiah-z} | r:1 Chr 3:22
+      Hattush, Igal, Bariah, Shaphat {shaphat-z} | r:1 Chr 3:22
+      Neariah | r:1 Chr 3:22-23
+        Hizkiah, Azrikam | r:1 Chr 3:23
+        Elioenai | r:1 Chr 3:23-24
+          Hodaviah, Eliashib, Pelaiah, Akkub, Johanan, Delaiah, Anani | r:1 Chr 3:24 | The last generation of David's line recorded
+
+== Joseph
+Manasseh {manasseh-j} | r:Gen 41:51; 48 | m:Asenath | Firstborn; father of a tribe
+  Machir | r:Num 26:29; Josh 17:1; 1 Chr 7:14-17 | m:An Aramean concubine | w:Maacah {maacah-m} | Warrior who took Gilead
+    Gilead | r:Num 26:29-30
+      Helek, Asriel, Shechem {shechem-m}, Shemida | r:Num 26:30-32
+      Iezer | r:Num 26:30 | Also Abiezer; Gideon's clan
+        Joash {joash-g} | r:Judg 6:11,29-31 | Generations between Abiezer and Joash are not recorded
+          Gideon | r:Judg 6–8 | Judge who routed Midian with 300 men; also Jerubbaal
+            Jether {jether-g} | r:Judg 8:20
+            Abimelech {abimelech-g} | r:Judg 9 | k | Made himself king at Shechem; killed his brothers
+            Jotham {jotham-g} | r:Judg 9:5-21 | Youngest son; told the parable of the trees
+      Hepher | r:Num 26:32
+        Zelophehad | r:Num 27:1-11; 36 | Died with no sons
+          Mahlah, Noah {noah-z}, Hoglah, Milcah {milcah-z}, Tirzah | r:Num 27:1-7 | f | Won daughters the right to inherit
+Ephraim | r:Gen 41:52; 48 | m:Asenath | Blessed above his older brother
+  Shuthelah | r:Num 26:35; 1 Chr 7:20
+  Beriah {beriah-e} | r:1 Chr 7:23 | Born after his brothers were killed by raiders
+    Rephah | r:1 Chr 7:25
+      Resheph | r:1 Chr 7:25
+        Telah | r:1 Chr 7:25
+          Tahan | r:1 Chr 7:25
+            Ladan | r:1 Chr 7:26
+              Ammihud | r:1 Chr 7:26
+                Elishama {elishama-e} | r:Num 1:10; 1 Chr 7:26 | Leader of Ephraim in the wilderness
+                  Nun | r:1 Chr 7:27
+                    Joshua | r:Exodus–Joshua | Moses' successor; led the conquest of Canaan; died at 110
+  Sheerah | r:1 Chr 7:24 | f | Built Lower and Upper Beth-horon
+  Nebat | r:1 Kgs 11:26 | An Ephraimite; link not recorded
+    Jeroboam | r:1 Kgs 11:26–14:20 | m:Zeruah | k | First king of northern Israel 22 years; set up golden calves
+      Nadab {nadab-i} | r:1 Kgs 15:25-28 | k | King of Israel 2 years; killed by Baasha
+      Abijah {abijah-i} | r:1 Kgs 14:1-18 | Died as a child
+
+== Benjamin
+Bela, Becher, Ashbel, Naaman, Ehi, Rosh, Muppim, Huppim, Ard | r:Gen 46:21
+Gera | r:Gen 46:21
+  Ehud | r:Judg 3:12-30 | Left-handed judge who killed Eglon of Moab; "son of Gera" likely means of Gera's clan
+  Shimei {shimei-b} | r:2 Sam 16:5-13 | Cursed David; also "son of Gera"
+Jeiel | r:1 Chr 9:35-39 | Father of Gibeon; link to Benjamin's sons not recorded
+  Ner | r:1 Chr 9:36,39; 1 Sam 14:50
+    Kish | r:1 Sam 9:1-3
+      Saul | r:1 Sam 9–31 | w:Ahinoam {ahinoam-s}, Rizpah | k | First king of Israel; died on Mount Gilboa
+    Abner | r:1 Sam 14:50-51; 2 Sam 3 | Saul's army commander
+Kish {kish-m} | r:Esth 2:5 | Ancestor of Mordecai; link not recorded
+  Shimei {shimei-m} | r:Esth 2:5
+    Jair {jair-m} | r:Esth 2:5
+      Mordecai | r:Esther 2–10 | Exposed a plot against the king; second to Xerxes
+    Abihail | r:Esth 2:15
+      Esther | r:Esther 1–10 | w:Xerxes | f | k | Queen of Persia who saved her people; also Hadassah
+
+== Saul
+Jonathan | r:1 Sam 13–31 | m:Ahinoam {ahinoam-s} | David's covenant friend; killed at Gilboa
+  Mephibosheth | r:2 Sam 4:4; 9; 19:24-30 | Lame from childhood; ate at David's table; also Merib-baal
+    Mica | r:2 Sam 9:12; 1 Chr 8:34
+      Pithon, Melech, Tarea | r:1 Chr 8:35
+      Ahaz {ahaz-b} | r:1 Chr 8:35-36
+Ishvi, Malchishua, Abinadab {abinadab-s} | r:1 Sam 14:49; 31:2
+Ish-bosheth | r:2 Sam 2–4 | k | Ruled Israel 2 years; also Eshbaal
+Merab | r:1 Sam 18:17-19; 2 Sam 21:8 | w:Adriel | f
+Michal | r:1 Sam 18:20-27; 25:44; 2 Sam 6:16-23 | w:David, Paltiel | f | Given to Paltiel while David was a fugitive, then taken back
+Armoni, Mephibosheth {meph-r} | r:2 Sam 21:8 | m:Rizpah | Handed to the Gibeonites
+
+== Hezron
+Segub | r:1 Chr 2:21-22 | m:Daughter of Machir {machir-d}
+  Jair {jair-g} | r:1 Chr 2:22; Num 32:41 | Held twenty-three towns in Gilead
+Ashhur | r:1 Chr 2:24; 4:5-7 | m:Abijah {abijah-hz} | w:Helah, Naarah | Born after his father's death; father of Tekoa
+  Ahuzzam, Hepher {hepher-a}, Temeni, Haahashtari | r:1 Chr 4:6 | m:Naarah
+  Zereth, Izhar {izhar-a}, Ethnan | r:1 Chr 4:7 | m:Helah
+
+== caleb-h
+Jesher, Shobab {shobab-c}, Ardon | r:1 Chr 2:18 | m:Azubah
+Haran {haran-c}, Moza {moza-c}, Gazez | r:1 Chr 2:46 | m:Ephah {ephah-c}
+Sheber, Tirhanah, Shaaph, Sheva | r:1 Chr 2:48-49 | m:Maacah {maacah-c}
+
+== Jerahmeel
+Ram {ram-j} | r:1 Chr 2:25,27 | Firstborn
+  Maaz, Jamin {jamin-j}, Eker | r:1 Chr 2:27
+Bunah, Oren, Ozem {ozem-j}, Ahijah {ahijah-j} | r:1 Chr 2:25
+Onam | r:1 Chr 2:26,28 | m:Atarah
+  Shammai | r:1 Chr 2:28
+    Nadab {nadab-j} | r:1 Chr 2:28,30
+      Seled | r:1 Chr 2:30 | Died childless
+      Appaim | r:1 Chr 2:30-31
+        Ishi | r:1 Chr 2:31
+          Sheshan | r:1 Chr 2:31,34-35 | Had daughters but no sons; gave a daughter to his Egyptian servant Jarha
+            Ahlai | r:1 Chr 2:31 | f | Named as Sheshan's child; possibly the daughter who married Jarha
+            Daughter of Sheshan {sheshan-d} | r:1 Chr 2:34-35 | w:Jarha | f
+    Abishur | r:1 Chr 2:28-29 | w:Abihail {abihail-ab}
+      Ahban, Molid | r:1 Chr 2:29 | m:Abihail {abihail-ab}
+  Jada | r:1 Chr 2:28,32
+    Jether {jether-j} | r:1 Chr 2:32 | Died childless
+    Jonathan {jonathan-j} | r:1 Chr 2:32-33
+      Peleth, Zaza | r:1 Chr 2:33
+
+== sheshan-d
+Attai | r:1 Chr 2:35-36 | Son of Jarha the Egyptian
+  Nathan {nathan-j} | r:1 Chr 2:36
+    Zabad | r:1 Chr 2:36
+      Ephlal | r:1 Chr 2:37
+        Obed {obed-j} | r:1 Chr 2:37
+          Jehu {jehu-j} | r:1 Chr 2:38
+            Azariah {azariah-j} | r:1 Chr 2:38
+              Helez | r:1 Chr 2:39
+                Eleasah {eleasah-j} | r:1 Chr 2:39
+                  Sismai | r:1 Chr 2:40
+                    Shallum {shallum-j} | r:1 Chr 2:40
+                      Jekamiah {jekamiah-j} | r:1 Chr 2:41
+                        Elishama {elishama-j} | r:1 Chr 2:41 | Thirteen generations from Sheshan's daughter
+
+== Judah
+Ezrah | r:1 Chr 4:17 | Of Judah; link not recorded
+  Jether {jether-ez}, Epher {epher-ez}, Jalon | r:1 Chr 4:17
+  Mered | r:1 Chr 4:17-18 | w:Bithiah, Mered's Judahite wife | Married a daughter of Pharaoh
+    Miriam {miriam-m}, Shammai {shammai-m}, Ishbah | r:1 Chr 4:17 | m:Bithiah
+    Jered, Heber {heber-m}, Jekuthiel | r:1 Chr 4:18 | m:Mered's Judahite wife
+
+== shaul-s
+Shallum {shallum-s} | r:1 Chr 4:25
+  Mibsam {mibsam-s} | r:1 Chr 4:25
+    Mishma {mishma-s} | r:1 Chr 4:25
+      Hammuel | r:1 Chr 4:26
+        Zaccur | r:1 Chr 4:26
+          Shimei {shimei-s} | r:1 Chr 4:26-27 | Had sixteen sons and six daughters
+
+== Reuben
+Joel {joel-r} | r:1 Chr 5:4 | Of Reuben; link not recorded
+  Shemaiah {shemaiah-r} | r:1 Chr 5:4
+    Gog | r:1 Chr 5:4
+      Shimei {shimei-r} | r:1 Chr 5:4
+        Micah {micah-r} | r:1 Chr 5:5
+          Reaiah | r:1 Chr 5:5
+            Baal {baal-r} | r:1 Chr 5:5
+              Beerah | r:1 Chr 5:6 | Reubenite chief exiled by Tiglath-pileser of Assyria
+
+== Gershon
+Jahath | r:1 Chr 6:43
+  Shimei {shimei-jh} | r:1 Chr 6:42
+    Zimmah | r:1 Chr 6:42
+      Ethan {ethan-g} | r:1 Chr 6:42
+        Adaiah | r:1 Chr 6:41
+          Zerah {zerah-g} | r:1 Chr 6:41
+            Ethni | r:1 Chr 6:41
+              Malchijah | r:1 Chr 6:40
+                Baaseiah | r:1 Chr 6:40
+                  Michael {michael-g} | r:1 Chr 6:40
+                    Shimea {shimea-g} | r:1 Chr 6:39
+                      Berechiah {berechiah-g} | r:1 Chr 6:39
+                        Asaph | r:1 Chr 6:39; 16:5-7 | Chief singer under David; Psalms 50 and 73–83 bear his name
+
+== Mushi
+Mahli {mahli-2} | r:1 Chr 6:47
+  Shemer | r:1 Chr 6:46
+    Bani | r:1 Chr 6:46
+      Amzi | r:1 Chr 6:46
+        Hilkiah {hilkiah-m} | r:1 Chr 6:45
+          Amaziah {amaziah-m} | r:1 Chr 6:45
+            Hashabiah | r:1 Chr 6:45
+              Malluch | r:1 Chr 6:44
+                Abdi | r:1 Chr 6:44
+                  Kishi | r:1 Chr 6:44
+                    Ethan {ethan-m} | r:1 Chr 6:44; 15:17-19 | Temple singer; Psalm 89 is credited to Ethan
+
+== tola-i
+Uzzi {uzzi-i}, Rephaiah, Jeriel, Jahmai, Ibsam, Shemuel | r:1 Chr 7:2 | Mighty warriors of Issachar
+== uzzi-i
+Izrahiah | r:1 Chr 7:3
+  Michael {michael-i}, Obadiah {obadiah-i}, Joel {joel-i}, Isshiah | r:1 Chr 7:3 | Chiefs with many wives and sons
+
+== Benjamin
+Jediael | r:1 Chr 7:6,10-11
+  Bilhan | r:1 Chr 7:10
+    Jeush {jeush-b}, Benjamin {benjamin-b}, Ehud {ehud-b}, Chenaanah, Zethan, Tarshish {tarshish-b}, Ahishahar | r:1 Chr 7:10
+== Bela
+Ezbon {ezbon-b}, Uzzi {uzzi-b}, Uzziel {uzziel-b}, Jerimoth, Iri | r:1 Chr 7:7
+== Becher
+Zemirah, Joash {joash-b}, Eliezer {eliezer-b}, Elioenai {elioenai-b}, Omri {omri-b}, Jeremoth, Abijah {abijah-b}, Anathoth, Alemeth {alemeth-b} | r:1 Chr 7:8
+
+== ahaz-b
+Jehoaddah | r:1 Chr 8:36
+  Alemeth, Azmaveth | r:1 Chr 8:36
+  Zimri {zimri-b} | r:1 Chr 8:36
+    Moza | r:1 Chr 8:36-37
+      Binea | r:1 Chr 8:37
+        Raphah | r:1 Chr 8:37
+          Eleasah | r:1 Chr 8:37
+            Azel | r:1 Chr 8:37-38
+              Azrikam {azrikam-b}, Bocheru, Ishmael {ishmael-b}, Sheariah, Obadiah {obadiah-b}, Hanan | r:1 Chr 8:38 | Saul's line, about eleven generations on
+            Eshek | r:1 Chr 8:39
+              Ulam | r:1 Chr 8:39-40 | His sons were archers with 150 descendants
+              Jeush {jeush-e}, Eliphelet {eliphelet-e} | r:1 Chr 8:39
+
+== Machir
+Daughter of Machir {machir-d} | r:1 Chr 2:21 | w:Hezron | f | Married Hezron when he was sixty
+Peresh, Sheresh | r:1 Chr 7:16 | m:Maacah {maacah-m}
+Hammoleketh | r:1 Chr 7:18 | f | Sister of Gilead
+  Ishhod, Abiezer {abiezer-h} | r:1 Chr 7:18
+  Mahlah {mahlah-h} | r:1 Chr 7:18
+== Sheresh
+Ulam {ulam-m} | r:1 Chr 7:16-17
+  Bedan | r:1 Chr 7:17
+Rakem | r:1 Chr 7:16
+== Shemida
+Ahian, Shechem {shechem-s}, Likhi, Aniam | r:1 Chr 7:19
+
+== heber-a
+Japhlet, Shomer, Hotham | r:1 Chr 7:32
+  Pasach, Bimhal, Ashvath | r:1 Chr 7:33
+Shua {shua-a} | r:1 Chr 7:32 | f
+== Malchiel
+Birzaith | r:1 Chr 7:31
+
+== Adam
+Adam's daughters | r:Gen 5:4 | f | After Seth, Adam "had other sons and daughters" (Gen 5:4). None is named. Cain's and Seth's wives must have come from Adam's family, though the text does not say so; later Jewish tradition (the Book of Jubilees, not the Bible) names Cain's wife Awan and Seth's wife Azura
+Adam's other sons | r:Gen 5:4 | Unnamed sons born after Seth
+
+== Lot
+Lot's elder daughter | r:Gen 19:8,30-37 | f | Escaped Sodom with her father; mother of Moab
+Lot's younger daughter | r:Gen 19:8,30-38 | f | Escaped Sodom with her father; mother of Ben-ammi
+
+== Zerubbabel
+Abiud | r:Matt 1:13 | Named only in Matthew's genealogy; 1 Chr 3 lists no Abiud among Zerubbabel's sons
+  Eliakim {eliakim-nt} | r:Matt 1:13
+    Azor | r:Matt 1:13-14
+      Zadok {zadok-nt} | r:Matt 1:14
+        Achim | r:Matt 1:14
+          Eliud | r:Matt 1:14-15
+            Eleazar {eleazar-nt} | r:Matt 1:15
+              Matthan | r:Matt 1:15
+                Jacob {jacob-nt} | r:Matt 1:15-16
+                  Joseph {joseph-nt} | r:Matt 1:16-25 | w:Mary | Carpenter of Nazareth; Jesus' legal father
+                    Jesus | r:Matt 1:16-25; Luke 2 | m:Mary | Born of Mary in Bethlehem. Matthew traces him to David and Abraham through Joseph; this line comes from the New Testament, not the Old
+
+== nathan-d
+Mattatha | r:Luke 3:31 | Luke's line to Jesus runs through David's son Nathan rather than Solomon
+== Mattatha
+Menna | r:Luke 3:31
+== Menna
+Melea | r:Luke 3:31
+== Melea
+Eliakim {eliakim-lk} | r:Luke 3:30
+== eliakim-lk
+Jonam | r:Luke 3:30
+== Jonam
+Joseph {joseph-lk1} | r:Luke 3:30
+== joseph-lk1
+Judah {judah-lk} | r:Luke 3:30
+== judah-lk
+Simeon {simeon-lk} | r:Luke 3:30
+== simeon-lk
+Levi {levi-lk1} | r:Luke 3:29
+== levi-lk1
+Matthat {matthat-lk1} | r:Luke 3:29
+== matthat-lk1
+Jorim | r:Luke 3:29
+== Jorim
+Eliezer {eliezer-lk} | r:Luke 3:29
+== eliezer-lk
+Joshua {joshua-lk} | r:Luke 3:29
+== joshua-lk
+Er {er-lk} | r:Luke 3:28
+== er-lk
+Elmadam | r:Luke 3:28
+== Elmadam
+Cosam | r:Luke 3:28
+== Cosam
+Addi | r:Luke 3:28
+== Addi
+Melchi {melchi-lk1} | r:Luke 3:28
+== melchi-lk1
+Neri | r:Luke 3:27
+== Neri
+Shealtiel {shealtiel-lk} | r:Luke 3:27 | s:?Shealtiel | Luke calls him son of Neri; 1 Chronicles and Matthew make Shealtiel a son of King Jehoiachin. Whether they are the same man is debated
+== shealtiel-lk
+Zerubbabel {zerubbabel-lk} | r:Luke 3:27 | s:?Zerubbabel | Luke's Zerubbabel, son of Shealtiel; possibly the governor of the return
+== zerubbabel-lk
+Rhesa | r:Luke 3:27
+== Rhesa
+Joanan | r:Luke 3:27
+== Joanan
+Joda | r:Luke 3:26
+== Joda
+Josech | r:Luke 3:26
+== Josech
+Semein | r:Luke 3:26
+== Semein
+Mattathias {mattathias-lk1} | r:Luke 3:26
+== mattathias-lk1
+Maath | r:Luke 3:26
+== Maath
+Naggai | r:Luke 3:25
+== Naggai
+Esli | r:Luke 3:25
+== Esli
+Nahum {nahum-lk} | r:Luke 3:25
+== nahum-lk
+Amos {amos-lk} | r:Luke 3:25
+== amos-lk
+Mattathias {mattathias-lk2} | r:Luke 3:25
+== mattathias-lk2
+Joseph {joseph-lk2} | r:Luke 3:24
+== joseph-lk2
+Jannai | r:Luke 3:24
+== Jannai
+Melchi {melchi-lk2} | r:Luke 3:24
+== melchi-lk2
+Levi {levi-lk2} | r:Luke 3:24
+== levi-lk2
+Matthat {matthat-lk2} | r:Luke 3:24
+== matthat-lk2
+Heli | r:Luke 3:23 | Many readers take Heli to be Mary's father
+== Heli
+Joseph {joseph-lk} | r:Luke 3:23 | s:joseph-nt | w:Mary
+
+== Judah
+Jabez | r:1 Chr 4:9-10 | Of Judah; link not recorded
+
+== LOOSE
+Elijah | r:1 Kgs 17–2 Kgs 2 | The Tishbite, from Gilead; parents not named
+Nathan {nathan-p} | r:2 Sam 7; 12; 1 Kgs 1 | Prophet at David's court
+Gad {gad-p} | r:1 Sam 22:5; 2 Sam 24:11-19 | David's seer
+Ahijah {ahijah-sh} | r:1 Kgs 11:29-39; 14:1-18 | Prophet of Shiloh
+Amos {amos-p} | r:Amos 1:1; 7:10-15 | Herdsman of Tekoa
+Micah {micah-p} | r:Mic 1:1 | Prophet from Moresheth
+Nahum {nahum-p} | r:Nah 1:1 | Prophet from Elkosh
+Habakkuk | r:Hab 1:1 | Prophet
+Obadiah {obadiah-p} | r:Obad 1 | Prophet
+Haggai | r:Hag 1:1; Ezra 5:1 | Prophet of the rebuilding
+Malachi | r:Mal 1:1 | The last of the prophetic books
+Daniel {daniel-p} | r:Dan 1–12 | Judean noble exiled to Babylon
+Shadrach, Meshach, Abednego | r:Dan 1–3 | Daniel's friends, renamed in Babylon
+Nebuchadnezzar | r:2 Kgs 24–25; Dan 1–4 | k | King of Babylon
+Cyrus | r:Ezra 1; Isa 44:28–45:1 | k | King of Persia
+Mary | r:Matt 1:16-25; Luke 1–2 | w:Joseph {joseph-nt} | f | Mother of Jesus
+Cain's wife | r:Gen 4:17 | w:Cain | f | Unnamed; most likely one of Adam's daughters (Gen 5:4)
+Noah's wife | r:Gen 6:18; 7:7,13; 8:16 | w:Noah | f | Unnamed; one of the eight people on the ark
+Shem's wife | r:Gen 7:13 | w:Shem | f | Unnamed; on the ark
+Ham's wife | r:Gen 7:13 | w:Ham | f | Unnamed; on the ark
+Japheth's wife | r:Gen 7:13 | w:Japheth | f | Unnamed; on the ark
+Lot's wife | r:Gen 19:15-26 | w:Lot | f | Looked back at Sodom and became a pillar of salt
+Eve | r:Gen 2:18–4:26 | w:Adam | f | First woman, "mother of all living"
+Adah {adah-l} | r:Gen 4:19-23 | w:Lamech {lamech-c} | f
+Zillah | r:Gen 4:19-23 | w:Lamech {lamech-c} | f
+Hagar | r:Gen 16; 21:9-21 | w:Abraham | f | Sarah's Egyptian servant; met by God in the desert
+Keturah | r:Gen 25:1-4; 1 Chr 1:32 | w:Abraham | f | Married Abraham after Sarah died
+Reumah | r:Gen 22:24 | w:Nahor | f | Nahor's concubine
+Bilhah | r:Gen 29:29; 30:3-8 | w:Jacob | f | Rachel's servant; mother of Dan and Naphtali
+Zilpah | r:Gen 29:24; 30:9-13 | w:Jacob | f | Leah's servant; mother of Gad and Asher
+Deborah {deborah-n} | r:Gen 24:59; 35:8 | f | Rebekah's nurse, buried under the oak of weeping
+Judith | r:Gen 26:34 | w:Esau | f | Daughter of Beeri the Hittite
+Adah {adah-e} | r:Gen 36:2,4 | w:Esau | f | Daughter of Elon the Hittite
+Bath-shua | r:Gen 38:2-5; 1 Chr 2:3 | w:Judah | f | Canaanite daughter of Shua
+Tamar | r:Gen 38 | w:Er, Onan | f | Widow of Er and Onan; bore Perez and Zerah to Judah
+Shiphrah, Puah {puah-mw} | r:Ex 1:15-21 | f | Hebrew midwives who defied Pharaoh
+Pharaoh's daughter {pharaoh-d1} | r:Ex 2:5-10 | f | Drew Moses from the Nile and raised him
+Cozbi | r:Num 25:6-18 | f | Midianite woman killed by Phinehas
+Rahab | r:Josh 2; 6:22-25 | f | Sheltered the spies at Jericho; Matthew 1:5 later names her the wife of Salmon
+Deborah | r:Judg 4–5 | w:Lappidoth | f | Prophetess and judge; led Israel with Barak
+Jael | r:Judg 4:17-22; 5:24-27 | w:Heber the Kenite | f | Killed Sisera with a tent peg
+Delilah | r:Judg 16:4-21 | f | Betrayed Samson to the Philistines
+Ruth | r:Ruth 1–4 | w:Mahlon, Boaz | f | Moabite who chose Naomi's people and God; great-grandmother of David
+Naomi | r:Ruth 1–4 | w:Elimelech | f | Returned to Bethlehem widowed; nursed her grandson Obed
+Orpah | r:Ruth 1:4-14 | w:Chilion | f | Returned to her people in Moab
+Hannah | r:1 Sam 1:1–2:21 | w:Elkanah | f | Prayed for a son and gave him to the Lord
+Peninnah | r:1 Sam 1:2-6 | w:Elkanah | f | Elkanah's other wife, who provoked Hannah
+Ahinoam {ahinoam-s} | r:1 Sam 14:50 | w:Saul | f | Daughter of Ahimaaz
+Rizpah | r:2 Sam 3:7; 21:8-14 | w:Saul | f | Daughter of Aiah; guarded her sons' bodies through harvest
+Ahinoam | r:1 Sam 25:43; 2 Sam 3:2 | w:David | f | Of Jezreel; mother of Amnon
+Abigail | r:1 Sam 25 | w:Nabal, David | f | Wise widow of Nabal who turned David from bloodshed
+Haggith | r:2 Sam 3:4 | w:David | f | Mother of Adonijah
+Abital | r:2 Sam 3:4 | w:David | f | Mother of Shephatiah
+Eglah | r:2 Sam 3:5 | w:David | f | Mother of Ithream
+Abishag | r:1 Kgs 1:1-4; 2:17-22 | f | Shunammite who cared for the aged David
+Naamah | r:1 Kgs 14:21,31 | w:Solomon | f | An Ammonite; mother of Rehoboam
+Pharaoh's daughter | r:1 Kgs 3:1; 9:24 | w:Solomon | f | Solomon built her a palace
+Zeruah | r:1 Kgs 11:26 | w:Nebat | f | A widow; mother of Jeroboam
+Maacah {maacah-a} | r:1 Kgs 15:2,10,13; 2 Chr 11:20-22 | w:Rehoboam | f | Daughter of Abishalom (Absalom); Rehoboam's favourite wife
+Azubah {azubah-q} | r:1 Kgs 22:42 | w:Asa | f | Daughter of Shilhi
+Zibiah | r:2 Kgs 12:1 | w:Ahaziah {ahaziah-j} | f | Of Beersheba
+Jehoaddin | r:2 Kgs 14:2 | w:Joash {joash-j} | f | Of Jerusalem
+Jecoliah | r:2 Kgs 15:2 | w:Amaziah | f | Of Jerusalem
+Jerusha | r:2 Kgs 15:33 | w:Uzziah | f | Daughter of Zadok
+Abi | r:2 Kgs 18:2; 2 Chr 29:1 | w:Ahaz | f | Daughter of Zechariah; also Abijah
+Hephzibah | r:2 Kgs 21:1 | w:Hezekiah | f
+Meshullemeth | r:2 Kgs 21:19 | w:Manasseh | f | Daughter of Haruz of Jotbah
+Jedidah | r:2 Kgs 22:1 | w:Amon | f | Daughter of Adaiah of Bozkath
+Hamutal | r:2 Kgs 23:31; 24:18 | w:Josiah | f | Daughter of Jeremiah of Libnah
+Zebidah | r:2 Kgs 23:36 | w:Josiah | f | Daughter of Pedaiah of Rumah
+Nehushta | r:2 Kgs 24:8 | w:Jehoiakim | f | Daughter of Elnathan; exiled with her son
+Huldah | r:2 Kgs 22:14-20 | w:Shallum son of Tikvah | f | Prophetess who confirmed the Book of the Law
+Noadiah | r:Neh 6:14 | f | Prophetess who opposed Nehemiah
+Vashti | r:Esth 1 | w:Xerxes | f | k | Queen deposed for refusing the king
+Xerxes | r:Esth 1–10; Ezra 4:6 | k | King of Persia (Ahasuerus)
+Zeresh | r:Esth 5:10-14; 6:13 | w:Haman | f | Wife of Haman
+Haman | r:Esth 3–7 | Agagite official who plotted against the Jews
+Jehoiada | r:2 Kgs 11–12; 2 Chr 22–24 | w:Jehosheba | Priest who crowned the boy Joash
+Atarah | r:1 Chr 2:26 | w:Jerahmeel | f | Mother of Onam
+Abihail {abihail-ab} | r:1 Chr 2:29 | w:Abishur | f
+Abijah {abijah-hz} | r:1 Chr 2:24 | w:Hezron | f | Mother of Ashhur
+Azubah | r:1 Chr 2:18-19 | w:Caleb {caleb-h} | f
+Jerioth | r:1 Chr 2:18 | w:Caleb {caleb-h} | f
+Ephrath | r:1 Chr 2:19,50 | w:Caleb {caleb-h} | f | Mother of Hur
+Ephah {ephah-c} | r:1 Chr 2:46 | w:Caleb {caleb-h} | f | Caleb's concubine
+Maacah {maacah-c} | r:1 Chr 2:48 | w:Caleb {caleb-h} | f | Caleb's concubine
+Helah, Naarah | r:1 Chr 4:5-7 | w:Ashhur | f | Wives of Ashhur
+Bithiah | r:1 Chr 4:18 | w:Mered | f | Daughter of Pharaoh who married into Judah
+Mered's Judahite wife | r:1 Chr 4:18 | w:Mered | f
+Maacah {maacah-m} | r:1 Chr 7:15-16 | w:Machir | f
+Jarha | r:1 Chr 2:34-35 | w:Daughter of Sheshan {sheshan-d} | Egyptian servant who married into Jerahmeel's clan
+
+== ROOT
+Other recorded families {OTHER} | grp | Families the text names without linking them to the lines above
+
+== OTHER
+Seir the Horite | r:Gen 36:20-30 | Earliest inhabitants of Edom
+  Lotan, Shobal, Dishon, Ezer, Dishan | r:Gen 36:20-21
+  Timna | r:Gen 36:12,22 | f | Concubine of Eliphaz; mother of Amalek
+  Zibeon | r:Gen 36:20,24
+    Anah {anah-z} | r:Gen 36:24-25 | Found hot springs in the wilderness
+      Oholibamah {oholibamah} | r:Gen 36:2,25 | w:Esau | f
+Potiphera | r:Gen 41:45 | Priest of On in Egypt
+  Asenath | r:Gen 41:45,50 | w:Joseph | f | Mother of Manasseh and Ephraim
+Talmai | r:2 Sam 3:3 | k | King of Geshur
+  Maacah {maacah-t} | r:2 Sam 3:3 | w:David | f | Mother of Absalom and Tamar
+Ahithophel | r:2 Sam 15–17; 23:34 | David's counsellor who sided with Absalom
+  Eliam | r:2 Sam 11:3; 23:34 | One of David's mighty men
+    Bathsheba | r:2 Sam 11–12; 1 Kgs 1–2 | w:Uriah, David | f | Mother of Solomon
+Ethbaal | r:1 Kgs 16:31 | k | King of the Sidonians
+  Jezebel | r:1 Kgs 16:31; 18–21; 2 Kgs 9 | w:Ahab | f | Queen who promoted Baal worship and persecuted prophets
+Omri | r:1 Kgs 16:16-28 | k | King of Israel 12 years; built Samaria
+  Ahab | r:1 Kgs 16:29–22:40 | w:Jezebel | k | King of Israel 22 years; opposed by Elijah
+    Ahaziah {ahaziah-i} | r:1 Kgs 22:51–2 Kgs 1 | m:Jezebel | k | King of Israel 2 years
+    Joram {joram-i} | r:2 Kgs 3; 9:14-26 | k | King of Israel 12 years; killed by Jehu; also Jehoram
+    Athaliah | r:2 Kgs 8:18,26; 11 | w:Jehoram {jehoram-j} | f | k | Seized Judah's throne for six years
+Nimshi | r:2 Kgs 9:2
+  Jehoshaphat {jehoshaphat-n} | r:2 Kgs 9:2
+    Jehu | r:2 Kgs 9–10 | k | King of Israel 28 years; destroyed Ahab's house
+      Jehoahaz {jehoahaz-i} | r:2 Kgs 13:1-9 | k | King of Israel 17 years
+        Jehoash {jehoash-i} | r:2 Kgs 13:10-25 | k | King of Israel 16 years
+          Jeroboam II {jeroboam-2} | r:2 Kgs 14:23-29 | k | King of Israel 41 years; restored its borders
+            Zechariah {zechariah-k} | r:2 Kgs 15:8-12 | k | King of Israel 6 months
+Jabesh | r:2 Kgs 15:10
+  Shallum {shallum-k} | r:2 Kgs 15:10-15 | k | King of Israel 1 month
+Gadi | r:2 Kgs 15:14
+  Menahem | r:2 Kgs 15:14-22 | k | King of Israel 10 years; paid tribute to Assyria
+    Pekahiah | r:2 Kgs 15:23-26 | k | King of Israel 2 years
+Remaliah | r:2 Kgs 15:25
+  Pekah | r:2 Kgs 15:25-31; Isa 7 | k | King of Israel 20 years
+Elah {elah-h} | r:2 Kgs 15:30
+  Hoshea {hoshea-k} | r:2 Kgs 17 | k | Last king of Israel; Samaria fell to Assyria in his reign
+Zimri {zimri-k} | r:1 Kgs 16:9-20 | k | King of Israel for seven days; father not named
+Shaphat {shaphat-e} | r:1 Kgs 19:16,19 | Of Abel-meholah
+  Elisha | r:1 Kgs 19:16-21; 2 Kgs 2–13 | Prophet who succeeded Elijah
+Imlah | r:1 Kgs 22:8
+  Micaiah {micaiah-i} | r:1 Kgs 22:8-28 | Prophet who foretold Ahab's death
+Ginath | r:1 Kgs 16:21
+  Tibni | r:1 Kgs 16:21-22 | k | Rival of Omri for the throne
+Amoz | r:Isa 1:1
+  Isaiah | r:Isaiah; 2 Kgs 19–20 | Prophet in Jerusalem under four kings
+    Shear-jashub | r:Isa 7:3 | Name means "a remnant shall return"
+    Maher-shalal-hash-baz | r:Isa 8:1-4 | Name means "quick to plunder, swift to the spoil"
+Hilkiah {hilkiah-a} | r:Jer 1:1 | Priest of Anathoth in Benjamin
+  Jeremiah | r:Jeremiah; Lamentations | Prophet through the fall of Jerusalem
+Mahseiah | r:Jer 32:12
+  Neriah | r:Jer 32:12
+    Baruch | r:Jer 32; 36; 45 | Jeremiah's scribe
+    Seraiah {seraiah-n} | r:Jer 51:59-64 | Carried Jeremiah's scroll to Babylon
+Shaphan | r:2 Kgs 22:3-14 | Josiah's secretary
+  Ahikam | r:2 Kgs 22:12; Jer 26:24 | Protected Jeremiah
+    Gedaliah {gedaliah-g} | r:2 Kgs 25:22-25; Jer 40–41 | k | Governor of Judah after the fall; assassinated
+  Gemariah | r:Jer 36:10-25 | Urged the king not to burn the scroll
+    Micaiah {micaiah-s} | r:Jer 36:11-13
+  Elasah | r:Jer 29:3
+Buzi | r:Ezek 1:3 | A priest
+  Ezekiel | r:Ezekiel | Priest and prophet among the exiles in Babylon
+Diblaim | r:Hos 1:3
+  Gomer {gomer-h} | r:Hos 1:3 | w:Hosea | f
+Beeri | r:Hos 1:1
+  Hosea | r:Hosea | w:Gomer {gomer-h} | Prophet whose marriage pictured God's love for Israel
+    Jezreel, Lo-ruhamah, Lo-ammi | r:Hos 1:3-9 | m:Gomer {gomer-h} | Names were signs to Israel
+Pethuel | r:Joel 1:1
+  Joel | r:Joel | Prophet of the day of the Lord
+Amittai | r:Jonah 1:1; 2 Kgs 14:25
+  Jonah | r:Jonah | Prophet sent to Nineveh
+Iddo | r:Zech 1:1; Ezra 5:1
+  Berechiah | r:Zech 1:1
+    Zechariah {zechariah-p} | r:Zechariah | Prophet of the rebuilding
+Hezekiah {hezekiah-z} | r:Zeph 1:1 | Possibly King Hezekiah, which would make Zephaniah royal
+  Amariah {amariah-z} | r:Zeph 1:1
+    Gedaliah | r:Zeph 1:1
+      Cushi | r:Zeph 1:1
+        Zephaniah | r:Zephaniah | Prophet in Josiah's reign
+Hacaliah | r:Neh 1:1
+  Nehemiah | r:Nehemiah | k | Cupbearer to Artaxerxes; governor who rebuilt Jerusalem's walls
+  Hanani | r:Neh 1:2; 7:2 | Brought Nehemiah news of Jerusalem
+Gilead {gilead-j} | r:Judg 11:1
+  Jephthah | r:Judg 11–12 | Judge of Gilead; made a rash vow
+Job | r:Job | Righteous man of Uz who was tested
+  Jemimah, Keziah, Keren-happuch | r:Job 42:13-15 | f | The most beautiful women in the land; given an inheritance
+`;
+
+/* ---------- parse ---------- */
+const V={id:0,name:'',children:[],open:true};
+const byId=[V],byKey={};
+let stack=[V];
+for(const raw of RAW.split('\n')){
+  if(!raw.trim())continue;
+  if(raw.startsWith('==')){const k=raw.slice(2).trim();if(k==='LOOSE'){stack=[null];continue}const c=k==='ROOT'?V:byKey[k];if(!c){console.warn('missing block',k);stack=[V];continue}stack=[c];continue}
+  const ind=raw.match(/^ */)[0].length>>1;
+  const parts=raw.trim().split('|').map(s=>s.trim());
+  const f={},fl=[],note=[];
+  for(const p of parts.slice(1)){const m=p.match(/^(r|m|w|s):(.*)$/);if(m)f[m[1]]=m[2].trim();else if(/^(f|k|hp|g|grp)$/.test(p))fl.push(p);else if(p)note.push(p)}
+  const par=stack[0]===null?null:(stack[ind]||stack[stack.length-1]);let last;
+  for(const nm of parts[0].split(/,\s*/)){
+    const km=nm.match(/^(.*?)\s*\{(.+)\}$/);const name=km?km[1]:nm;let key=km?km[2]:name;
+    if(byKey[key])key=key+'#'+byId.length;
+    const n={id:byId.length,name,key,r:f.r||'',m:f.m||'',w:f.w||'',note:note.join('. '),same:f.s||'',fl,children:[],parent:par,open:false};
+    byId.push(n);byKey[key]=n;if(par)par.children.push(n);last=n;
+  }
+  stack[ind+1]=last;stack.length=ind+2;
+}
+const auto={};
+const mk=(name,fem)=>{if(auto[name])return auto[name];const n={id:byId.length,name,key:'~'+name,r:'',m:'',w:'',note:'',fl:fem?['f']:[],children:[],parent:null,open:false,ws:[],mo:null};byId.push(n);auto[name]=n;return n};
+const ref=(s,fem)=>{const m=s.match(/^(.*?)\s*\{(.+)\}$/);const name=m?m[1]:s,k=m?m[2]:s;return{name,n:byKey[k]||mk(name,fem)}};
+for(const n of byId.slice(1)){n.mo=n.m?ref(n.m,true):null;n.ws=n.w?n.w.split(/,\s*/).map(x=>ref(x,!n.fl.includes('f'))):[]}
+const P=byId.slice(1);
+for(const n of P){n.kids2=[];n.sp2=[];n.ws=n.ws||[]}
+for(const n of P){if(n.mo&&n.mo.n)n.mo.n.kids2.push(n);for(const w of n.ws)if(w.n&&!w.n.ws.some(x=>x.n===n)&&!w.n.sp2.includes(n))w.n.sp2.push(n)}
+const spsOf=n=>{const a=[];for(const x of [...n.ws.map(w=>w.n),...n.sp2])if(x&&x!==n&&!a.includes(x))a.push(x);return a};
+const inTree=n=>n.parent!==null;
+const ord=new Map();let oi=0;(function o(n){ord.set(n,oi++);n.children.forEach(o)})(V);
+for(const n of P)if(!ord.has(n)){const t=spsOf(n).find(inTree)||n.kids2.find(inTree);ord.set(n,t?ord.get(t)+.5:1e6)}
+const cnt=n=>n.desc=n.children.reduce((a,c)=>a+1+cnt(c),0);cnt(V);
+const adam=byKey.Adam;
+(function g(n,d,gap){gap=gap||/not recorded|inferred/.test(n.note);n.gen=d;n.gap=gap;n.children.forEach(c=>g(c,d+1,gap))})(adam,1,false);
+const maxGen=Math.max(...P.map(n=>n.gen||0));
+
+
+/* ---------- helpers ---------- */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isReal=n=>n&&n!==V;
+const fam=n=>{const p=n.parent;if(p&&p!==V&&!p.fl.includes('grp'))return(n.fl.includes('f')?'daughter of ':'son of ')+p.name;const s=spsOf(n)[0];return s?(n.fl.includes('f')?'wife of ':'husband of ')+s.name:''};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let SEL=null,view='tree';
+
+/* ---------- tree ---------- */
+const svgEl=document.getElementById('tree'),svg=d3.select(svgEl);
+const g=svg.append('g'),gl=g.append('g'),gn=g.append('g');
+const zoom=d3.zoom().scaleExtent([.15,2.5]).on('zoom',e=>g.attr('transform',e.transform));
+svg.call(zoom).on('dblclick.zoom',null);
+const DX=30,DY=255;
+const layout=d3.tree().nodeSize([DX,DY]).separation((a,b)=>a.parent===b.parent?1:1.3);
+let H;
+const lpath=l=>{const sy=l.source.y,sx=l.source.x,ty=l.target.y-7,tx=l.target.x,my=(sy+ty)/2;return `M${sy},${sx}C${my},${sx} ${my},${tx} ${ty},${tx}`};
+function update(){
+  H=d3.hierarchy(V,d=>d.open&&d.children.length?d.children:null);layout(H);
+  const nodes=H.descendants().filter(d=>d.depth>0),links=H.links().filter(l=>l.source.depth>0);
+  const dur=reduce?0:260;
+  const ns=gn.selectAll('g.n').data(nodes,d=>d.data.id).join(e=>{
+    const a=e.append('g').attr('transform',d=>{const p=d.parent;return `translate(${p?p.y:d.y},${p?p.x:d.x})`});
+    a.append('circle').attr('r',6);a.append('text').attr('class','nm').attr('x',11).attr('dy','.34em');a.append('text').attr('class','ct').attr('dy','.34em');
+    a.append('text').attr('class','sp').attr('dy','.34em');a.append('title');a.on('click',(ev,d)=>tap(d.data));return a});
+  ns.attr('class',d=>'n '+d.data.fl.join(' ')+(d.data===SEL?' sel':''));
+  ns.select('.nm').text(d=>d.data.name);
+  ns.select('title').text(d=>d.data.name+(d.data.r?' — '+d.data.r:''));
+  ns.select('.ct').text(d=>!d.data.open&&d.data.desc?'+'+d.data.desc:'').each(function(){const t=this.parentNode.querySelector('.nm');this.setAttribute('x',17+t.getComputedTextLength())});
+  ns.select('.sp').each(function(d){const ss=spsOf(d.data),ct=this.parentNode.querySelector('.ct'),nm=this.parentNode.querySelector('.nm');this.setAttribute('x',(ct.textContent?(+ct.getAttribute('x'))+ct.getComputedTextLength():11+nm.getComputedTextLength())+9);this.innerHTML=ss.length?'<tspan>∞ </tspan>'+ss.slice(0,2).map(x=>`<tspan class="sl" data-id="${x.id}">${esc(x.name)}</tspan>`).join('<tspan>, </tspan>')+(ss.length>2?`<tspan> +${ss.length-2}</tspan>`:''):''});
+  ns.each(function(d){const sp=this.querySelector('.sp'),ss=spsOf(d.data);if(ss.length&&sp.getComputedTextLength){const start=+sp.getAttribute('x'),room=DY-34-start;if(sp.getComputedTextLength()>room)sp.innerHTML='<tspan>∞ </tspan>'+`<tspan class="sl" data-id="${ss[0].id}">${esc(ss[0].name)}</tspan>`+(ss.length>1?`<tspan> +${ss.length-1}</tspan>`:'');if(sp.getComputedTextLength()>room)sp.innerHTML=`<tspan class="sl" data-id="${ss[0].id}">∞ ${ss.length}</tspan>`}let b={x:0,width:0};try{b=this.getBBox()}catch(e){}d.data.le=Math.min(Math.max(8,b.x+b.width+6),DY-26)});
+  ns.transition().duration(dur).attr('transform',d=>`translate(${d.y},${d.x})`);
+  const lp=l=>lpath({source:{x:l.source.x,y:l.source.y+(l.source.data.le||8)},target:l.target});
+  gl.selectAll('path').data(links,l=>l.target.data.id).join(e=>e.append('path').attr('class','lk').attr('d',l=>{const o={x:l.source.x,y:l.source.y+(l.source.data.le||8)};return lpath({source:o,target:o})})).transition().duration(dur).attr('d',lp);
+}
+gn.node().addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('tspan[data-id]');if(t){e.stopPropagation();select(byId[+t.dataset.id]);update();if(innerWidth<=820)side.scrollIntoView({behavior:reduce?'auto':'smooth'})}},true);
+function hn(d){return H&&H.descendants().find(x=>x.data===d)}
+function center(d,k){
+  const h=hn(d);if(!h)return;const t=d3.zoomTransform(svgEl);const s=Math.max(k||t.k,innerWidth<600?.8:.9);const W=svgEl.clientWidth,Hh=svgEl.clientHeight;
+  const tr=d3.zoomIdentity.translate(W*(W<600?.28:.36)-h.y*s,Hh/2-h.x*s).scale(s);
+  (reduce?svg:svg.transition().duration(450)).call(zoom.transform,tr);
+}
+function select(d){SEL=d;renderSide(d)}
+function tap(d){
+  if(d!==SEL){select(d);if(!d.open&&d.children.length)d.open=true}
+  else if(d.children.length)d.open=!d.open;
+  update();
+}
+function reveal(d,openSelf){
+  const t=inTree(d)?d:(spsOf(d).find(inTree)||d.kids2.find(inTree));
+  if(t){let p=t.parent;while(p){p.open=true;p=p.parent}if(openSelf&&t===d&&d.children.length)d.open=true}
+  select(d);update();if(t&&view==='tree')center(t);
+}
+
+
+/* ---------- biographies and reigns ---------- */
+const BIO={},REIGN={};
+for(const l of "Adam|Formed from dust and placed in Eden to tend the garden, he named the animals before Eve was made from his side. Caught after eating the forbidden fruit, he blamed \"the woman you gave me\". He fathered Seth at 130 and lived 930 years: by Genesis' numbers, long enough to overlap Noah's father Lamech by 56 years.\nEve|Named by Adam \"the mother of all living\". Persuaded by the serpent, she ate the fruit and gave some to Adam. She named her sons Cain (\"I have gotten a man\"), Abel and Seth (\"God has appointed another\"). She is the only woman in Scripture with no mother or father.\nCain|The first child born, and the first murderer. When God rejected his offering he killed Abel in a field, then asked, \"Am I my brother's keeper?\" Marked by God so no one would kill him, he settled in the land of Nod east of Eden and built the first city named in the Bible, calling it after his son Enoch.\nAbel|A shepherd whose offering of the firstborn of his flock God accepted. The first person in the Bible to die; God told Cain that his brother's blood cried out from the ground.\nSeth|Born when Adam was 130, seen by Eve as God's replacement for Abel. In his son Enosh's day \"people began to call on the name of the Lord\". Every later genealogy in Genesis runs through him. He lived 912 years.\nEnoch|One of only two people in the Old Testament who did not die (Elijah is the other). After fathering Methuselah he \"walked with God 300 years; and he was not, for God took him\". His 365 years match the days of a year. The New Testament letter of Jude quotes a prophecy credited to him.\nMethuselah|The longest life in the Bible: 969 years. By Genesis' own numbers he died in the very year of the Flood. He fathered Lamech at 187, unusually late even for his time.\nlamech-c|The first man recorded with two wives, Adah and Zillah, and author of the Bible's first poem: a boast that he had killed a young man for wounding him and would be avenged seventy-seven times. His children founded herding, music and metalworking.\nLamech|Noah's father, who named his son hoping he would bring \"relief from the painful toil of our hands\" on the cursed ground. He lived 777 years and died five years before the Flood.\nNoah|Called righteous and blameless in a violent generation. He built an ark 300 cubits long (about 135 metres) and survived the Flood with his wife, three sons and their wives: eight people. Afterwards he planted the first vineyard, got drunk, and cursed Ham's son Canaan. He lived 950 years, 350 of them after the Flood.\nNimrod|\"A mighty hunter before the Lord\", the first empire-builder named in the Bible. His kingdom began at Babel, Erech and Akkad in Shinar, and he went on to build Nineveh. The prophet Micah later calls Assyria \"the land of Nimrod\".\nShem|Noah's son, blessed for covering his drunken father without looking. Ancestor of the Semitic peoples; the word \"Semitic\" comes from his name. By the Hebrew text's numbers he outlived Abraham by 35 years.\nHam|Saw his drunken father's nakedness and told his brothers instead of covering him; Noah's curse fell on Ham's son Canaan. Father of Cush, Egypt, Put and Canaan, the southern peoples of the Table of Nations.\nJapheth|Noah blessed him: \"May God enlarge Japheth\". His sons are the coastland and northern peoples, among them Javan (the Greeks), Madai (the Medes) and Gomer.\nEber|The ancestor whose name may lie behind the word \"Hebrew\". He lived 464 years and, by Genesis' numbers, outlived Abraham, his own descendant six generations later.\nPeleg|His name means \"division\", \"for in his days the earth was divided\", often linked to the scattering at Babel. Lifespans drop sharply with him: he lived 239 years, about half as long as his father.\nTerah|Abraham's father, who \"worshipped other gods beyond the River\" (Joshua 24:2). He set out from Ur for Canaan but stopped at Haran, where he died at 205.\nAbraham|Born Abram in Ur, he left for Canaan at 75 on God's promise of land and descendants as many as the stars. Twice he passed off Sarah as his sister to save his own skin. He fathered Ishmael at 86 and Isaac at 100, and was ready to sacrifice Isaac on Mount Moriah before God provided a ram. Called \"the friend of God\", he is honoured by Jews, Christians and Muslims.\nSarah|Abraham's wife and half-sister, renamed from Sarai. So beautiful that she was taken into the households of both Pharaoh and King Abimelech. She laughed when told she would bear a son at 90, and named him Isaac, \"he laughs\". She is the only woman in the Bible whose age at death is given: 127.\nHagar|Sarah's Egyptian servant, given to Abraham to bear an heir. Twice she fled or was sent into the desert, and there she became the only person in the Bible to give God a name: El Roi, \"the God who sees me\".\nIshmael|Abraham's first son, born to Hagar. An angel foretold he would be \"a wild donkey of a man\". Sent away as a boy, he grew up in the wilderness of Paran as an archer, married an Egyptian, fathered twelve princes, and came back to bury his father beside Isaac.\nLot|Abraham's nephew, who chose the well-watered plain near Sodom. Angels had to drag him out before the city burned. Afterwards he lived in a cave, where his daughters became the mothers of the Moabites and Ammonites.\nLot's wife|Fleeing Sodom, she looked back and became a pillar of salt. Jesus later told his followers, \"Remember Lot's wife\".\nIsaac|The child of promise, born when Abraham was 100. As a youth he carried the wood up Mount Moriah for his own sacrifice. He married Rebekah at 40, was tricked in his blindness into blessing Jacob instead of Esau, and lived 180 years, the longest of the patriarchs.\nRebekah|Found at a well near Haran when she watered Abraham's servant's ten camels without being asked. She left home to marry a cousin she had never met, bore twins after twenty years, and plotted with Jacob, dressing him in goatskins, to steal Esau's blessing.\nEsau|The firstborn twin, red and hairy at birth, a skilled hunter and his father's favourite. He sold his birthright for a bowl of red lentil stew, which gave Edom (\"red\") its name. Despite Jacob's deceit, twenty years later he ran to embrace him.\nJacob|Born grasping his twin's heel; his name suggests \"heel-grabber\". He took Esau's birthright and blessing, dreamed of a stairway to heaven at Bethel, worked fourteen years for Rachel after being tricked into marrying Leah, and wrestled with God at the Jabbok, coming away limping and renamed Israel. His twelve sons became the tribes.\nLeah|Laban's elder daughter, whose eyes were \"weak\" or \"tender\", slipped into Jacob's wedding night in place of Rachel. Unloved, she named her sons after her hopes of winning him. She bore six of the twelve tribes, including Levi (the priests) and Judah (the kings), and was buried beside Jacob.\nRachel|Jacob's beloved, for whom he worked fourteen years that \"seemed like only a few days\". She stole her father's household gods and sat on them hidden in her camel saddle. Long childless, she bore Joseph, then died giving birth to Benjamin on the road to Bethlehem.\nLaban|Rebekah's brother in Haran. He swapped his daughters at Jacob's wedding and changed Jacob's wages ten times. Jacob got rich anyway by breeding striped and spotted flocks.\nReuben|Jacob's firstborn, who lost the birthright for sleeping with his father's concubine Bilhah. He talked his brothers out of killing Joseph, meaning to rescue him from the pit, and later offered his own two sons as surety for Benjamin's safety.\nSimeon|With Levi, he massacred the men of Shechem to avenge their sister Dinah. Joseph later kept him hostage in Egypt. Jacob's deathbed words cursed his anger, and his tribe was eventually absorbed into Judah's territory.\nLevi|Joined Simeon in the Shechem massacre. Yet his descendants became Israel's priestly tribe, given no territory but 48 towns and the care of the tabernacle. He lived 137 years.\nJudah|Proposed selling Joseph rather than killing him. He later fathered twins by his disguised daughter-in-law Tamar and admitted, \"She is more righteous than I\". He offered himself as a slave in Benjamin's place, and Jacob's blessing gave his line the sceptre.\nTamar|Twice widowed by Judah's sons and denied his third, she veiled herself by the road and conceived twins by Judah himself, keeping his seal, cord and staff as proof. She is one of four women named in Matthew's genealogy of Jesus.\nDinah|Jacob and Leah's only named daughter. After Shechem the Hivite seized her, her brothers Simeon and Levi tricked his whole city into being circumcised and killed its men while they were still in pain.\nJoseph|Jacob's favourite son, given an ornate robe. Sold by his brothers to traders, he served Potiphar, was jailed on a false charge, and rose to rule Egypt under Pharaoh after explaining his dreams of seven fat and seven thin cows. He saved Egypt and his family from famine, and asked that his bones be carried to Canaan, which they were, centuries later.\nBenjamin|The youngest of the twelve and the only one born in Canaan; his dying mother named him Ben-oni, \"son of my sorrow\". Joseph hid a silver cup in his sack to test the brothers. His small tribe produced Saul, Esther and, later, the apostle Paul.\nAsenath|Egyptian daughter of Potiphera, priest of On (Heliopolis), given to Joseph as a wife by Pharaoh. Mother of Manasseh and Ephraim, two of Israel's tribes.\nEphraim|Joseph's younger son, whom Jacob blessed above his elder brother by crossing his hands. His tribe grew so dominant that the prophets use \"Ephraim\" for the whole northern kingdom.\nmanasseh-j|Joseph's firstborn; the name means \"God has made me forget all my trouble\". His tribe held more land than any other, split on both sides of the Jordan.\nMoses|Born when Pharaoh ordered Hebrew boys drowned, he was hidden in a basket on the Nile and raised by Pharaoh's daughter. He killed an Egyptian, fled to Midian for forty years, then met God at a burning bush. He led Israel through the plagues and across the sea, received the Law at Sinai, and led the people forty years in the desert. Barred from Canaan, he saw it from Mount Nebo and died at 120, \"his eyes not weak\". God buried him, and no one knows where.\nAaron|Moses' older brother and spokesman. His staff turned into a snake, and later sprouted almonds overnight. He made the golden calf while Moses was on the mountain, yet became Israel's first high priest. He died at 123 on Mount Hor, after Moses dressed his son Eleazar in his priestly robes.\nMiriam|Watched baby Moses among the reeds and arranged for his own mother to nurse him. After the sea crossing she led the women with a tambourine. When she criticised Moses' Cushite wife, she was struck with a skin disease and shut outside the camp for seven days.\nZipporah|Daughter of Jethro, priest of Midian, whom Moses met at a well. In one of the strangest scenes in Scripture she circumcised her son with a flint knife to save Moses' life (Exodus 4:24-26).\nJethro|Priest of Midian and Moses' father-in-law, also called Reuel. Watching Moses judge the people from morning to evening, he told him to appoint officials over thousands, hundreds, fifties and tens.\nKorah|A Levite who led 250 leaders in revolt against Moses and Aaron. The ground opened and swallowed his household. Yet his sons survived, and their descendants are credited with eleven psalms \"of the sons of Korah\".\nPhinehas|Aaron's grandson, who drove a spear through an Israelite man and a Midianite woman in their tent, ending a plague. God gave him \"a covenant of a lasting priesthood\".\nNadab,Abihu|Aaron's eldest sons, who saw the God of Israel on Sinai with the elders, then died, consumed by fire, for offering \"unauthorised fire\" before the Lord.\nJoshua|Moses' assistant, renamed from Hoshea. One of only two of the twelve spies who urged Israel to take Canaan. He led the crossing of the Jordan on dry ground, the fall of Jericho, and a battle in which the sun stood still. Born a slave in Egypt, he died at 110 in the land he conquered.\nCaleb|The other faithful spy. At 85 he said he was as strong as ever, asked for the hill country of Hebron still held by giants, and took it. He offered his daughter Achsah to whoever captured Kiriath-sepher.\nAchsah|Married Othniel, who won her by capturing a city. Riding to her father, she asked for springs of water as well as dry land, and got both the upper and lower springs.\nOthniel|Israel's first judge, from Caleb's family. He freed Israel from Cushan-rishathaim, king of Aram, whose name can be read \"doubly wicked Cushan\", and the land had peace forty years.\nEhud|A left-handed Benjamite who strapped a double-edged dagger to his right thigh, brought tribute to the very fat King Eglon of Moab, and stabbed him in his private room. The fat closed over the blade. Moab was then subdued for eighty years.\nDeborah|Prophetess who judged Israel under a palm tree between Ramah and Bethel. She summoned Barak to face Sisera's 900 iron chariots and went with him when he insisted. Her victory song (Judges 5) is among the oldest poems in the Bible.\nJael|Wife of Heber the Kenite. When the fleeing general Sisera hid in her tent, she gave him milk, covered him with a rug, then drove a tent peg through his temple.\nBarak|Commander who would only fight if Deborah came too; she warned him a woman would get the glory. He routed Sisera's chariots when the Kishon river flooded.\nGideon|Found threshing wheat in a winepress, hiding from the Midianites. He tested God twice with a fleece, cut his army from 32,000 to the 300 who lapped water like dogs, and routed Midian with trumpets, jars and torches. He turned down a crown but made a golden ephod that Israel worshipped. He had seventy sons.\nabimelech-g|Gideon's son by a concubine from Shechem. He killed seventy brothers on one stone and made himself king. A woman dropped a millstone on his head from a tower, and he had his armour-bearer kill him so no one would say a woman did it.\nJephthah|The son of a prostitute, driven out by his brothers, he led a band of raiders until Gilead begged him to fight Ammon. He vowed to sacrifice whatever came out of his house first, and his only daughter came out dancing. His men later identified enemies by how they said \"Shibboleth\".\nSamson|A Nazirite from birth whose strength lay in his uncut hair. He tore a lion apart barehanded, tied torches to 300 foxes to burn Philistine fields, and killed a thousand men with a donkey's jawbone. Betrayed by Delilah, blinded and chained, he pulled down Dagon's temple, killing more in his death than in his life.\nDelilah|A woman of the valley of Sorek. Each Philistine lord paid her 1,100 pieces of silver to learn the secret of Samson's strength; after three false answers she had his hair shaved while he slept on her lap.\nRuth|A Moabite widow who refused to leave her mother-in-law: \"Where you go I will go\u2026 your God my God\". Gleaning in Boaz's field at Bethlehem, she lay at his feet on the threshing floor to ask him to redeem the family. Their son Obed was David's grandfather.\nNaomi|Left Bethlehem in a famine and lost her husband and both sons in Moab. Coming home, she asked to be called Mara, \"bitter\". She arranged Ruth's marriage to Boaz and nursed their son.\nBoaz|A wealthy landowner of Bethlehem who let Ruth glean and told his workers to drop extra grain for her. At the town gate he redeemed Elimelech's land and married Ruth after the nearer relative declined, sealing the deal by the handing over of a sandal.\nEli|Priest and judge at Shiloh for forty years. He mistook Hannah's silent prayer for drunkenness. His sons Hophni and Phinehas abused their office. When he heard the ark was captured, he fell backwards off his seat and broke his neck, aged 98 and \"heavy\".\nHannah|Childless and taunted by her rival Peninnah, she prayed so hard at Shiloh that Eli thought she was drunk. She vowed her son to God, left Samuel at the sanctuary once he was weaned, and made him a new robe every year. Her song shaped Mary's in Luke 1.\nSamuel|Given to the Lord as a child, he heard God call his name at night in the sanctuary. Prophet, leader and last of the judges, he anointed both Saul and David. After his death, Saul had a medium at Endor call up his spirit.\nSaul|A Benjamite \"a head taller than anyone else\", found while searching for his father's lost donkeys and anointed Israel's first king. Early victories gave way to disobedience: he offered sacrifice himself and spared King Agag. Tormented by an evil spirit, he grew jealous of David and hunted him for years. Wounded at Mount Gilboa, he fell on his own sword.\nJonathan|Saul's heir, who climbed a cliff with only his armour-bearer and routed a Philistine garrison. He loved David \"as himself\", gave him his own robe and sword, and warned him of Saul's plans with arrows shot in a field. He died with his father at Gilboa.\nMichal|Saul's daughter, who loved David. Saul set the bride price at a hundred Philistine foreskins; David brought two hundred. She helped him escape by putting a household idol in his bed. Later she mocked him for dancing before the ark, and she had no children.\nDavid|The youngest of Jesse's eight sons, anointed while tending sheep. He killed Goliath with a sling, played the lyre for Saul, and spent years as an outlaw. As king he took Jerusalem, brought the ark there, and was promised an everlasting dynasty. He also took Bathsheba and had her husband killed. Seventy-three psalms carry his name.\nBathsheba|Wife of Uriah the Hittite, seen bathing by David from his roof. After David had Uriah killed and their first child died, she bore Solomon and later secured his succession against Adonijah. Matthew's genealogy names her only as \"the wife of Uriah\".\nAbigail|Married to Nabal, a rich, surly man whose name means \"fool\". When he insulted David she rode out with bread, wine, raisins and 200 fig cakes and talked David out of a massacre. Nabal died ten days later, and David married her.\nAbsalom|David's handsome third son, whose yearly haircut weighed 200 shekels. He killed Amnon for raping his sister Tamar, then won over the people and seized the throne. Fleeing in battle, he was caught by the head in an oak; Joab killed him as he hung there. David wept, \"O Absalom, my son, my son!\"\nAmnon|David's firstborn, who pretended to be ill to lure his half-sister Tamar to his room, raped her, then hated her. Absalom had him killed at a sheep-shearing feast two years later.\ntamar-d|David's daughter, raped by her half-brother Amnon. She tore her royal robe and lived desolate in Absalom's house. Absalom later named his own beautiful daughter after her.\nAdonijah|David's fourth son, who proclaimed himself king at a feast while David lay dying. Nathan and Bathsheba moved first, and Solomon was anointed. When Adonijah later asked to marry Abishag, Solomon had him executed.\nJoab|David's ruthless general and nephew. He led the capture of Jerusalem, killed Abner and Amasa by treachery, and killed Absalom against orders. He backed Adonijah and was executed while clinging to the altar.\nAbishai|Joab's brother and one of David's mighty men. He crept into Saul's camp with David and wanted to pin the sleeping king to the ground with his spear; later he saved David from a giant.\nAsahel|\"As swift as a wild gazelle\". He chased Abner and would not turn aside, and Abner killed him with the butt of his spear.\nMephibosheth|Jonathan's son, dropped by his nurse at age five when news of Saul's death came, and lame ever after. David gave him back Saul's land and a place at the royal table for life.\nSolomon|Son of David and Bathsheba. Asked God for wisdom and was given riches too. He judged two women claiming one baby by calling for a sword to cut it in half, built the temple in seven years, and was visited by the Queen of Sheba. He spoke 3,000 proverbs and wrote 1,005 songs, had 700 wives and 300 concubines, and in old age built shrines for their gods.\nJeroboam|An Ephraimite labour overseer. The prophet Ahijah tore his own new cloak into twelve pieces and gave Jeroboam ten, one for each tribe he would rule. He fled to Egypt, came back to lead the northern revolt, and set up golden calves at Bethel and Dan: \"Here are your gods, Israel, who brought you up out of Egypt.\"\nAthaliah|Daughter of Ahab, married into Judah's royal house. When her son Ahaziah was killed, she murdered the royal family and ruled six years, the only woman ever to reign alone over Judah. Overthrown by the priest Jehoiada, she tore her robes crying \"Treason! Treason!\"\nJehosheba|A princess and wife of the priest Jehoiada, who hid her baby nephew Joash in the temple for six years from Athaliah, saving David's line from extinction.\nJezebel|Phoenician princess, daughter of King Ethbaal of Sidon, married to Ahab. She fed 450 prophets of Baal at her table, hunted Elijah, and had Naboth stoned so Ahab could take his vineyard. Facing Jehu, she painted her eyes and arranged her hair; thrown from a window, she was eaten by dogs, all but her skull, feet and hands.\nJehu|An army commander anointed in secret by a young prophet. Known for driving \"like a madman\", he killed King Joram of Israel and King Ahaziah of Judah on the same day, had Jezebel thrown down, and wiped out Baal's worshippers in their own temple.\nIsaiah|Prophet in Jerusalem for about forty years, who saw the Lord enthroned among six-winged seraphim. He went about stripped and barefoot for three years as a sign, gave his sons symbolic names, and foretold a child called Immanuel. A later Jewish tradition says he was sawn in two under Manasseh.\nJeremiah|Called as a youth, he prophesied through Judah's last forty years. He wore a wooden yoke, buried a linen belt, smashed a clay jar and bought a field during the siege, all as signs. He was beaten, put in the stocks and lowered into a muddy cistern. Taken to Egypt against his will, he is known as \"the weeping prophet\".\nEzekiel|A priest exiled to Babylon in 597 BC. He saw God's throne on wheels full of eyes, lay on his side for 390 days, shaved his head with a sword, and watched a valley of dry bones come to life. When his wife died, God told him not to mourn, as a sign.\nHosea|Told to marry Gomer, an unfaithful wife, as a picture of Israel's unfaithfulness to God. He named two of their children \"Not loved\" and \"Not my people\", then bought Gomer back for silver and barley.\ngomer-h|Hosea's wife, daughter of Diblaim, who left him for other lovers. He redeemed her for fifteen shekels of silver and about a homer and a half of barley.\nJonah|A prophet from Gath-hepher who ran from God's call to Nineveh on a ship to Tarshish. Thrown overboard, he spent three days inside a great fish. When Nineveh repented he sulked, and God made a shade plant grow and wither to teach him. He also foretold Jeroboam II's victories (2 Kings 14:25).\nEsther|An orphan raised by her cousin Mordecai, made queen of Persia after a year of beauty treatments. When Haman plotted to destroy the Jews, she risked death to approach King Xerxes uninvited and unmasked Haman at her own banquet. The feast of Purim remembers her. Her book never mentions God by name.\nMordecai|A Benjamite at the Persian court in Susa who refused to bow to Haman. He uncovered a plot to kill Xerxes, was led through the city on the king's horse by Haman himself, and rose to be second only to the king.\nVashti|Queen of Xerxes, who refused to come to his drunken feast to display her beauty. His advisers feared every wife in the empire would copy her, so she was deposed by decree.\nHaman|An Agagite who rose to the top of the Persian court and cast lots (purim) to pick a day to destroy the Jews. He built a gallows fifty cubits high for Mordecai and was hanged on it himself.\nXerxes|Persian king, called Ahasuerus in Hebrew, who ruled 127 provinces from India to Cush. He opened Esther's story with a 180-day display of his wealth; outside the Bible he is known for invading Greece in 480 BC.\nEzra|Priest and \"skilled scribe in the Law of Moses\" who led exiles from Babylon in 458 BC. He read the Law aloud from a wooden platform from daybreak to noon while Levites explained it. Horrified at mixed marriages, he tore out hair from his head and beard.\nNehemiah|Cupbearer to King Artaxerxes in Susa. Hearing Jerusalem lay in ruins, he got the king's permission, inspected the walls by night, and rebuilt them in 52 days with builders holding a tool in one hand and a weapon in the other. As governor he pulled out the hair of men who broke the covenant.\nZerubbabel|Grandson of King Jehoiachin, who led the first return from Babylon and laid the temple's foundation. Urged on by Haggai and Zechariah, the people finished the temple in 516 BC. Haggai calls him God's \"signet ring\".\njeshua-hp|High priest of the return. In Zechariah's vision he stands in filthy clothes with Satan accusing him, and the angel has him dressed in clean garments and a turban.\nZadok|Priest who stayed loyal to David during Absalom's revolt and anointed Solomon at the Gihon spring. His family held the high priesthood for centuries; Ezekiel's vision limits temple service to \"the sons of Zadok\".\nAbiathar|The only survivor of Saul's massacre of the priests at Nob, he fled to David with the ephod. He served David to the end but backed Adonijah, and Solomon banished him to Anathoth.\nhilkiah-p|High priest who found the Book of the Law during temple repairs in 622 BC, setting off Josiah's sweeping reforms.\nHuldah|Prophetess who lived in Jerusalem's Second Quarter, wife of the keeper of the royal wardrobe. When the Book of the Law was found, the king's officials went to her rather than to Jeremiah, and she confirmed its warnings.\nRahab|A prostitute in Jericho whose house was built into the city wall. She hid two Israelite spies under stalks of flax on her roof and let them down by a rope; a scarlet cord in her window spared her family when the walls fell.\nBezalel|The first person in the Bible said to be \"filled with the Spirit of God\", given skill in metal, stone and wood. He made the ark of the covenant and the tabernacle's furnishings.\nAchan|Took a fine robe from Babylonia, 200 shekels of silver and a gold bar from Jericho's devoted plunder and buried them under his tent. Israel was routed at Ai until he was found by lot and stoned in the Valley of Achor (\"trouble\").\nMahlah,noah-z,Hoglah,milcah-z,Tirzah|Five sisters, Mahlah, Noah, Hoglah, Milcah and Tirzah, who stood before Moses to claim their dead father's land. God ruled in their favour, creating Israel's first law letting daughters inherit.\nJabez|\"More honourable than his brothers\"; his mother named him for the pain of his birth. His two-verse prayer for blessing and protection, and God's answer, sits in the middle of a long list of names (1 Chronicles 4:9-10).\nJob|A rich, blameless man of Uz who lost his children, his wealth and his health in a test proposed by the Accuser. Scraping his sores on an ash heap, he argued with three friends and demanded an answer from God, who spoke out of a whirlwind. He ended with twice his former wealth and ten more children, and lived another 140 years.\nJemimah,Keziah,Keren-happuch|Job's daughters after his restoration: Jemimah (\"dove\"), Keziah (\"cinnamon\") and Keren-happuch (\"horn of eye-paint\"). The most beautiful women in the land, and, unusually, Job gave them an inheritance alongside their brothers.\nShiphrah,puah-mw|Hebrew midwives who disobeyed Pharaoh's order to kill newborn boys, telling him Hebrew women gave birth before the midwife arrived. God gave them families of their own.\nAbishag|A beautiful young woman from Shunem brought to keep the aged King David warm. When Adonijah asked to marry her, Solomon read it as a bid for the throne and had him killed.\nAsaph|A Levite cymbal player whom David put in charge of worship before the ark. Twelve psalms carry his name (Psalm 50 and 73\u201383).\nTubal-cain|The first metalworker named in Scripture, forging tools of bronze and iron. His sister Naamah is one of the few women named before the Flood.\nJubal|\"The father of all who play the lyre and pipe\", the Bible's first musician.\nJesus|Born in Bethlehem to Mary and raised in Nazareth as the son of Joseph the carpenter. Matthew opens the New Testament with his genealogy, arranged in three sets of fourteen generations: Abraham to David, David to the exile, the exile to Jesus. Luke traces him back to Adam.\nMary|A young woman of Nazareth engaged to Joseph, told by the angel Gabriel that she would bear a son by the Holy Spirit. Some readers think Luke's genealogy, through Heli, is really her family line.\njoseph-nt|A carpenter of Nazareth descended from David. Told in a dream to take Mary as his wife, he named the child Jesus and fled with the family to Egypt to escape King Herod.\njoseph-lk|The same Joseph as in Matthew 1. Luke calls him the son of Heli, Matthew the son of Jacob. A common explanation is that Luke gives Mary's line (Heli being her father) while Matthew gives Joseph's legal, royal line; others think one list traces natural descent and the other legal descent.\nJosiah|Crowned at eight after his father's murder. During temple repairs the high priest found the Book of the Law; hearing it read, Josiah tore his robes and led the most thorough reform in Judah's history. He died at 39 trying to stop Pharaoh Neco at Megiddo.\nHezekiah|Judah's most praised king after David. He trusted God when Assyria's army surrounded Jerusalem, prayed when told he would die, and was given fifteen more years. His water tunnel, with an inscription carved by its diggers, can still be walked through in Jerusalem.\nManasseh|Became king at twelve and reigned 55 years, longer than any other king of Israel or Judah, and is remembered as the worst. Chronicles adds a twist: taken to Babylon in chains, he humbled himself, was restored, and spent his last years removing the idols he had set up.\nAhab|Israel's most notorious king, married to Jezebel. He clashed again and again with Elijah, yet humbled himself when condemned and was spared for a time. He disguised himself in battle at Ramoth-gilead, but an arrow shot at random found a gap in his armour.\nUzziah|Became king at sixteen and was known as a builder, farmer and inventor of war machines. Grown proud, he burned incense in the temple, a priest's task, and leprosy broke out on his forehead while the priests watched. He spent his last years in isolation.\nRehoboam|Solomon's son, who ignored his father's old advisers and told the northern tribes, \"My father scourged you with whips; I will scourge you with scorpions\". Ten tribes walked out, and the kingdom split for good.\nOmri|An army commander who won a civil war and founded Israel's most powerful dynasty. He built a new capital at Samaria; Assyrian records went on calling Israel \"the house of Omri\" for over a century.\ngedaliah-g|Grandson of Shaphan, appointed governor of Judah by the Babylonians after Jerusalem fell. He was murdered at a meal in Mizpah by Ishmael, a member of the royal family, two months later.".split('\n')){const i=l.indexOf('|');for(const k of l.slice(0,i).split(','))BIO[k.trim()]=l.slice(i+1).trim()}
+for(const l of "Saul|United Israel|Gibeah|1050|1010|About 40 years (Acts 13:21); the number in 1 Samuel 13:1 has been lost from the Hebrew text|Rejected by God|Rescued Jabesh-gilead from the Ammonites; Offered a sacrifice himself instead of waiting for Samuel; Spared King Agag and the best livestock against orders; Tried twice to pin David to the wall with a spear; Consulted the medium of Endor; Died on Mount Gilboa fighting the Philistines\nIsh-bosheth|Israel (Saul's house, rival to David)|Mahanaim|1010|1008|2 years|Not given|Made king by Abner while Judah followed David; Lost Abner, who defected to David; Murdered in his bed during his midday rest by two of his captains\nDavid|United Israel|Hebron, then Jerusalem|1010|970|40 years: 7\u00bd in Hebron, 33 in Jerusalem|Did right; \"a man after God's own heart\"|King of Judah at Hebron, then of all Israel; Captured Jerusalem from the Jebusites; Brought the ark to Jerusalem, dancing before it; Promised an everlasting dynasty (2 Samuel 7); Adultery with Bathsheba and the killing of Uriah; Absalom's revolt; Took a census that brought a plague\nSolomon|United Israel|Jerusalem|970|931|40 years|Did right at first, then turned to other gods|Asked God for wisdom at Gibeon; Built the temple in 7 years and his palace in 13; Visited by the Queen of Sheba; Ships sailed to Ophir for gold; 700 wives and 300 concubines; Built shrines for Chemosh and Molech\nRehoboam|Judah|Jerusalem|931|913|17 years|Did evil|Threatened the north with \"scorpions\", and ten tribes broke away; Pharaoh Shishak plundered the temple and took Solomon's gold shields; Replaced them with bronze copies\nabijah-k|Judah|Jerusalem|913|911|3 years|Did evil|Defeated Jeroboam at Mount Zemaraim; Had 14 wives, 22 sons and 16 daughters\nAsa|Judah|Jerusalem|911|870|41 years|Did right|Removed idols and deposed his grandmother Maacah over an Asherah pole; Defeated a huge Cushite army under Zerah; Paid Aram with temple treasure to attack Israel; With diseased feet, he sought physicians rather than God\nJehoshaphat|Judah|Jerusalem|872|848|25 years|Did right|Sent officials and Levites to teach the Law in every town; Allied with Ahab and nearly died at Ramoth-gilead; His army won with singers marching in front as the enemy turned on itself; His trading fleet was wrecked at Ezion-geber\njehoram-j|Judah|Jerusalem|848|841|8 years|Did evil|Killed his six brothers on taking the throne; Married Athaliah, Ahab's daughter; Edom and Libnah revolted; Died of a bowel disease, \"to no one's regret\"\nahaziah-j|Judah|Jerusalem|841|841|1 year|Did evil|Visited his wounded uncle Joram at Jezreel; Killed on Jehu's orders on the same day as Joram\nAthaliah|Judah|Jerusalem|841|835|6 years|Did evil|Killed the royal heirs to seize power; The only woman to rule Judah alone; Overthrown when the boy Joash was crowned in the temple\njoash-j|Judah|Jerusalem|835|796|40 years|Did right while Jehoiada the priest lived|Crowned at seven; Set up a chest with a hole bored in its lid to collect money for temple repairs; Had the prophet Zechariah, Jehoiada's son, stoned in the temple court; Murdered in bed by his own officials\nAmaziah|Judah|Jerusalem|796|767|29 years|Did right, but not wholeheartedly|Defeated Edom in the Valley of Salt; Brought back Edom's gods and worshipped them; Challenged Jehoash of Israel, who answered with a parable of a thistle and a cedar, then broke down Jerusalem's wall; Murdered at Lachish\nUzziah|Judah|Jerusalem|792|740|52 years|Did right|Built machines on the walls to shoot arrows and hurl large stones; \"Loved the soil\" and kept vineyards; Struck with leprosy for burning incense in the temple; Isaiah's vision came \"in the year King Uzziah died\"\nJotham|Judah|Jerusalem|750|732|16 years|Did right|Ruled for his father while Uzziah was isolated with leprosy; Built the Upper Gate of the temple; Made the Ammonites pay tribute\nAhaz|Judah|Jerusalem|735|715|16 years|Did evil|Sacrificed his son in the fire; Refused Isaiah's offer of a sign, and was given Immanuel anyway; Paid Tiglath-pileser of Assyria to rescue him; Copied a Damascus altar for the temple\nHezekiah|Judah|Jerusalem|715|686|29 years|Did right; \"there was no one like him\"|Broke up Moses' bronze snake, which people burned incense to; Dug a 533-metre tunnel to bring spring water inside the walls; Jerusalem survived Sennacherib's siege in 701 BC; Given fifteen more years of life, with the shadow on the stairway moving back ten steps; Showed all his treasures to Babylonian envoys\nManasseh|Judah|Jerusalem|697|642|55 years, the longest of any king|Did evil, the worst of Judah's kings|Rebuilt the pagan shrines and set an idol in the temple; Practised sorcery and sacrificed his son; \"Filled Jerusalem with innocent blood\"; Taken to Babylon with hooks; Chronicles says he repented and was restored\nAmon|Judah|Jerusalem|642|640|2 years|Did evil|Continued his father's idolatry; Assassinated by his officials, whom the people then executed\nJosiah|Judah|Jerusalem|640|609|31 years|Did right; \"neither before nor after was there a king like him\"|Crowned at eight; The Book of the Law found in the temple (622 BC); Tore down altars from Jerusalem to Bethel, fulfilling a prophecy that named him three centuries earlier; Held the greatest Passover since the judges; Killed at Megiddo confronting Pharaoh Neco\nJehoahaz|Judah|Jerusalem|609|609|3 months|Did evil|Chosen by the people after Josiah's death; Deposed by Pharaoh Neco and taken to Egypt, where he died\nJehoiakim|Judah|Jerusalem|609|598|11 years|Did evil|Put on the throne by Egypt and taxed the land to pay tribute; Cut up Jeremiah's scroll with a knife and burned it piece by piece; Became Babylon's vassal, then rebelled\nJehoiachin|Judah|Jerusalem|598|597|3 months and 10 days|Did evil|Surrendered to Nebuchadnezzar and was exiled with 10,000 people; Released after 37 years in prison and given a seat at the Babylonian king's table; Babylonian ration tablets list oil for \"Yaukin, king of Judah\"\nZedekiah|Judah|Jerusalem|597|586|11 years|Did evil|Put on the throne by Babylon and renamed from Mattaniah; Consulted Jeremiah in secret but ignored him; Rebelled against Babylon; Jerusalem fell after a siege of about 18 months; His sons were killed in front of him, then he was blinded and taken to Babylon\nJeroboam|Israel (north)|Shechem, later Tirzah|931|910|22 years|Did evil|Led the ten northern tribes away from Rehoboam; Set up golden calves at Bethel and Dan; His hand withered when he pointed at a prophet; Every later northern king is judged by \"the sins of Jeroboam\"\nnadab-i|Israel (north)|Tirzah|910|909|2 years|Did evil|Killed by Baasha while besieging Gibbethon, and his whole family was wiped out\nBaasha|Israel (north)|Tirzah|909|886|24 years|Did evil|Took the throne by killing Nadab; Fortified Ramah to blockade Judah; Abandoned it when Aram invaded\nelah-i|Israel (north)|Tirzah|886|885|2 years|Did evil|Killed while getting drunk at his steward's house, by Zimri, his chariot commander\nzimri-k|Israel (north)|Tirzah|885|885|7 days|Did evil|Killed King Elah and all of Baasha's family; The army made Omri king instead; Set the palace on fire around himself\nTibni|Israel (north, disputed)|Not stated|885|880|About 5 years, as a rival king|Not given|Half the people followed him against Omri; Died, leaving Omri sole king\nOmri|Israel (north)|Tirzah, then Samaria|885|874|12 years|Did evil, more than all before him|Bought the hill of Samaria from Shemer for two talents of silver and built his capital there; Conquered Moab, as the Moabite Stone records; Assyrians called Israel \"the house of Omri\" long after his dynasty fell\nAhab|Israel (north)|Samaria, with a palace at Jezreel|874|853|22 years|Did more evil than any king before him|Married Jezebel and built a temple to Baal; Faced Elijah: a three-year drought and fire on Mount Carmel; Built a house panelled with ivory; Took Naboth's vineyard; Fought Assyria at Qarqar (853 BC), according to Assyrian records; Killed by a random arrow at Ramoth-gilead\nahaziah-i|Israel (north)|Samaria|853|852|2 years|Did evil|Fell through the lattice of his upper room; Sent to ask Baal-zebub whether he would recover; Elijah called down fire on two companies of soldiers sent to fetch him\njoram-i|Israel (north)|Samaria|852|841|12 years|Did evil, but removed Baal's sacred stone|Moab revolted, and its king sacrificed his son on the city wall; Aram's siege of Samaria (2 Kings 6) is set in this period, when a donkey's head sold for eighty shekels; Shot by Jehu and thrown into Naboth's field\nJehu|Israel (north)|Samaria|841|814|28 years|Destroyed Baal worship but kept the golden calves|Anointed by Elisha's messenger; Killed two kings and Jezebel in one day; Had the heads of Ahab's seventy sons piled at Jezreel's gate; Wiped out Baal's worshippers in their temple; Shown (or his envoy) bowing to Shalmaneser III on Assyria's Black Obelisk\njehoahaz-i|Israel (north)|Samaria|814|798|17 years|Did evil|Aram cut his army down to 50 horsemen, 10 chariots and 10,000 foot soldiers\njehoash-i|Israel (north)|Samaria|798|782|16 years|Did evil|Wept at the dying Elisha's bedside, and when told to strike the ground with arrows he stopped after three; Defeated Amaziah of Judah and broke down Jerusalem's wall; A dead man thrown into Elisha's grave came back to life\njeroboam-2|Israel (north)|Samaria|793|753|41 years, the longest in the north|Did evil|Restored Israel's borders from Hamath to the Dead Sea, as Jonah foretold; A prosperous age condemned by Amos and Hosea for luxury and injustice\nzechariah-k|Israel (north)|Samaria|753|753|6 months|Did evil|Last of Jehu's line, ending it in the fourth generation as foretold; Assassinated in public by Shallum\nshallum-k|Israel (north)|Samaria|752|752|1 month|Not given|Assassinated Zechariah; Killed by Menahem\nMenahem|Israel (north)|Samaria|752|742|10 years|Did evil|Sacked Tiphsah with great cruelty; Paid Tiglath-pileser 1,000 talents of silver, taxing every wealthy man 50 shekels\nPekahiah|Israel (north)|Samaria|742|740|2 years|Did evil|Assassinated in the palace by his officer Pekah and fifty men of Gilead\nPekah|Israel (north)|Samaria|752|732|20 years, counting years as a rival in Gilead|Did evil|Allied with Aram to attack Judah, prompting Isaiah's Immanuel sign; Assyria took Galilee and deported its people; Assassinated by Hoshea\nhoshea-k|Israel (north)|Samaria|732|722|9 years|Did evil, but not like the kings before him|Paid tribute to Assyria, then secretly turned to Egypt; Imprisoned by Shalmaneser V; Samaria fell after a three-year siege and its people were deported\nabimelech-g|Shechem (city-state)|Shechem|1122|1119|3 years|Not given|Hired \"reckless adventurers\" with silver from a pagan temple; Killed 70 brothers on one stone; Burned the tower of Shechem with about 1,000 inside; Killed by a millstone dropped by a woman at Thebez\nNimrod|Shinar and Assyria|Babel, Erech and Akkad; later Nineveh|||Undated, before Abraham|Not given|First \"mighty warrior on the earth\"; Founded cities in Babylonia and Assyria\ngedaliah-g|Judah (Babylonian province)|Mizpah|586|586|About two months|Not given|Appointed governor by Nebuchadnezzar; Protected Jeremiah; Murdered at a meal by Ishmael of the royal family; His death sent the survivors fleeing to Egypt; A clay seal impression of \"Gedaliah, who is over the house\" was found at Lachish\nZerubbabel|Judah (Persian province)|Jerusalem|538|515|Governor; length not stated|Not given|Led about 42,000 exiles home under Cyrus' decree; Rebuilt the altar and laid the temple's foundation; Work stopped for about 16 years, then the temple was finished in 516 BC\nNehemiah|Judah (Persian province)|Jerusalem|445|432|12 years as governor, then a second term|Not given|Rebuilt the walls in 52 days despite Sanballat and Tobiah; Refused the governor's food allowance; Cancelled debts and freed debt slaves; Shut the gates on the Sabbath\nXerxes|Persia|Susa|486|465|21 years|Not given|Ruled 127 provinces from India to Cush; Deposed Vashti and married Esther; Let the Jews defend themselves against Haman's decree; Invaded Greece in 480 BC\nEsther|Persia (queen)|Susa|479|465|Queen from Xerxes' seventh year|Not given|Crowned in Xerxes' seventh year; Exposed Haman at her banquet; Wrote with Mordecai to fix the feast of Purim\nVashti|Persia (queen)|Susa|486|483|Until Xerxes' third year|Not given|Refused the king's summons at his feast; Deposed by royal decree".split('\n')){const[k,king,cap,a,b,len,ver,ev]=l.split('|');REIGN[k]={king,cap,a:+a||0,b:+b||0,len,ver,ev:(ev||'').split(';').map(x=>x.trim()).filter(Boolean)}}
+for(const k in BIO)if(!byKey[k])console.warn('bio key',k);for(const k in REIGN)if(!byKey[k])console.warn('reign key',k);
+const CAV=/not recorded|inferred|uncertain|unclear|likely|possibly|debated|Luke|Matthew|Greek/i;
+function bioHtml(n){const b=BIO[n.key];if(!b)return n.note?`<p class="note">${esc(n.note)}</p>`:'';return `<p class="bio">${esc(b)}</p>`+(n.note&&CAV.test(n.note)?`<p class="cav">${esc(n.note)}</p>`:'')}
+function sameHtml(n){const maybe=n.same[0]==='?',t=byKey[n.same.replace('?','')];return t?`<h3>${maybe?'Possibly the same person as':'Same person as'}</h3><div class="chips">${chip(t)}</div>`:''}
+const yrs=r=>r.a?(r.a===r.b?`c. ${r.a} BC`:`c. ${r.a}–${r.b} BC`):'Undated';
+function reignHtml(n){const r=REIGN[n.key];if(!r)return'';return `<div class="reign"><h3>Reign</h3><dl><dt>Kingdom</dt><dd>${esc(r.king)}</dd><dt>Capital</dt><dd>${esc(r.cap)}</dd><dt>Dates</dt><dd>${yrs(r)}</dd><dt>Length</dt><dd>${esc(r.len)}</dd><dt>Verdict</dt><dd>${esc(r.ver)}</dd></dl>${r.ev.length?`<h3>Notable events</h3><ul>${r.ev.map(e=>`<li>${esc(e)}</li>`).join('')}</ul>`:''}</div>`}
+
+/* ---------- side panel ---------- */
+const side=document.getElementById('side');
+const chip=n=>`<button class="chip${n.fl.includes('f')?' fm':''}" data-id="${n.id}">${esc(n.name)}</button>`;
+const person=r=>r.n?chip(r.n):`<span class="txt">${esc(r.name)}</span>`;
+function renderSide(n){
+  if(n.fl.includes('grp')){side.innerHTML=`<h2>${esc(n.name)}</h2><p class="note" style="margin-top:12px">${esc(n.note)}. Royal houses of northern Israel, prophets' families, Edom's Horites and others.</p><h3>Families (${n.children.length})</h3><div class="chips">${n.children.map(chip).join('')}</div>`;return}
+  const par=isReal(n.parent)&&!n.parent.fl.includes('grp')?n.parent:null;
+  const sibs=par?par.children.filter(c=>c!==n):[];
+  const sps=spsOf(n);
+  const kids=[...n.children,...n.kids2.filter(k=>!n.children.includes(k))];
+  const path=[];let p=n.parent;while(isReal(p)&&!p.fl.includes('grp')){path.unshift(p);p=p.parent}
+  const pathHtml=path.length>14?[...path.slice(0,5).map(x=>`<button data-id="${x.id}">${esc(x.name)}</button>`),`<span>… ${path.length-11} more …</span>`,...path.slice(-6).map(x=>`<button data-id="${x.id}">${esc(x.name)}</button>`)]:path.map(x=>`<button data-id="${x.id}">${esc(x.name)}</button>`);
+  const role=n.fl.includes('g')?'People or nation':n.fl.includes('hp')?'High priest':'';
+  side.innerHTML=`<h2>${esc(n.name)}</h2>
+  ${extraTop(n)}
+  ${n.r?`<p class="ref">${refHtml(n.r)}</p>`:''}
+  <p class="gen">${n.gen?(n.gap?`Generation ${n.gen}+ from Adam (the record skips links above)`:`Generation ${n.gen} from Adam`):(inTree(n)?'Not linked to Adam’s recorded line':(sps.length?'Married into the recorded families':'Named in the text; family not recorded'))}${role?' · '+role:''}</p>
+  ${bioHtml(n)}
+  ${n.same?sameHtml(n):''}
+  ${reignHtml(n)}
+  ${par||n.mo?`<h3>Parents</h3><div class="chips">${par?chip(par):''}${n.mo?person(n.mo):''}</div>`:''}
+  ${sps.length?`<h3>${sps.length>1?'Spouses':'Spouse'}</h3><div class="chips">${sps.map(chip).join('')}</div>`:''}
+  ${kids.length?`<h3>Children (${kids.length})</h3><div class="chips">${kids.map(chip).join('')}</div>`:''}
+  ${sibs.length?`<h3>Siblings (${sibs.length})</h3><div class="chips">${sibs.slice(0,40).map(chip).join('')}</div>`:''}
+  ${path.length?`<h3>${n.gen?'Line from Adam':'Line'}</h3><div class="path">${pathHtml.join(' <span>›</span> ')} <span>›</span> <b>${esc(n.name)}</b></div>`:''}
+  ${extraBottom(n)}
+  <div class="acts">${inTree(n)||sps.some(inTree)||kids.some(inTree)?'<button id="show">Show in tree</button>':''}${n.desc?`<button class="sec" id="exp">Open all ${n.desc} descendants</button>`:''}</div>`;
+  const sh=document.getElementById('show');if(sh)sh.onclick=()=>{location.hash='tree';setView('tree');reveal(n)};
+  const ex=document.getElementById('exp');if(ex)ex.onclick=()=>{(function o(x){x.open=true;x.children.forEach(o)})(n);update();center(n,.7)};
+}
+side.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b){reveal(byId[+b.dataset.id]);if(innerWidth<=820)(view==='tree'?svgEl:side).scrollIntoView({behavior:reduce?'auto':'smooth',block:view==='tree'?'center':'start'})}});
+
+/* ---------- search ---------- */
+const q=document.getElementById('q'),res=document.getElementById('res');
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[-\s]/g,'');
+q.addEventListener('input',()=>{
+  const v=norm(q.value);if(!v){res.classList.remove('on');return}
+  const hits=P.filter(n=>!n.fl.includes('grp')&&norm(n.name).includes(v)).sort((a,b)=>(norm(a.name).startsWith(v)?0:1)-(norm(b.name).startsWith(v)?0:1)||a.name.localeCompare(b.name)).slice(0,40);
+  res.innerHTML=hits.length?hits.map(n=>`<button data-id="${n.id}">${esc(n.name)}<small>${esc([fam(n),n.r].filter(Boolean).join(' · '))}</small></button>`).join(''):'<div style="padding:12px 14px;color:var(--mute)">No one by that name here. The tree covers the Old Testament, plus Matthew 1’s line from Zerubbabel to Jesus</div>';
+  res.classList.add('on');
+});
+res.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;res.classList.remove('on');q.value='';reveal(byId[+b.dataset.id],true)});
+document.addEventListener('click',e=>{if(!e.target.closest('.srch'))res.classList.remove('on')});
+q.addEventListener('keydown',e=>{if(e.key==='Enter'){const b=res.querySelector('[data-id]');if(b)b.click()}if(e.key==='Escape')res.classList.remove('on')});
+
+/* ---------- presets ---------- */
+const closeAll=()=>P.forEach(n=>n.open=false);
+const openTo=k=>{let p=byKey[k];while(p){p.open=true;p=p.parent}};
+const PRE={
+  adam:()=>{openTo('Noah');byKey.Noah.open=false;return['Adam',.85]},
+  nations:()=>{openTo('Noah');['Shem','Ham','Japheth','Cush','Mizraim','Canaan','Gomer','Javan','Joktan','aram-s','Raamah'].forEach(openTo);return['Noah',.6]},
+  abraham:()=>{openTo('Abraham');['Isaac','Nahor','haran-t','Bethuel','Laban'].forEach(openTo);return['Terah',.75]},
+  tribes:()=>{openTo('Jacob');return['Jacob',.8]},
+  david:()=>{openTo('David');return['Jesse',.75]},
+  kings:()=>{openTo('Josiah');byKey.Josiah.open=true;return['jehoram-j',.55]},
+  priests:()=>{openTo('Jaddua');openTo('Abiathar');return['Zadok',.55]},
+  exile:()=>{openTo('Zerubbabel');openTo('Jaddua');openTo('Ezra');byKey.Zerubbabel.open=true;return['Jehoiachin',.65]},
+  luke:()=>{openTo('joseph-lk');return['joseph-lk',.85]},
+  jesus:()=>{openTo('Jesus');return['Jesus',.85]},
+  other:()=>{openTo('OTHER');byKey.OTHER.open=true;return['OTHER',.7]}
+};
+document.querySelector('.pre').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;closeAll();const[k,s]=PRE[b.dataset.p]();const n=byKey[k];select(n);update();center(n,s)});
+document.getElementById('zi').onclick=()=>svg.transition().duration(200).call(zoom.scaleBy,1.3);
+document.getElementById('zo').onclick=()=>svg.transition().duration(200).call(zoom.scaleBy,1/1.3);
+document.getElementById('zc').onclick=()=>SEL&&center(SEL);
+
+
+/* ---------- marriages and women ---------- */
+const pairs=[],seenP=new Set();
+for(const n of P)for(const x of spsOf(n)){const[h,w]=n.fl.includes('f')&&!x.fl.includes('f')?[x,n]:[n,x];const k=h.id+'-'+w.id;if(seenP.has(k)||seenP.has(w.id+'-'+h.id))continue;seenP.add(k);pairs.push({h,w,kids:h.children.filter(c=>c.mo&&c.mo.n===w)})}
+pairs.sort((a,b)=>Math.min(ord.get(a.h),ord.get(a.w))-Math.min(ord.get(b.h),ord.get(b.w)));
+const women=P.filter(n=>n.fl.includes('f')).sort((a,b)=>ord.get(a)-ord.get(b));
+document.getElementById('stat').textContent=`${P.filter(n=>inTree(n)&&!n.fl.includes('grp')).length} people and peoples across ${maxGen} generations · ${women.length} women · ${pairs.length} marriages`;
+document.getElementById('marStat').textContent=`${pairs.length} marriages and unions the text records, from Adam and Eve to the return from exile, in family-tree order. Concubines are included, as the text counts their children in the family.`;
+document.getElementById('womStat').textContent=`${women.length} women named or identified in this tree. Many appear only as someone's wife or mother, so their own parents are unknown.`;
+const mq=document.getElementById('mq'),ml=document.getElementById('marList');
+function drawMar(){const v=norm(mq.value);const list=pairs.filter(p=>!v||norm(p.h.name).includes(v)||norm(p.w.name).includes(v));
+  ml.innerHTML=list.length?list.map(p=>`<div class="cp"><div class="cpn">${chip(p.h)}<span class="ring" aria-label="married">∞</span>${chip(p.w)}</div><div class="cpk">${p.kids.length?`<span>Children</span>${p.kids.map(chip).join('')}`:'<span>No children recorded together</span>'}</div></div>`).join(''):'<p class="empty">No marriage matches that name.</p>'}
+mq.addEventListener('input',drawMar);drawMar();
+document.getElementById('womList').innerHTML=women.map(n=>`<button class="wc" data-id="${n.id}">${esc(n.name)}<small>${esc(fam(n)||n.r||'')}</small></button>`).join('');
+
+/* ---------- timeline ---------- */
+const TL=`L Adam 4114 3184
+L Seth 3984 3072
+L Enosh 3879 2974
+L Kenan 3789 2879
+L Mahalalel 3719 2824
+L Jared 3654 2692
+L Enoch 3492 3127
+L Methuselah 3427 2458
+L Lamech 3240 2463
+L Noah 3058 2108
+L Shem 2556 1956
+L Arphaxad 2456 2018
+L Shelah 2421 1988
+L Eber 2391 1927
+L Peleg 2357 2118
+L Reu 2327 2088
+L Serug 2295 2065
+L nahor-1 2265 2117
+L Terah 2236 2031
+L Abraham 2166 1991
+L Sarah 2156 2029
+L Ishmael 2080 1943
+L Isaac 2066 1886
+L Jacob 2006 1859
+L Levi 1919 1782
+L Joseph 1916 1806
+L Miriam 1535 1407
+L Aaron 1529 1407
+L Moses 1526 1406
+L Joshua 1500 1390
+L Caleb 1484 1380
+J Othniel 1367 1327
+J Ehud 1309 1229
+J Deborah 1209 1169
+J Barak 1209 1169
+J Gideon 1162 1122
+I abimelech-g 1122 1119
+J Tola 1119 1096
+J Eli 1107 1067
+J Jephthah 1078 1072
+J Samson 1075 1055
+L Samuel 1105 1015
+J Samuel 1067 1043
+R Saul 1050 1010
+L David 1040 970
+R David 1010 970
+R Ish-bosheth 1010 1008
+L Solomon 990 931
+R Solomon 970 931
+R Rehoboam 931 913
+R abijah-k 913 911
+R Asa 911 870
+R Jehoshaphat 872 848
+R jehoram-j 848 841
+R ahaziah-j 841 841
+R Athaliah 841 835
+R joash-j 835 796
+R Amaziah 796 767
+R Uzziah 792 740
+R Jotham 750 732
+R Ahaz 735 715
+R Hezekiah 715 686
+R Manasseh 697 642
+R Amon 642 640
+R Josiah 640 609
+R Jehoahaz 609 609
+R Jehoiakim 609 598
+R Jehoiachin 598 597
+R Zedekiah 597 586
+I Jeroboam 931 910
+I nadab-i 910 909
+I Baasha 909 886
+I elah-i 886 885
+I zimri-k 885 885
+I Tibni 885 880
+I Omri 885 874
+I Ahab 874 853
+I ahaziah-i 853 852
+I joram-i 852 841
+I Jehu 841 814
+I jehoahaz-i 814 798
+I jehoash-i 798 782
+I jeroboam-2 793 753
+I zechariah-k 753 753
+I shallum-k 752 752
+I Menahem 752 742
+I Pekahiah 742 740
+I Pekah 752 732
+I hoshea-k 732 722
+J Jonah 790 770
+J Hosea 755 715
+J Isaiah 740 681
+J Zephaniah 635 620
+J Jeremiah 627 586
+J Ezekiel 593 571
+R gedaliah-g 586 585
+R Zerubbabel 538 515
+J jeshua-hp 538 510
+J zechariah-p 520 518
+R Xerxes 486 465
+R Vashti 486 483
+R Esther 479 465
+J Mordecai 474 460
+J Ezra 458 440
+R Nehemiah 445 432
+J eliashib-hp 445 432`;
+const EV=[[4114,'Adam created'],[2458,'The Flood'],[2091,'Abraham leaves Haran'],[1899,'Joseph sold into Egypt'],[1876,'Jacob\'s family moves to Egypt'],[1446,'The Exodus'],[1406,'Jericho falls'],[1050,'Saul made king'],[1010,'David king at Hebron'],[1003,'Jerusalem captured'],[966,'Temple begun'],[931,'Kingdom divides'],[722,'Samaria falls to Assyria'],[701,'Sennacherib besieges Jerusalem'],[622,'Book of the Law found'],[597,'Jehoiachin exiled'],[586,'Jerusalem destroyed'],[538,'First return under Cyrus'],[516,'Temple rebuilt'],[473,'Purim'],[458,'Ezra arrives'],[445,'Walls rebuilt']];
+const ERAS=[['Adam to the Flood',4140,2400],['Flood to Abraham',2580,1940],['The patriarchs',2180,1770],['Exodus and judges',1550,1040],['United kingdom',1110,925],['Divided kingdom',935,580],['Exile and return',615,425]];
+const items=(TL+'\n'+X_TL).split('\n').map(l=>{const[t,k,a,b]=l.trim().split(/\s+/);return{t,n:byKey[k],s:+a,e:+b}}).filter(i=>{if(!i.n)console.warn('timeline key missing');return i.n});
+let era=0;
+const erasEl=document.getElementById('eras'),tlEl=document.getElementById('tl'),tls=document.getElementById('tlsvg');
+erasEl.innerHTML=ERAS.map((e,i)=>`<button data-e="${i}" aria-pressed="${i===0}">${esc(e[0])}</button>`).join('');
+erasEl.addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(!b)return;era=+b.dataset.e;erasEl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawTL()});
+function drawTL(){
+  const[,from,to]=ERAS[era],W=tlEl.clientWidth;if(!W)return;
+  const LW=W<600?96:132,Rt=W-14,span=from-to,top=56,rh=26;
+  const x=y=>LW+(from-Math.min(from,Math.max(to,y)))/span*(Rt-LW);
+  const rows=[],rm=new Map();
+  for(const i of items){if(!(i.s>to&&i.e<from)&&!(i.s===i.e&&i.s<=from&&i.s>=to))continue;let r=rm.get(i.n);if(!r){r={n:i.n,s:i.s,its:[]};rm.set(i.n,r);rows.push(r)}r.its.push(i);r.s=Math.max(r.s,i.s)}
+  rows.sort((a,b)=>b.s-a.s);
+  const evs=EV.filter(([y])=>y<=from&&y>=to);
+  const Hh=top+rows.length*rh+34;tls.style.height=Hh+'px';tls.setAttribute('viewBox',`0 0 ${W} ${Hh}`);
+  let step=[10,25,50,100,250,500].find(st=>(Rt-LW)*st/span>=62)||1000;
+  let o='';
+  for(let t=Math.ceil(to/step)*step;t<=from;t+=step){const X=x(t);o+=`<line class="gl" x1="${X}" x2="${X}" y1="${top-6}" y2="${Hh-28}"/><text class="tk" x="${X}" y="${Hh-10}" text-anchor="middle">${t} BC</text>`}
+  let lastX=-99,lvl=0;evs.forEach(([y],i)=>{const X=x(y);lvl=X-lastX<19?1-lvl:0;lastX=X;const cy=12+lvl*20;o+=`<line class="ev" x1="${X}" x2="${X}" y1="${cy+9}" y2="${Hh-28}"/><circle class="evc" cx="${X}" cy="${cy}" r="9"/><text class="evn" x="${X}" y="${cy}" dy=".35em" text-anchor="middle">${i+1}</text>`});
+  document.getElementById('tlev').innerHTML=evs.map(([y,l],i)=>`<li><b>${i+1}</b>c. ${y} BC · ${esc(l)}</li>`).join('');
+  rows.forEach((r,i)=>{const y=top+i*rh,f=r.n.fl.includes('f');
+    o+=`<rect class="hit" data-id="${r.n.id}" x="0" y="${y}" width="${W}" height="${rh}"><title>${esc(r.n.name)}</title></rect><text class="rl${f?' fem':''}" x="${LW-8}" y="${y+rh/2}" dy=".34em" text-anchor="end">${esc(r.n.name)}</text>`;
+    for(const it of r.its){const x1=x(it.s),x2=Math.max(x(it.e),x1+4),life=it.t==='L';
+      o+=`<rect class="${life?'b-life'+(f?' fem':''):it.t==='R'?'b-reign':it.t==='I'?'b-isr':'b-off'}" x="${x1}" y="${y+(life?9:5)}" width="${x2-x1}" height="${life?8:16}" rx="3" pointer-events="none"><title>${esc(r.n.name)}: c. ${it.s}${it.e!==it.s?'–'+it.e:''} BC</title></rect>`}});
+  tls.innerHTML=o;
+}
+const tlRO=new ResizeObserver(()=>{if(view==='timeline')drawTL()});tlRO.observe(tlEl);
+
+
+/* ---------- kings view ---------- */
+const kgrp=r=>/^United|Saul's house/.test(r.king)?'U':r.king==='Judah'?'J':/^Israel \(north/.test(r.king)?'I':'O';
+const KF=[['all','All rulers'],['U','United kingdom'],['J','Judah'],['I','Israel (north)'],['O','Others']];let kf='all';
+const kfEl=document.getElementById('kf'),ktEl=document.getElementById('kt');
+kfEl.innerHTML=KF.map(([k,l])=>`<button data-k="${k}" aria-pressed="${k==='all'}">${esc(l)}</button>`).join('');
+kfEl.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;kf=b.dataset.k;kfEl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawKings()});
+function drawKings(){
+  const rows=Object.entries(REIGN).map(([k,r])=>({n:byKey[k],r,g:kgrp(r)})).filter(x=>x.n&&(kf==='all'||x.g===kf)).sort((a,b)=>(b.r.a||9999)-(a.r.a||9999)||b.r.b-a.r.b);
+  ktEl.innerHTML=rows.map(({n,r,g})=>`<tr class="${g}" data-id="${n.id}"><td data-l="Ruler">${esc(n.name)}</td><td data-l="Kingdom">${esc(r.king)}</td><td data-l="Reigned" class="yr">${yrs(r)}</td><td data-l="Length">${esc(r.len)}</td><td data-l="Capital">${esc(r.cap)}</td><td data-l="Verdict">${esc(r.ver)}</td></tr>`).join('');
+}
+drawKings();
+
+
+/* ================= extra data merged ================= */
+for(const l of X_BIO.split('\n')){const i=l.indexOf('|');for(const k of l.slice(0,i).split(','))BIO[k.trim()]=l.slice(i+1).trim()}
+for(const l of X_REIGN.split('\n')){const[k,king,cap,a,b,len,ver,ev]=l.split('|');REIGN[k]={king,cap,a:+a||0,b:+b||0,len,ver,ev:(ev||'').split(';').map(x=>x.trim()).filter(Boolean)}}
+const MEAN={};for(const l of X_MEAN.split('\n')){const i=l.indexOf('|');for(const k of l.slice(0,i).split(','))MEAN[k.trim()]=l.slice(i+1).trim()}
+const PL={};for(const l of X_PLACES.split('\n')){if(l[0]==='#')continue;const[nm,lo,la,mj]=l.split('|');PL[nm]={nm,lon:+lo,lat:+la,major:mj==='1',people:[]}}
+const PP={};for(const l of X_PP.split('\n')){const i=l.indexOf('|'),k=l.slice(0,i),n=byKey[k];if(!n){console.warn('pp key',k);continue}
+  PP[k]=l.slice(i+1).split(';').map(s=>{const j=s.indexOf(':');const p=PL[s.slice(0,j)];if(!p)console.warn('place',s);return{p,label:s.slice(j+1)}}).filter(x=>x.p);
+  for(const st of PP[k])if(!st.p.people.includes(n))st.p.people.push(n)}
+const PROPH=X_PROPH.split('\n').map(l=>{const[k,where,kings,dates,sum]=l.split('|');return{n:byKey[k],where,kings:kings?kings.split(',').map(x=>byKey[x]).filter(Boolean):[],dates,sum}}).filter(x=>x.n);
+const NAMES={};for(const n of P)if(!n.fl.includes('grp')&&!n.fl.includes('g')){(NAMES[n.name]=NAMES[n.name]||[]).push(n)}
+const sameRev={};for(const n of P)if(n.same){const t=byKey[n.same.replace('?','')];if(t)(sameRev[t.id]=sameRev[t.id]||[]).push(n)}
+
+/* ---------- saved (this browser only) ---------- */
+let SAVED={};try{SAVED=JSON.parse(localStorage.getItem('otg-saved')||'{}')||{}}catch(e){SAVED={}}
+const saveStore=()=>{try{localStorage.setItem('otg-saved',JSON.stringify(SAVED))}catch(e){}};
+
+/* ---------- verse links ---------- */
+function refHtml(r){
+  let book='';
+  return r.split(';').map(seg=>{seg=seg.trim();const m=seg.match(/^((?:[1-3] )?[A-Za-z]+)\b/);let q=seg;
+    if(m&&!/^\d/.test(seg))book=m[1];else if(book)q=book+' '+seg;
+    const url='https://www.biblegateway.com/passage/?search='+encodeURIComponent(q.replace(/–/g,'-'))+'&version=NIV';
+    return `<a href="${url}" target="_blank" rel="noopener">${esc(seg)}</a>`}).join('; ');
+}
+
+/* ---------- extra panel sections ---------- */
+function extraTop(n){const m=MEAN[n.key];return m?`<p class="mean">The name means ${esc(m)}</p>`:''}
+function extraBottom(n){
+  let h='';
+  const st=PP[n.key];
+  if(st)h+=`<h3>Places (${st.length})</h3><ol class="stops">${st.map(s=>`<li><b>${esc(s.p.nm)}</b> · ${esc(s.label)}</li>`).join('')}</ol><div class="acts" style="margin-top:8px"><button class="sec" data-act="map">Show journey on map</button></div>`;
+  const same=(sameRev[n.id]||[]);if(same.length)h+=`<h3>Also listed as</h3><div class="chips">${same.map(chip).join('')}</div>`;
+  const others=(NAMES[n.name]||[]).filter(x=>x!==n);
+  if(others.length)h+=`<h3>Others named ${esc(n.name)} (${others.length})</h3><div class="chips">${others.slice(0,30).map(x=>`<button class="chip" data-id="${x.id}">${esc(x.name)} <small>${esc(fam(x)||x.r)}</small></button>`).join('')}</div>`;
+  const sv=SAVED[n.key]||{};
+  h+=`<h3>My notes</h3><div class="mine"><button class="star" data-act="star" aria-pressed="${!!sv.s}">${sv.s?'★ Starred':'☆ Star'}</button><textarea id="note" rows="3" placeholder="Private notes, kept in this browser only">${esc(sv.note||'')}</textarea></div>`;
+  h+=`<div class="acts"><button class="sec" data-act="connect">Find a connection to…</button></div>`;
+  return h;
+}
+side.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a||!SEL)return;const n=SEL;
+  if(a.dataset.act==='map'){location.hash='map';setView('map');showRoute(n)}
+  if(a.dataset.act==='connect'){conA=n;location.hash='connect';setView('connect');syncConnect()}
+  if(a.dataset.act==='star'){const sv=SAVED[n.key]=SAVED[n.key]||{};sv.s=!sv.s;if(!sv.s&&!sv.note)delete SAVED[n.key];saveStore();a.setAttribute('aria-pressed',!!sv.s);a.textContent=sv.s?'★ Starred':'☆ Star';drawSaved()}
+});
+side.addEventListener('input',e=>{if(e.target.id!=='note'||!SEL)return;const sv=SAVED[SEL.key]=SAVED[SEL.key]||{};sv.note=e.target.value;if(!sv.s&&!sv.note)delete SAVED[SEL.key];saveStore();drawSaved()});
+
+/* ---------- reusable name picker ---------- */
+function picker(inp,box,onPick){
+  inp.addEventListener('input',()=>{const v=norm(inp.value);if(!v){box.classList.remove('on');return}
+    const hits=P.filter(n=>!n.fl.includes('grp')&&norm(n.name).includes(v)).sort((a,b)=>(norm(a.name).startsWith(v)?0:1)-(norm(b.name).startsWith(v)?0:1)||a.name.localeCompare(b.name)).slice(0,30);
+    box.innerHTML=hits.length?hits.map(n=>`<button data-pid="${n.id}">${esc(n.name)}<small>${esc([fam(n),n.r].filter(Boolean).join(' · '))}</small></button>`).join(''):'<div style="padding:12px 14px;color:var(--mute)">No one by that name</div>';
+    box.classList.add('on')});
+  box.addEventListener('click',e=>{const b=e.target.closest('[data-pid]');if(!b)return;box.classList.remove('on');onPick(byId[+b.dataset.pid])});
+  document.addEventListener('click',e=>{if(!box.contains(e.target)&&e.target!==inp)box.classList.remove('on')});
+}
+
+/* ================= CONNECT ================= */
+let conA=null,conB=null;
+const caI=document.getElementById('ca'),cbI=document.getElementById('cb'),cres=document.getElementById('cres');
+picker(caI,document.getElementById('car'),n=>{conA=n;syncConnect()});
+picker(cbI,document.getElementById('cbr'),n=>{conB=n;syncConnect()});
+function syncConnect(){caI.value=conA?conA.name+(fam(conA)?' ('+fam(conA)+')':''):'';cbI.value=conB?conB.name+(fam(conB)?' ('+fam(conB)+')':''):'';if(conA&&conB)findPath();else cres.innerHTML='<p class="empty">Pick two people to see how they are related.</p>'}
+const realP=n=>n.parent&&n.parent!==V&&!n.parent.fl.includes('grp')?n.parent:null;
+function nbrs(n){const o=[];const f=x=>x.fl.includes('f');
+  const p=realP(n);if(p)o.push([p,f(p)?'mother':'father','up']);
+  if(n.mo&&n.mo.n&&n.mo.n!==p)o.push([n.mo.n,'mother','up']);
+  for(const c of new Set([...n.children,...n.kids2]))o.push([c,f(c)?'daughter':'son','down']);
+  for(const s of spsOf(n))o.push([s,f(s)?'wife':'husband','marry']);
+  if(n.same){const t=byKey[n.same.replace('?','')];if(t)o.push([t,'also listed as','same'])}
+  for(const t of sameRev[n.id]||[])o.push([t,'also listed as','same']);
+  return o}
+function bfs(a,b){const prev=new Map([[a,null]]);const qq=[a];while(qq.length){const n=qq.shift();if(n===b)break;for(const[m,rel,dir]of nbrs(n))if(!prev.has(m)){prev.set(m,[n,rel,dir]);qq.push(m)}}
+  if(!prev.has(b))return null;const path=[];let c=b;while(c!==a){const[pn,rel,dir]=prev.get(c);path.unshift({n:c,rel,dir});c=pn}return path}
+function kinName(up,down,A,B){
+  const fa=A.fl.includes('f');const gp=k=>k===1?'':k===2?'grand':k===3?'great-grand':`${k-2}× great-grand`;const gx=k=>k===2?'':k===3?'great-':`${k-2}× great-`;
+  if(up===0)return `${A.name} is ${B.name}'s ${gp(down)}${fa?'mother':'father'}`;
+  if(down===0)return `${A.name} is ${B.name}'s ${gp(up)}${fa?'daughter':'son'}`;
+  if(up===1&&down===1)return `${A.name} and ${B.name} are siblings (or half-siblings)`;
+  if(up===1)return `${A.name} is ${B.name}'s ${gx(down)}${fa?'aunt':'uncle'}`;
+  if(down===1)return `${A.name} is ${B.name}'s ${gx(up)}${fa?'niece':'nephew'}`;
+  const deg=Math.min(up,down)-1,rem=Math.abs(up-down);const ord=['','first','second','third','fourth','fifth','sixth','seventh','eighth','ninth','tenth'][deg]||deg+'th';
+  return `${A.name} and ${B.name} are ${ord} cousins${rem?`, ${rem===1?'once':rem===2?'twice':rem+' times'} removed`:''}`}
+function findPath(){
+  if(conA===conB){cres.innerHTML='<p class="empty">That is the same person.</p>';return}
+  const path=bfs(conA,conB);
+  if(!path){cres.innerHTML=`<p class="empty">No recorded link between ${esc(conA.name)} and ${esc(conB.name)}. One of them may be in a family the text never connects to the main line.</p>`;return}
+  const dirs=path.map(s=>s.dir).filter(d=>d!=='same');const marr=dirs.filter(d=>d==='marry').length;
+  let kin='';const iu=dirs.indexOf('down');const up=dirs.filter(d=>d==='up').length,down=dirs.filter(d=>d==='down').length;
+  if(!marr&&dirs.every((d,i)=>iu<0||(i<iu?d==='up':d==='down')))kin=kinName(up,down,conA,conB);
+  const pron=n=>n.fl.includes('f')?'her':'his';
+  let rows=`<li>${chip(conA)}</li>`;let prevN=conA;
+  for(const s of path){rows+=`<li><span class="rel">${s.dir==='same'?'also listed as':pron(prevN)+' '+s.rel}</span>${chip(s.n)}</li>`;prevN=s.n}
+  cres.innerHTML=`<div class="csum"><b>${path.length} step${path.length>1?'s':''}</b> from ${esc(conA.name)} to ${esc(conB.name)}${kin?`. <b>${esc(kin)}</b>`:''}${marr?` · through ${marr} marriage${marr>1?'s':''}`:''}</div><ol class="cpath">${rows}</ol><p class="hint2">Shortest route through recorded parents, children and marriages. Genealogies sometimes skip generations, so real relationships may be more distant.</p>`;
+}
+document.getElementById('cswap').onclick=()=>{[conA,conB]=[conB,conA];syncConnect()};
+const famous=()=>P.filter(n=>BIO[n.key]&&nbrs(n).length);
+document.getElementById('crand').onclick=()=>{const f=famous().filter(inTree);for(let t=0;t<40;t++){conA=f[Math.floor(Math.random()*f.length)];conB=f[Math.floor(Math.random()*f.length)];if(conA===conB)continue;const pth=bfs(conA,conB);if(pth&&pth.length>=4)break}syncConnect()};
+VIEWS_EXTRA.connect=document.getElementById('vConnect');
+syncConnect();
+
+/* ================= MAP ================= */
+const MW=1008,MH=840;
+const prj=(lon,lat)=>[(lon-29)*0.84*60,(40-lat)*60];
+const pts=a=>a.map(([lo,la])=>prj(lo,la).map(v=>v.toFixed(1)).join(',')).join(' ');
+const SEAS=[
+ [[29,30.9],[30,31.3],[31,31.6],[32.3,31.3],[33,31.1],[34.2,31.3],[34.5,31.6],[34.75,32.1],[34.95,32.8],[35.1,33.1],[35.2,33.3],[35.4,33.6],[35.5,33.9],[35.65,34.2],[35.9,34.6],[35.85,35.2],[35.8,35.8],[36,36.1],[36.15,36.6],[35.6,36.6],[34.6,36.8],[33.9,36.3],[32.8,36.05],[32,36.5],[31,36.85],[30.5,36.6],[30.4,36.2],[29.6,36.2],[29,36.6]],
+ [[32.55,29.95],[32.65,29.5],[33,28.8],[33.6,27.9],[33.9,27.2],[34.3,26],[36.9,26],[36.3,26.9],[35.4,27.9],[34.8,28.1],[34.95,29.1],[35,29.55],[34.85,29.4],[34.6,28.6],[34.45,27.95],[34.25,27.75],[33.8,28.2],[33.4,28.9],[32.9,29.5],[32.6,29.95]],
+ [[47.9,30.05],[48.6,30.4],[49,30.2],[49,26],[49,27.2],[48.8,27.7],[48.2,29.4]],
+ [[35.45,31.76],[35.58,31.76],[35.6,31.45],[35.55,31.1],[35.43,31.05],[35.4,31.45]],
+ [[35.55,32.9],[35.65,32.88],[35.64,32.73],[35.57,32.7],[35.52,32.8]]];
+const CYPRUS=[[32.3,35.1],[33,35.4],[34.6,35.7],[33.9,35.2],[34,34.95],[33,34.6],[32.4,34.7]];
+const RIVERS=[[[32,26.1],[31,27],[30.8,28],[31.25,29],[31.2,30.1]],[[31.2,30.1],[30.4,31.4]],[[31.2,30.1],[31.8,31.5]],
+ [[35.62,33.25],[35.6,32.9]],[[35.57,32.7],[35.55,32.4],[35.55,32],[35.52,31.76]],
+ [[39.5,39.5],[38.8,38.3],[38.3,37],[38.4,36],[39.5,35.8],[40.4,35],[41.2,34.4],[42,34.2],[43.3,33.4],[44.4,32.5],[45.5,31.6],[46.3,31],[47.4,30.9],[48,30.3]],
+ [[39.9,38.6],[40.6,37.9],[42.2,37.3],[43.1,36.4],[43.6,35],[44.4,33.3],[45.8,32.4],[46.7,31.6],[47.4,30.9]]];
+const REGIONS=[['EGYPT',30.4,28.6],['ARABIA',40,28.5],['MESOPOTAMIA',42.6,34.9],['ASSYRIA',43.6,37.2],['BABYLONIA',45.3,31.9],['ELAM',47.6,33.3],['ARAM',37.5,34.4],['Mediterranean Sea',32,33.4],['Red Sea',35.9,26.7],['SINAI',33.8,29.4],['Persian Gulf',48.3,28.7]];
+const TRIBEPOS={Reuben:[35.78,31.6],Simeon:[34.8,31.15],Judah:[35.05,31.47],Dan:[34.88,31.9],Naphtali:[35.45,33.03],Gad:[35.72,32.1],Asher:[35.17,33.02],Issachar:[35.47,32.6],Zebulun:[35.25,32.77],Ephraim:[35.22,32.1],'manasseh-j':[35.15,32.38],Benjamin:[35.32,31.83]};
+const mapSvg=document.getElementById('map'),mapI=document.getElementById('mapInfo');
+mapSvg.setAttribute('viewBox',`0 0 ${MW} ${MH}`);
+mapSvg.innerHTML=`<rect class="land" width="${MW}" height="${MH}"/><g id="mg">
+ ${SEAS.map(s=>`<polygon class="sea" points="${pts(s)}"/>`).join('')}<polygon class="isle" points="${pts(CYPRUS)}"/>
+ ${RIVERS.map(r=>`<polyline class="river" points="${pts(r)}"/>`).join('')}
+ <g id="mreg">${REGIONS.map(([t,lo,la])=>{const[x,y]=prj(lo,la);return`<text class="reg" x="${x}" y="${y}" text-anchor="middle">${t}</text>`}).join('')}</g>
+ <g id="mtri"></g><g id="mpl"></g><g id="mroute"></g></g>`;
+const mg=d3.select('#mg'),mpl=document.getElementById('mpl'),mtri=document.getElementById('mtri'),mroute=document.getElementById('mroute');
+const plist=Object.values(PL);
+mpl.innerHTML=plist.map((p,i)=>{const[x,y]=prj(p.lon,p.lat);return`<g class="pl${p.major?' mj':''}${p.people.length?' hasp':''}" data-pl="${i}" transform="translate(${x},${y})"><circle r="4"/><text x="6" dy=".35em">${esc(p.nm)}</text></g>`}).join('');
+mtri.innerHTML=Object.entries(TRIBEPOS).map(([k,[lo,la]])=>{const[x,y]=prj(lo,la);return`<text class="tri" data-k="${k}" x="${x}" y="${y}" text-anchor="middle">${esc(byKey[k].name.toUpperCase())}</text>`}).join('');
+let mzk=1,showTri=true;
+const mzoom=d3.zoom().scaleExtent([1,24]).translateExtent([[0,0],[MW,MH]]).on('zoom',e=>{mg.attr('transform',e.transform);mzk=e.transform.k;mapScale()});
+d3.select(mapSvg).call(mzoom).on('dblclick.zoom',null);
+function mapScale(){const W=mapSvg.clientWidth||600,H=mapSvg.clientHeight||500;const u=Math.max(MW/W,MH/H)/mzk;
+  for(const g of mpl.children){const mj=g.classList.contains('mj');g.querySelector('circle').setAttribute('r',(mj?4.5:3.5)*u);const t=g.querySelector('text');t.setAttribute('x',6*u);t.style.fontSize=(mj?12.5:11.5)*u+'px';t.style.display=(mj||mzk>=3||(g.classList.contains('on')&&mzk>=2.5))?'':'none';t.style.strokeWidth=3*u+'px'}
+  for(const t of mtri.children){t.style.fontSize=10.5*u+'px';t.style.display=showTri&&mzk>=3?'':'none'}
+  for(const t of document.getElementById('mreg').children){t.style.fontSize=11*u*Math.min(mzk,2.2)+'px';t.style.display=mzk>5?'none':''}
+  for(const c of mroute.querySelectorAll('circle'))c.setAttribute('r',8*u);for(const t of mroute.querySelectorAll('text'))t.style.fontSize=10*u+'px';
+  const pl=mroute.querySelector('polyline');if(pl){pl.style.strokeWidth=2.5*u+'px';pl.style.strokeDasharray=`${6*u} ${4*u}`}
+  mpl.parentNode.parentNode.style.setProperty('--sw',1.2*u+'px');}
+function mapFit(xy,maxK){if(!xy.length)return;const xs=xy.map(p=>p[0]),ys=xy.map(p=>p[1]);const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const k=Math.max(1,Math.min(maxK||14,.8*MW/(x1-x0+40),.8*MH/(y1-y0+40)));const cx=(x0+x1)/2,cy=(y0+y1)/2;
+  const t=d3.zoomIdentity.translate(MW/2-cx*k,MH/2-cy*k).scale(k);(reduce?d3.select(mapSvg):d3.select(mapSvg).transition().duration(600)).call(mzoom.transform,t)}
+const ISRAEL=[[34.4,30.9],[36.1,33.4]].map(([a,b])=>prj(a,b));
+document.getElementById('mWhole').onclick=()=>mapFit([[0,0],[MW,MH]],1);
+document.getElementById('mIsr').onclick=()=>mapFit(ISRAEL);
+const mTriB=document.getElementById('mTri');mTriB.onclick=()=>{showTri=!showTri;mTriB.setAttribute('aria-pressed',showTri);mapScale()};
+function placeInfo(p){for(const g of mpl.children)g.classList.toggle('on',plist[+g.dataset.pl]===p);mapScale();
+  mapI.innerHTML=`<h3>${esc(p.nm)}</h3>${p.people.length?`<p class="mute2">People connected with this place</p><div class="chips">${p.people.map(n=>{const st=PP[n.key].filter(s=>s.p===p).map(s=>s.label).join('; ');return`<button class="chip" data-id="${n.id}" title="${esc(st)}">${esc(n.name)}</button>`}).join('')}</div><ul class="plpeople">${p.people.map(n=>`<li><b>${esc(n.name)}</b>: ${esc(PP[n.key].filter(s=>s.p===p).map(s=>s.label).join('; '))}</li>`).join('')}</ul>`:'<p class="mute2">No journeys recorded here yet.</p>'}`}
+mpl.addEventListener('click',e=>{const g=e.target.closest('[data-pl]');if(g)placeInfo(plist[+g.dataset.pl])});
+mtri.addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(t){select(byKey[t.dataset.k]);if(innerWidth<=820)side.scrollIntoView({behavior:reduce?'auto':'smooth'})}});
+function showRoute(n){const st=PP[n.key];if(!st)return;select(n);
+  const xy=st.map(s=>prj(s.p.lon,s.p.lat));
+  const seen=new Map();let marks='';st.forEach((s,i)=>{const k=s.p.nm;const off=(seen.get(k)||0);seen.set(k,off+1);const[x,y]=xy[i];marks+=`<g class="rt" transform="translate(${x},${y})"><circle cy="${-off*0}" r="8"/><text dy=".35em" text-anchor="middle">${i+1}</text></g>`});
+  mroute.innerHTML=`<polyline class="route" points="${xy.map(p=>p.join(',')).join(' ')}"/>${marks}`;
+  for(const g of mpl.children)g.classList.toggle('on',st.some(s=>s.p===plist[+g.dataset.pl]));
+  mapI.innerHTML=`<h3>${esc(n.name)}'s journey</h3><ol class="stops">${st.map(s=>`<li><b>${esc(s.p.nm)}</b> · ${esc(s.label)}</li>`).join('')}</ol>`;
+  setTimeout(()=>{mapScale();mapFit(xy)},30)}
+document.getElementById('mClear').onclick=()=>{mroute.innerHTML='';for(const g of mpl.children)g.classList.remove('on');mapI.innerHTML='<p class="mute2">Tap a place to see who is connected with it, or open a person and choose "Show journey on map".</p>';mapScale()};
+document.getElementById('mPeople').innerHTML=Object.keys(PP).map(k=>byKey[k]).map(n=>`<button class="chip" data-route="${n.id}">${esc(n.name)}</button>`).join('');
+document.getElementById('mPeople').addEventListener('click',e=>{const b=e.target.closest('[data-route]');if(b)showRoute(byId[+b.dataset.route])});
+const mapRO=new ResizeObserver(()=>{if(view==='map')mapScale()});mapRO.observe(mapSvg);
+VIEWS_EXTRA.map=document.getElementById('vMap');
+
+/* ================= TRIBES ================= */
+const TRIBES=[
+ ['Reuben','"Unstable as water, you will no longer excel" (Gen 49:3-4)','East of the Dead Sea, on the tableland north of the Arnon gorge','Dathan,Abiram,Beerah','Exiled east by Tiglath-pileser of Assyria (1 Chr 5:26)'],
+ ['Simeon','Scattered in Jacob with Levi for their violence at Shechem (Gen 49:5-7)','Towns inside Judah\'s southern territory, around Beersheba','Shaul,shimei-s','Absorbed into Judah; left out of Moses\' blessing in Deuteronomy 33'],
+ ['Levi','Also "scattered", yet chosen for God\'s service; Moses blessed them with the Urim and Thummim (Deut 33:8-11)','No territory: 48 towns spread among the other tribes','Moses,Aaron,Miriam,Phinehas,Eli,Samuel,Zadok,Asaph,Ezra','Kept the priesthood and temple service; returned from exile to serve the second temple'],
+ ['Judah','"The sceptre will not depart from Judah"; a lion\'s cub (Gen 49:8-12)','The southern hill country: Jerusalem, Bethlehem and Hebron','Caleb,Boaz,David,Solomon,Hezekiah,Josiah,Zerubbabel,Jesus','Became the kingdom of Judah; exiled to Babylon and returned. "Jew" comes from Judah'],
+ ['Dan','"A snake by the roadside" that judges his people (Gen 49:16-17)','First the coast by Joppa; most later moved to Laish in the far north and renamed it Dan','Samson,Hushim','Home of Jeroboam\'s golden calf at Dan. Left out of the tribal list in Revelation 7'],
+ ['Naphtali','"A doe set free that bears beautiful fawns" (Gen 49:21)','Galilee, west and north of the Sea of Galilee','Barak','Among the first deported by Assyria, in 733 BC'],
+ ['Gad','"Raiders will raid him, but he will raid at their heels" (Gen 49:19)','Gilead, east of the Jordan','Ziphion,Haggi','Exiled by Assyria'],
+ ['Asher','"His food will be rich; he will provide delicacies fit for a king" (Gen 49:20)','The coastal strip of western Galilee, toward Tyre','Serah,heber-a','Exiled by Assyria; Luke 2 names Anna the prophetess as an Asherite'],
+ ['Issachar','"A strong donkey… who submits to forced labour" (Gen 49:14-15)','The Jezreel Valley','Tola,Baasha','Known as men "who understood the times" (1 Chr 12:32); exiled by Assyria'],
+ ['Zebulun','"Will live by the seashore and become a haven for ships" (Gen 49:13)','Lower Galilee, around Nazareth','elon-z','Exiled by Assyria; Isaiah 9 promises "Galilee of the nations" a great light'],
+ ['Ephraim','Joseph\'s blessing: "a fruitful vine near a spring" (Gen 49:22-26); Jacob put him ahead of his older brother','The central hill country: Shiloh, Bethel\'s border, Shechem','Joshua,Jeroboam,Nebat','Led the northern kingdom, whose name the prophets use for all Israel; exiled by Assyria'],
+ ['manasseh-j','Shared Joseph\'s blessing; Moses spoke of "the choicest gifts of the ancient mountains" (Deut 33:13-17)','Split in two: Bashan and Gilead east of the Jordan, and the hills from Shechem to Megiddo','Gideon,Zelophehad,Mahlah,Machir','Exiled by Assyria'],
+ ['Benjamin','"A ravenous wolf" (Gen 49:27)','A narrow strip between Judah and Ephraim: Jericho, Gibeah, Gibeon','Ehud,Saul,Jonathan,Mordecai,Esther','Nearly wiped out in a civil war (Judges 20); stayed with Judah after the split. The apostle Paul was a Benjamite']];
+document.getElementById('tribeList').innerHTML=TRIBES.map(([k,bl,land,nb,fate])=>{const n=byKey[k];const mo=n.mo&&n.mo.n;return`<article class="tc"><header><button class="tname" data-id="${n.id}">${esc(n.name==='Manasseh'?'Manasseh':n.name)}</button>${mo?`<span>son of ${esc(n.parent&&n.parent!==V?n.parent.name:'')} and ${esc(mo.name)}</span>`:''}</header>
+ <dl><dt>Blessing</dt><dd>${esc(bl)}</dd><dt>Land</dt><dd>${esc(land)}</dd><dt>What became of it</dt><dd>${esc(fate)}</dd></dl>
+ <div class="chips">${nb.split(',').map(x=>byKey[x]).filter(Boolean).map(chip).join('')}</div>
+ ${TRIBEPOS[k]?`<button class="sec tmap" data-tk="${k}">Show on map</button>`:''}</article>`}).join('');
+document.getElementById('tribeList').addEventListener('click',e=>{const b=e.target.closest('[data-tk]');if(!b)return;showTri=true;mTriB.setAttribute('aria-pressed','true');location.hash='map';setView('map');const[lo,la]=TRIBEPOS[b.dataset.tk];const[x,y]=prj(lo,la);setTimeout(()=>mapFit([[x-30,y-30],[x+30,y+30]],9),30)});
+VIEWS_EXTRA.tribes=document.getElementById('vTribes');
+
+/* ================= QUIZ ================= */
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pickN=(pool,n,ex)=>{const out=[];const seen=new Set(ex.map(x=>x.name||x));for(const x of shuffle(pool)){const key=x.name||x;if(seen.has(key))continue;seen.add(key);out.push(x);if(out.length===n)break}return out};
+const known=P.filter(n=>BIO[n.key]);
+const knownMen=known.filter(n=>!n.fl.includes('f')),knownWomen=P.filter(n=>n.fl.includes('f')&&(BIO[n.key]||n.kids2.length)&&!/^(Daughter|An |Mered|Lot's|Noah's|Shem's|Ham's|Japheth's|Cain's|Adam's)/.test(n.name));
+const GEN=[
+ ()=>{const c=shuffle(known.filter(n=>n.mo&&n.mo.n&&knownWomen.includes(n.mo.n)))[0];if(!c)return null;const a=c.mo.n;return{q:`Who was ${c.name}'s mother?`,a,opts:[a,...pickN(knownWomen,3,[a])],why:c}},
+ ()=>{const c=rnd(known.filter(n=>realP(n)&&BIO[realP(n).key]));const a=realP(c);return{q:`Who was ${c.name}'s father?`,a,opts:[a,...pickN(knownMen.filter(m=>m!==c),3,[a])],why:c}},
+ ()=>{const c=rnd(known.filter(n=>!n.fl.includes('f')&&spsOf(n).some(w=>knownWomen.includes(w))));const a=spsOf(c).find(w=>knownWomen.includes(w));const ex=spsOf(c);return{q:`Which of these was married to ${c.name}?`,a,opts:[a,...pickN(knownWomen.filter(w=>!ex.includes(w)),3,[a])],why:c}},
+ ()=>{const ks=Object.keys(REIGN).filter(k=>byKey[k]&&/^\d|^About/.test(REIGN[k].len));const k=rnd(ks),c=byKey[k],a=REIGN[k].len.replace(/,.*| \(.*|: .*/,'');const lens=[...new Set(ks.map(x=>REIGN[x].len.replace(/,.*| \(.*|: .*/,'')))].filter(x=>x!==a);return{q:`How long did ${c.name} reign?`,a,opts:[a,...pickN(lens,3,[a])],why:c,text:true}},
+ ()=>{const ks=Object.keys(REIGN).filter(k=>byKey[k]&&REIGN[k].ev.length);for(let t=0;t<20;t++){const k=rnd(ks),c=byKey[k];const ev=rnd(REIGN[k].ev);if(ev.includes(c.name)||ev.length>120)continue;const rulers=ks.map(x=>byKey[x]);return{q:`Which ruler is this? "${ev}"`,a:c,opts:[c,...pickN(rulers.filter(r=>r.name!==c.name),3,[c])],why:c}}return null},
+ ()=>{const ks=Object.keys(MEAN).filter(k=>byKey[k]&&/^"/.test(MEAN[k]));const k=rnd(ks),c=byKey[k];const m=MEAN[k].split(';')[0];return{q:`Whose name means ${m}?`,a:c,opts:[c,...pickN(ks.map(x=>byKey[x]).filter(x=>MEAN[x.key].split(';')[0]!==m),3,[c])],why:c}},
+ ()=>{const ks=Object.keys(REIGN).filter(k=>byKey[k]&&['J','I','U'].includes(kgrp(REIGN[k])));const k=rnd(ks),c=byKey[k];const lab={J:'Judah (south)',I:'Israel (north)',U:'The united kingdom'};const a=lab[kgrp(REIGN[k])];return{q:`Which kingdom did ${c.name} rule?`,a,opts:shuffle(Object.values(lab).concat(['Moab'])),why:c,text:true,keep:true}},
+ ()=>{const ks=Object.keys(PP).filter(k=>PP[k].length>=2);const k=rnd(ks),c=byKey[k];const st=rnd(PP[k]);const places=plist.filter(p=>p.people.length).map(p=>p.nm);return{q:`${c.name}: "${st.label}". Where?`,a:st.p.nm,opts:[st.p.nm,...pickN(places.filter(p=>!PP[k].some(s=>s.p.nm===p)),3,[st.p.nm])],why:c,text:true}}];
+let QZ=[],qi=0,score=0,answered=false;
+const qBox=document.getElementById('qBox');
+function newRound(){QZ=[];let guard=0;const used=new Set();while(QZ.length<10&&guard++<200){const g=rnd(GEN)();if(!g||!g.a||used.has(g.q)||g.opts.length<4)continue;used.add(g.q);if(!g.keep)g.opts=shuffle(g.opts);QZ.push(g)}qi=0;score=0;drawQ()}
+const optLabel=o=>typeof o==='string'?o:o.name+(NAMES[o.name]&&NAMES[o.name].length>1?` (${fam(o)})`:'');
+function drawQ(){answered=false;if(qi>=QZ.length){qBox.innerHTML=`<div class="qdone"><p class="qscore">${score} / ${QZ.length}</p><p>${score>=9?'Outstanding: you know your genealogies.':score>=6?'Well done.':'Keep exploring the tree and try again.'}</p><button class="qbtn" id="qAgain">Play another round</button></div>`;document.getElementById('qAgain').onclick=newRound;return}
+  const g=QZ[qi];qBox.innerHTML=`<p class="qnum">Question ${qi+1} of ${QZ.length} · score ${score}</p><p class="qq">${esc(g.q)}</p><div class="qopts">${g.opts.map((o,i)=>`<button class="qo" data-i="${i}">${esc(optLabel(o))}</button>`).join('')}</div><div id="qFb"></div>`}
+qBox.addEventListener('click',e=>{const b=e.target.closest('.qo');if(b&&!answered){answered=true;const g=QZ[qi];const ok=g.opts[+b.dataset.i]===g.a;if(ok)score++;
+  qBox.querySelectorAll('.qo').forEach((x,i)=>{x.disabled=true;if(g.opts[i]===g.a)x.classList.add('right');else if(x===b)x.classList.add('wrong')});
+  const w=g.why;document.getElementById('qFb').innerHTML=`<p class="qfb ${ok?'ok':'no'}"><b>${ok?'Right.':'Not quite.'}</b> ${esc((BIO[w.key]||w.note||'').split('. ').slice(0,1).join('. '))}${(BIO[w.key]||w.note)?'.':''}</p><div class="acts"><button class="qbtn" id="qNext">${qi+1<QZ.length?'Next question':'See score'}</button><button class="sec" data-id="${w.id}">Open ${esc(w.name)}</button></div>`;
+  document.getElementById('qNext').onclick=()=>{qi++;drawQ()}}});
+document.getElementById('qNew').onclick=newRound;
+VIEWS_EXTRA.quiz=document.getElementById('vQuiz');
+newRound();
+
+/* ================= SAVED ================= */
+function drawSaved(){const el=document.getElementById('savedList');if(!el)return;const ks=Object.keys(SAVED).filter(k=>byKey[k]);
+  el.innerHTML=ks.length?ks.map(k=>{const n=byKey[k],sv=SAVED[k];return`<div class="sv"><div>${sv.s?'<span class="stari">★</span>':''}${chip(n)}<small>${esc(fam(n)||'')}</small></div>${sv.note?`<p>${esc(sv.note)}</p>`:''}</div>`}).join(''):'<p class="empty">Nothing saved yet. Open anyone and tap ☆ Star, or write a note in their panel.</p>'}
+document.getElementById('svCopy').onclick=async e=>{const t=Object.keys(SAVED).filter(k=>byKey[k]).map(k=>`${byKey[k].name}${SAVED[k].note?': '+SAVED[k].note:''}`).join('\n');try{await navigator.clipboard.writeText(t||'(nothing saved)');e.target.textContent='Copied'}catch(err){e.target.textContent='Copy failed'}setTimeout(()=>e.target.textContent='Copy all notes',1500)};
+VIEWS_EXTRA.saved=document.getElementById('vSaved');
+drawSaved();
+
+/* ================= KINGS: prophets table ================= */
+document.getElementById('pt').innerHTML=PROPH.map(r=>`<tr data-id="${r.n.id}"><td data-l="Prophet">${esc(r.n.name)}</td><td data-l="Where">${esc(r.where)}</td><td data-l="Rulers">${r.kings.length?r.kings.map(k=>esc(k.name)).join(', '):'Not stated'}</td><td data-l="When" class="yr">${esc(r.dates)}</td><td data-l="Known for">${esc(r.sum)}</td></tr>`).join('');
+
+/* ================= TIMELINE: who was alive, lifespans ================= */
+const alR=document.getElementById('alR'),alY=document.getElementById('alY'),alL=document.getElementById('alL');
+function drawAlive(){const y=-alR.value;alY.textContent=`c. ${y} BC`;
+  const by=new Map();for(const i of items)if(i.s>=y&&i.e<=y){const r=by.get(i.n)||{n:i.n,t:new Set()};r.t.add(i.t);by.set(i.n,r)}
+  const all=[...by.values()];const rulers=all.filter(r=>r.t.has('R')||r.t.has('I')),office=all.filter(r=>r.t.has('J')&&!rulers.includes(r)),rest=all.filter(r=>!rulers.includes(r)&&!office.includes(r));
+  alL.innerHTML=all.length?`${rulers.length?`<h3>Ruling</h3><div class="chips">${rulers.map(r=>chip(r.n)).join('')}</div>`:''}${office.length?`<h3>Judging, prophesying or serving as priest</h3><div class="chips">${office.map(r=>chip(r.n)).join('')}</div>`:''}${rest.length?`<h3>Alive</h3><div class="chips">${rest.map(r=>chip(r.n)).join('')}</div>`:''}`:'<p class="empty">No one on the timeline has dates covering this year. Try another.</p>'}
+alR.addEventListener('input',drawAlive);
+document.querySelectorAll('[data-yr]').forEach(b=>b.onclick=()=>{alR.value=-b.dataset.yr;drawAlive()});
+drawAlive();
+const LS=[['Adam',930],['Seth',912],['Enosh',905],['Kenan',910],['Mahalalel',895],['Jared',962],['Enoch',365],['Methuselah',969],['Lamech',777],['Noah',950],['Shem',600],['Arphaxad',438],['Shelah',433],['Eber',464],['Peleg',239],['Reu',239],['Serug',230],['nahor-1',148],['Terah',205],['Abraham',175],['Sarah',127],['Ishmael',137],['Isaac',180],['Jacob',147],['Levi',137],['Kohath',133],['Amram',137],['Joseph',110],['Aaron',123],['Moses',120],['Joshua',110],['Eli',98],['Jehoiada',130],['David',70]];
+document.getElementById('lsChart').innerHTML=LS.map(([k,a])=>{const n=byKey[k];return n?`<button class="lsr" data-id="${n.id}"><span class="lsn">${esc(n.name)}</span><span class="lsb"><i style="width:${(a/969*100).toFixed(1)}%"></i></span><span class="lsa">${a}</span></button>`:''}).join('');
+
+/* ---------- views ---------- */
+const VIEWS={tree:document.getElementById('vTree'),marriages:document.getElementById('vMar'),kings:document.getElementById('vKings'),timeline:document.getElementById('vTime')};Object.assign(VIEWS,VIEWS_EXTRA);
+function setView(v){
+  if(!VIEWS[v])v='tree';view=v;
+  for(const k in VIEWS)VIEWS[k].hidden=k!==v;
+  document.querySelector('.pre').hidden=v!=='tree';
+  document.querySelectorAll('.tabs [data-v]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.v===v)));
+  if(v==='tree'){update();const t=SEL&&(inTree(SEL)?SEL:spsOf(SEL).find(inTree));if(t)center(t)}
+  if(v==='timeline')drawTL();
+  if(v==='map')setTimeout(mapScale,0);
+  if(v==='saved')drawSaved();
+  const tb=document.querySelector(`.tabs [data-v="${v}"]`);if(tb&&tb.scrollIntoView)tb.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;if(location.hash==='#'+b.dataset.v)setView(b.dataset.v);else location.hash=b.dataset.v});
+addEventListener('hashchange',()=>setView(location.hash.slice(1)));
+for(const el of Object.values(VIEWS).filter(v=>v!==VIEWS.tree))el.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;select(byId[+b.dataset.id]);if(innerWidth<=820)side.scrollIntoView({behavior:reduce?'auto':'smooth'})});
+
+/* ---------- start ---------- */
+openTo('Jacob');byKey.Jacob.open=false;
+select(adam);update();
+const W0=svgEl.clientWidth;
+svg.call(zoom.transform,d3.zoomIdentity.translate(30-DY*(W0<600?.55:.8),svgEl.clientHeight*.3).scale(W0<600?.55:.8));
+center(adam,W0<600?.55:.8);
+setView(location.hash.slice(1));
+}
+</script>
+</body>
+</html>

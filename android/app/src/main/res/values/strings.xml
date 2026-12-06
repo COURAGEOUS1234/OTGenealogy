@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">OT Genealogy</string>
+    <string name="title_activity_main">OT Genealogy</string>
+    <string name="package_name">com.gabrielmutseriwa.otgenealogy</string>
+    <string name="custom_url_scheme">com.gabrielmutseriwa.otgenealogy</string>
+</resources>
